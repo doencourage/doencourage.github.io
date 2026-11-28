@@ -1,6 +1,7 @@
 # Cloudflare Workers — 정적 사이트(assets) 배포 설정
 # index.html + images + form 을 그대로 서빙(빌드 단계 없음).
 name = "maum-home"
+keep_vars = true
 compatibility_date = "2025-01-01"
 
 main = "analytics-worker.mjs"
@@ -8,4 +9,15 @@ main = "analytics-worker.mjs"
 [assets]
 directory = "./"
 binding = "ASSETS"
-run_worker_first = ["/analytics-policy"]
+run_worker_first = ["/analytics-policy", "/visit-totals.json"]
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[durable_objects.bindings]]
+name = "VISIT_TOTALS"
+class_name = "VisitTotals"
+
+[[migrations]]
+tag = "v1-visit-totals"
+new_sqlite_classes = ["VisitTotals"]

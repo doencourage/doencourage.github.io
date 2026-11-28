@@ -9,3 +9,4 @@ _작업/**
 *.py
 *.md
 analytics-worker.mjs
+visit-totals.mjs

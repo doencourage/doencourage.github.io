@@ -1,3 +1,6 @@
+import {visitArchive} from './visit-totals.mjs';
+export {VisitTotals} from './visit-totals.mjs';
+
 // Regional decision only. Do not return or log IP addresses or location data.
 const RESTRICTED = new Set([
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
@@ -6,8 +9,18 @@ const RESTRICTED = new Set([
 ]);
 
 export default {
+  async scheduled(_event, env) {
+    if (!env.CF_ANALYTICS_TOKEN || !env.CF_WEB_ANALYTICS_REPORT) return;
+    const response = await visitArchive(env).fetch('https://internal/refresh', {method: 'POST'});
+    if (!response.ok) throw Error('Visit totals refresh failed');
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/visit-totals.json') {
+      if (!['GET','HEAD'].includes(request.method)) return new Response(null, {status:405, headers:{Allow:'GET, HEAD'}});
+      const report = await visitArchive(env).fetch('https://internal/report');
+      return request.method === 'HEAD' ? new Response(null, report) : report;
+    }
     if (url.pathname !== '/analytics-policy') return env.ASSETS.fetch(request);
     const headers = {
       'Content-Type': 'application/json; charset=utf-8',
