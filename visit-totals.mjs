@@ -25,7 +25,12 @@ async function visits(config, from, until) {
   if (!response.ok) throw Error('Web Analytics HTTP ' + response.status);
   const data = await response.json();
   const rows = data.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups;
-  if (data.errors?.length || !Array.isArray(rows) || rows.length > 1) {
+  if (data.errors?.length) {
+    const message = String(data.errors[0]?.message ?? 'Query rejected')
+      .replaceAll(config.token, '[redacted]').slice(0, 400);
+    throw Error('Web Analytics query: ' + message);
+  }
+  if (!Array.isArray(rows) || rows.length > 1) {
     throw Error('Invalid Web Analytics response');
   }
   if (!rows.length) return 0; // Successful report with no matching visits.
@@ -54,7 +59,10 @@ export class VisitTotals {
       try {
         await this.refreshOnce();
         snapshot = await this.storage.get('public');
-      } catch { /* A failed report is unavailable, never a replacement zero. */ }
+      } catch (error) {
+        // Private Worker logs help distinguish rejected queries from an empty report.
+        console.error('Visit totals refresh failed', error.message);
+      }
     }
     if (!snapshot || snapshot.date !== inSeoul(Date.now())) {
       return new Response(null, {status: 503, headers: {'Cache-Control': 'no-store', 'Retry-After': '300'}});
