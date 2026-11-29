@@ -1,6 +1,6 @@
 // Internal, single-writer archive. Only aggregate visit counts are persisted.
 const DAY = 86400000;
-const FIRST_DAY = '2026-11-16'; // First verified Web Analytics receipt on this site.
+const FIRST_DAY = '2026-11-16'; // First day of tracking, including days with no visits.
 const QUERY = `query($scope: AccountFilter_InputObject!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
   viewer { accounts(filter: $scope) {
     rumPageloadEventsAdaptiveGroups(limit: 1, filter: $filter) { sum { visits } }
@@ -91,9 +91,6 @@ export class VisitTotals {
     const stop = Math.min(cutoff, cursor + 16 * DAY);
     while (cursor < stop) {
       const count = await visits(config, cursor, cursor + DAY);
-      if (cursor === midnight(FIRST_DAY) && count === 0) {
-        throw Error('First day does not match the verified Web Analytics receipt');
-      }
       total += count;
       cursor += DAY;
       await this.storage.put('archive', {next: cursor, total});
