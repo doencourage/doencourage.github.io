@@ -14,7 +14,7 @@ const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
 async function visits(config, from, until) {
   if (until <= from) return 0;
   const response = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-    method: 'POST', redirect: 'error',
+    method: 'POST', redirect: 'manual',
     headers: {Authorization: 'Bearer ' + config.token, 'Content-Type': 'application/json'},
     body: JSON.stringify({query: QUERY, variables: {
       scope: {accountTag: config.account},
