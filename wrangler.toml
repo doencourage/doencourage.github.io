@@ -9,7 +9,7 @@ main = "analytics-worker.mjs"
 [assets]
 directory = "./"
 binding = "ASSETS"
-run_worker_first = ["/analytics-policy", "/visit-totals.json"]
+run_worker_first = ["/analytics-policy", "/visit-totals.json", "/book-clicks"]
 
 [triggers]
 crons = ["0 * * * *"]

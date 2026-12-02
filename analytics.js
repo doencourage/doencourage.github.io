@@ -17,6 +17,15 @@
   }
   const key = 'doencourage-analytics-consent-v1';
   let started = false;
+  const pendingLinks = [];
+
+  function recordLink(kind) {
+    if (kind === 'detail' || kind === 'excerpt') {
+      window.gtag('event', 'book_' + kind + '_click', {send_to:id});
+    } else {
+      window.gtag('event', 'bookstore_click', {send_to:id, store_name:kind});
+    }
+  }
 
   function optedOut() {
     if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return true;
@@ -74,6 +83,7 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(script);
+    pendingLinks.splice(0).forEach(recordLink);
   }
 
   async function initializeGoogle() {
@@ -93,14 +103,10 @@
     finally { clearTimeout(timeout); }
   }
 
-  document.addEventListener('click', event => {
-    if (!started || window['ga-disable-' + id] || !event.target.closest) return;
-    const link = event.target.closest('a[href]');
-    if (!link) return;
-    let host;
-    try { host = new URL(link.href).hostname.replace(/^www\./, ''); } catch (_) { return; }
-    const stores = {'product.kyobobook.co.kr': 'kyobo', 'kyobobook.co.kr': 'kyobo', 'yes24.com': 'yes24', 'aladin.co.kr': 'aladin', 'smartstore.naver.com': 'naver'};
-    if (stores[host]) window.gtag('event', 'bookstore_click', {send_to: id, store_name: stores[host]});
+  document.addEventListener('book-link-selected', event => {
+    if (window['ga-disable-' + id]) return;
+    if (started) recordLink(event.detail);
+    else pendingLinks.push(event.detail);
   });
   window.addEventListener('storage', event => {
     if (event.key !== key || !optedOut()) return;

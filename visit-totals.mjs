@@ -47,28 +47,42 @@ export class VisitTotals {
     this.sql = state.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, expires INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS tally (id INTEGER PRIMARY KEY, date TEXT, today INTEGER, total INTEGER)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS book_clicks (date TEXT, kind TEXT, clicks INTEGER NOT NULL, PRIMARY KEY(date, kind))');
   }
 
   async fetch(request) {
     const path = new URL(request.url).pathname;
+    if (path === '/books') {
+      const from = new URL(request.url).searchParams.get('from');
+      const rows = this.sql.exec('SELECT date,kind,clicks FROM book_clicks WHERE date >= ? ORDER BY date,kind',from).toArray();
+      return Response.json({since:'2026-12-02', through:iso(Date.now()), rows},
+        {headers:{'Cache-Control':'private, no-store'}});
+    }
     let switchAt = await this.storage.get('switchAt');
     if (switchAt === undefined) {
       switchAt = Math.floor(Date.now() / 1000) * 1000;
       await this.storage.put('switchAt', switchAt);
     }
-    if (path === '/entry') {
-      const id = request.headers.get('X-Entry');
+    if (path === '/entry' || path === '/book') {
+      const id = (path === '/book' ? 'b:' : '') + request.headers.get('X-Entry');
       const now = Date.now();
       // Retries reuse the same receipt. Both writes commit together.
       this.storage.transactionSync(() => {
         const inserted = this.sql.exec('INSERT OR IGNORE INTO receipts VALUES (?, ?) RETURNING id',
           id, now + 3600000).toArray();
         if (!inserted.length) return;
+        if (path === '/book') {
+          this.sql.exec(`INSERT INTO book_clicks VALUES (?, ?, 1)
+            ON CONFLICT(date,kind) DO UPDATE SET clicks = book_clicks.clicks + 1`,
+            inSeoul(now), request.headers.get('X-Book-Link'));
+          return;
+        }
         this.sql.exec(`INSERT INTO tally VALUES (1, ?, 1, 1)
           ON CONFLICT(id) DO UPDATE SET
           today = CASE WHEN tally.date = excluded.date THEN tally.today + 1 ELSE 1 END,
           total = tally.total + 1, date = excluded.date`, inSeoul(now));
       });
+      if (path === '/book') return new Response(null, {status:204});
     }
     if (path === '/refresh') {
       this.sql.exec('DELETE FROM receipts WHERE expires <= ?', Date.now());

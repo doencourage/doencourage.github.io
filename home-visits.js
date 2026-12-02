@@ -3,6 +3,52 @@
   const hosts = ['doencourage.com', 'www.doencourage.com'];
   if (!hosts.includes(location.hostname) || window.__doencourageVisits) return;
   window.__doencourageVisits = true;
+  const stores = new Map([
+    ['product.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
+    ['yes24.com', 'yes24'], ['aladin.co.kr', 'aladin'], ['smartstore.naver.com', 'naver']
+  ]);
+  const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs']);
+
+  function newReceipt() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function linkKind(link) {
+    const url = new URL(link.href, location.href);
+    if (url.protocol !== 'https:') return;
+    if (!hosts.includes(url.hostname)) return stores.get(url.hostname.replace(/^www\./, ''));
+    const clean = path => path.replace(/(?:\.html)?\/?$/, '');
+    const target = clean(url.pathname);
+    if (target === clean(location.pathname)) return;
+    if (target === '/book') return 'detail';
+    if (excerpts.has(target)) return 'excerpt';
+  }
+
+  function bookClick(event) {
+    if (!event.isTrusted || event.defaultPrevented || navigator.webdriver
+        || event.button !== (event.type === 'auxclick' ? 1 : 0)
+        || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    const kind = linkKind(link);
+    if (!kind) return;
+    const options = {
+      method:'POST', keepalive:true, credentials:'omit', referrerPolicy:'origin',
+      headers:{'X-Entry':newReceipt(), 'X-Book-Link':kind}
+    };
+    const startedAt = Date.now();
+    const send = () => fetch('/book-clicks', options);
+    send().then(response => {
+      if (response.status >= 500) throw Error('Book click unavailable');
+    }).catch(() => {
+      if (Date.now() - startedAt < 60000) send().catch(() => {});
+    });
+    document.dispatchEvent(new CustomEvent('book-link-selected', {detail:kind}));
+  }
+
+  document.addEventListener('click', bookClick);
+  document.addEventListener('auxclick', bookClick);
   const counter = document.querySelector('[data-visit-totals]');
   const info = document.getElementById('visit-info');
   const rules = info?.textContent;
@@ -47,8 +93,7 @@
     clearTimeout(timer);
     // One random receipt per entry, kept only in this page's memory.
     if (entry && !receipt) {
-      receipt = Array.from(crypto.getRandomValues(new Uint8Array(16)),
-        byte => byte.toString(16).padStart(2, '0')).join('');
+      receipt = newReceipt();
       firstAttempt = Date.now();
     }
     if (entry && Date.now() - firstAttempt >= 300000) entry = false;
