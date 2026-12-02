@@ -37,10 +37,10 @@
 <link rel="icon" href="/favicon.svg?v=20261112-identity" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261112-identity" sizes="180x180">
 <!-- doencourage analytics -->
+<script src="/home-visits.js?v=20261202" defer></script>
 <script src="/analytics.js?v=20261116-analytics-v3" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
 <!-- /doencourage analytics -->
-<link rel="stylesheet" href="/home-visits.css">
-<script defer src="/home-visits.js"></script>
+<link rel="stylesheet" href="/home-visits.css?v=20261202">
 </head>
 <body class="site-page home-page" data-page="home">
   <div data-site-header>
@@ -124,7 +124,8 @@
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>
           <p><span>이메일 <a href="mailto:hello@doencourage.com">hello@doencourage.com</a></span> <span>호스팅서비스제공자 Cloudflare, Inc.</span></p>
           <p><a href="https://doencourage.com/terms/">검사 서비스 이용약관</a> <a href="https://doencourage.com/privacy/">개인정보처리방침</a></p>
-          <p class="copyright"><span>© 2026 마음기록소</span><span data-visit-totals title="방문 통계 집계 대기 중">오늘 방문 — · 누적 방문 —</span></p>
+          <p class="copyright"><span>© 2026 마음기록소</span><button type="button" data-visit-totals aria-expanded="false" aria-controls="visit-info">방문 통계 확인 중</button></p>
+          <p id="visit-info" hidden>한국시간 자정에 오늘 방문이 새로 시작됩니다. 주소를 직접 열거나 외부 링크로 들어오면 1회로 셉니다. 새로고침, 뒤로 가기, 사이트 안에서의 이동은 제외합니다. 같은 사람이 다시 들어오면 방문 횟수가 늘 수 있습니다.</p>
         </div>
       </footer></div>
 </body>

@@ -10,14 +10,26 @@ const RESTRICTED = new Set([
 
 export default {
   async scheduled(_event, env) {
-    if (!env.CF_ANALYTICS_TOKEN || !env.CF_WEB_ANALYTICS_REPORT) return;
     const response = await visitArchive(env).fetch('https://internal/refresh', {method: 'POST'});
     if (!response.ok) throw Error('Visit totals refresh failed');
   },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/visit-totals.json') {
-      if (!['GET','HEAD'].includes(request.method)) return new Response(null, {status:405, headers:{Allow:'GET, HEAD'}});
+      if (request.method === 'POST') {
+        const id = request.headers.get('X-Entry');
+        if (!['doencourage.com', 'www.doencourage.com'].includes(url.hostname)
+            || request.headers.get('Origin') !== url.origin
+            || ![null, 'same-origin'].includes(request.headers.get('Sec-Fetch-Site'))
+            || !/^[0-9a-f]{32}$/.test(id)) return new Response(null, {status:403});
+        const agent = request.headers.get('User-Agent') || '';
+        if (!request.cf?.botManagement?.verifiedBot && agent &&
+            !/bot\b|spider|crawler|headless|lighthouse|facebookexternalhit|preview|googleother/i.test(agent)) {
+          return visitArchive(env).fetch('https://internal/entry', {method:'POST', headers:{'X-Entry':id}});
+        }
+      } else if (!['GET','HEAD'].includes(request.method)) {
+        return new Response(null, {status:405, headers:{Allow:'GET, HEAD, POST'}});
+      }
       const report = await visitArchive(env).fetch('https://internal/report');
       return request.method === 'HEAD' ? new Response(null, report) : report;
     }

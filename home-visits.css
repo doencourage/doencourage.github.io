@@ -6,11 +6,22 @@
   gap: 2px 16px;
 }
 .home-page [data-visit-totals] {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.6;
+  word-break: keep-all;
   color: #6e6c67;
   font-size: 12px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
+.home-page [data-visit-totals]::after { content: " ⓘ"; }
+.home-page #visit-info { max-width: 56ch; margin-left: auto; color: #6e6c67; font-size: 12px; }
+.home-page #visit-info[hidden] { display: none; }
 @media (max-width: 620px) {
   .home-page .footer-legal .copyright { flex-direction: column; }
 }
