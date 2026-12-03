@@ -1,5 +1,7 @@
 (function () {
-  const pathName = decodeURIComponent(location.pathname.split("/").pop() || "index.html");
+  const pathName = /^\/books(?:\/|\.html$|$)/.test(location.pathname) ? "book"
+    : /^\/media(?:\/|\.html$|$)/.test(location.pathname) ? "media"
+    : decodeURIComponent(location.pathname.split("/").pop() || "index.html");
   const current = pathName === "index.html" || pathName === "a.html" || pathName === "b.html"
     ? "home"
     : pathName.replace(/\.html$/, "");
@@ -13,8 +15,9 @@
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="마음기록소 홈">마음기록소</a>
         <nav class="site-menu" aria-label="주요 메뉴">
-          <a href="/book" ${current === "book" ? 'aria-current="page"' : ""}>책</a>
+          <a href="/books" ${current === "book" ? 'aria-current="page"' : ""}>책</a>
           <a href="/reading" ${readingCurrent ? 'aria-current="page"' : ""}>읽을거리</a>
+          <a href="/media" ${current === "media" ? 'aria-current="page"' : ""}>미디어</a>
           <a href="/about" ${current === "about" ? 'aria-current="page"' : ""}>출판사 소개</a>
         </nav>
       </header>`;
