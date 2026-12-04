@@ -92,3 +92,81 @@
   .home-imprint-logo img { width: 232px; }
   .home-imprint-logo img[alt="헤아담"] { width: 218px; }
 }
+
+/* Home imprint directory */
+.home-page .imprint-index {
+  display: grid;
+  grid-template-columns: minmax(155px, .27fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 3.4vw, 60px);
+  margin-block: 28px 0;
+  padding: 0;
+  border-block: 1px solid var(--rule);
+  border-top-color: var(--ink);
+  color: var(--ink);
+}
+.imprint-index h2 {
+  margin: 34px 0 0;
+  font: 650 clamp(24px, 2.1vw, 30px)/1.25 SUIT, sans-serif;
+  letter-spacing: -.055em;
+}
+.index-list { list-style: none; margin: 5px 0; padding: 0; }
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 52px);
+  padding: 17px 0;
+}
+.index-row + .index-row { border-top: 1px solid var(--rule); }
+.index-brand, .index-book {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.index-brand { column-gap: clamp(17px, 1.8vw, 31px); }
+.index-logo { display: block; flex: none; width: 142px; max-width: 100%; height: 54px; object-fit: contain; object-position: left center; }
+.index-logo[alt="헤아담"] { object-fit: scale-down; padding-right: 14px; }
+.index-logo[alt="심리서가"] { padding-right: 2px; }
+.index-topic { color: #4e534f; font: 450 15px/1.5 SUIT, sans-serif; letter-spacing: -.025em; word-break: keep-all; }
+.index-arrow { display: inline-block; margin-left: .43em; color: #535954; font: 400 1.13em/1 SUIT, sans-serif; vertical-align: -.015em; }
+.index-book { gap: 17px; }
+.index-cover { display: block; flex: none; width: 51px; height: auto; outline: 1px solid #24251e22; outline-offset: -1px; box-shadow: 1px 2px 4px #24251e15; }
+.index-title { color: var(--ink); font: 400 19px/1.55 MaruBuri, serif; letter-spacing: -.045em; word-break: keep-all; overflow-wrap: break-word; }
+.index-book:is(:hover, :focus-visible) .index-title,
+.index-brand:is(:hover, :focus-visible) .index-topic { text-decoration: underline; text-underline-offset: .22em; }
+.imprint-index a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.imprint-index + [data-site-footer] .site-footer { margin-top: 0; padding-top: 18px; border-top: 0; }
+.imprint-index + [data-site-footer] .footer-legal { margin-top: 0; padding-top: 0; border-top: 0; }
+
+@media (max-width: 1090px) {
+  .home-page .imprint-index { grid-template-columns: 145px minmax(0, 1fr); column-gap: 28px; }
+  .index-brand { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .index-logo { width: 129px; height: 43px; }
+  .index-topic { font-size: 14px; }
+  .index-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .home-page .imprint-index { display: block; }
+  .imprint-index h2 { margin: 0; padding: 23px 0 4px; font-size: 25px; }
+  .index-list { margin: 0 0 4px; }
+  .index-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: 16px; padding: 15px 0; }
+  .index-title { font-size: 16px; line-height: 1.4; }
+  .index-book { gap: 12px; }
+  .index-cover { width: 42px; }
+  .index-logo { width: 123px; height: 42px; }
+  .index-logo[alt="헤아담"] { padding-right: 12px; }
+  .index-topic { font-size: 13px; line-height: 1.45; }
+}
+@media (max-width: 359px) {
+  .index-row { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 9px; }
+  .index-topic { font-size: 12px; }
+  .index-cover { width: 36px; }
+  .index-book { gap: 8px; }
+  .index-title { font-size: 14px; }
+  .index-logo { width: 108px; height: 38px; }
+}
