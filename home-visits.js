@@ -4,10 +4,10 @@
   if (!hosts.includes(location.hostname) || window.__doencourageVisits) return;
   window.__doencourageVisits = true;
   const stores = new Map([
-    ['product.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
+    ['product.kyobobook.co.kr', 'kyobo'], ['search.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
     ['yes24.com', 'yes24'], ['aladin.co.kr', 'aladin'], ['smartstore.naver.com', 'naver']
   ]);
-  const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs']);
+  const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs', '/books/becoming-a-dad/prologue']);
 
   function newReceipt() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)),
@@ -21,7 +21,7 @@
     const clean = path => path.replace(/(?:\.html)?\/?$/, '');
     const target = clean(url.pathname);
     if (target === clean(location.pathname)) return;
-    if (target === '/book') return 'detail';
+    if (target === '/book' || target === '/books/becoming-a-dad') return 'detail';
     if (excerpts.has(target)) return 'excerpt';
   }
 
@@ -81,9 +81,9 @@
     const started = since.replaceAll('-', '.');
     const time = clock.format(new Date(updatedAt));
     const stale = Date.now() - Date.parse(updatedAt) > 120000;
-    counter.textContent = '오늘 ' + format.format(today) + '회 · 누적 방문 ' +
-      format.format(total) + '회 (' + started + '부터)' + (stale ? ' · ' + time + ' 기준' : '');
-    counter.title = '한국시간 ' + time + ' 기준 · 방문 집계 안내';
+    counter.textContent = '오늘 ' + format.format(today) + '회, 누적 방문 ' +
+      format.format(total) + '회 (' + started + '부터)' + (stale ? ', ' + time + ' 기준' : '');
+    counter.title = '방문 집계 안내 (한국시간 ' + time + ' 기준)';
     if (info) info.textContent = '2026.06.20에 문을 열었습니다. ' + started +
       '부터 확인된 방문 기록을 합산합니다. ' + rules;
   }
