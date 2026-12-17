@@ -17,6 +17,10 @@
     h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); margin: .45rem 0 1.5rem; line-height: 1.35; }
     h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
     p { margin: .5rem 0; line-height: 1.8; overflow-wrap: anywhere; }
+    /* 182판(대표님 「양쪽정렬」): 앱의 galpi-prose(src/index.css)와 같이 읽는 글은 음절 단위로 줄을 바꾸고 양쪽을 맞춘다. 제목은 왼쪽이다.
+       tools/prepare_account_help.mjs 가 이 style 을 공개 처리방침 쪽에도 그대로 쓴다. */
+    p, li { word-break: normal; line-break: strict; text-align: justify; }
+    h1, h2, h3 { word-break: keep-all; text-align: start; }
     section { border-top: 1px solid #4b4134; padding: 1.25rem 0; }
     .mail { display: inline-block; margin: .5rem 0; padding: .7rem 1.1rem; border-radius: .6rem; background: #dfb166; color: #1c160f; font-weight: 700; text-decoration: none; }
     a { color: #dfb166; }
