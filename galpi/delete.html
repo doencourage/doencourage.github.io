@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <!-- 124판: 가운데점을 쓰지 않는다(제목, 본문 모두). -->
   <title>감정갈피 계정 및 기록 삭제 요청</title>
   <link rel="canonical" href="https://doencourage.com/galpi/delete">
   <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #141210; color: #f3ece2; }
+    /* 2026-12-25 시행(대표님 「앱 기본인 화이트 풍으로」): 앱 src/index.css 의 .light(밝은 서재) 값을 옮겼다.
+       바탕 24 100% 99%, 글자 30 10% 18%, 보조 30 7% 42%, 살구 20 64% 45%, 구분선 25 42% 91%, 살구 바탕 26 100% 96%, 살구 테두리 26 81% 81%. */
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #FFFCFA; color: #332E29; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { max-width: 40rem; margin: auto; padding: 3rem clamp(1.25rem, 5vw, 3rem); }
-    header { border-top: 3px solid #d4a24e; padding-top: 1.5rem; }
-    .brand { color: #dfb166; font-weight: 700; }
+    header { border-top: 3px solid #BC5A29; padding-top: 1.5rem; }
+    .brand { color: #BC5A29; font-weight: 700; }
+    .date { color: #736B64; font-size: .9rem; margin: -1rem 0 1.25rem; }
     h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); margin: .45rem 0 1.5rem; line-height: 1.35; }
     h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
     p { margin: .5rem 0; line-height: 1.8; overflow-wrap: anywhere; }
@@ -21,38 +24,44 @@
        tools/prepare_account_help.mjs 가 이 style 을 공개 처리방침 쪽에도 그대로 쓴다. */
     p, li { word-break: normal; line-break: strict; text-align: justify; }
     h1, h2, h3 { word-break: keep-all; text-align: start; }
-    section { border-top: 1px solid #4b4134; padding: 1.25rem 0; }
-    .mail { display: inline-block; margin: .5rem 0; padding: .7rem 1.1rem; border-radius: .6rem; background: #dfb166; color: #1c160f; font-weight: 700; text-decoration: none; }
-    a { color: #dfb166; }
-    a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    section { border-top: 1px solid #F2E6DE; padding: 1.25rem 0; }
+    .mail { display: inline-block; margin: .5rem 0; padding: .7rem 1.1rem; border-radius: .6rem; background: #BC5A29; color: #FFFFFF; font-weight: 700; text-decoration: none; }
+    a { color: #BC5A29; }
+    a:focus-visible { outline: 3px solid #332E29; outline-offset: 4px; }
   </style>
 </head>
 <body>
   <main>
-    <header><span class="brand">감정갈피</span><h1>계정 및 기록 삭제 요청</h1></header>
+    <header><span class="brand">감정갈피</span><h1>계정 및 기록 삭제 요청</h1><p class="date">2026년 12월 25일 기준</p></header>
     <section>
       <h2>앱을 지웠거나 로그인할 수 없을 때</h2>
       <p>감정갈피에 가입한 이메일 주소에서 운영자에게 계정 삭제를 요청해 주세요. Google로 가입했다면 연결한 Google 계정의 이메일 주소를 사용해 주세요.</p>
       <a class="mail" href="mailto:do.encourage.go@gmail.com?subject=%5B%EA%B0%90%EC%A0%95%EA%B0%88%ED%94%BC%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">삭제 요청 메일 작성</a>
       <p>받는 주소는 <strong>do.encourage.go@gmail.com</strong>입니다. 메일 본문에 “감정갈피 계정과 기록 삭제를 요청합니다”라고 적어 보내 주세요. 가입한 메일함을 사용할 수 없는 경우에는 같은 주소로 본인 확인 방법을 문의해 주세요.</p>
-      <p>운영자가 본인 확인 후 처리 결과를 이메일로 안내합니다. 비밀번호나 이메일 인증번호는 보내지 마세요.</p>
+      <p>받은 날부터 10일 안에 처리하고, 결과를 메일로 알려 드립니다. 비밀번호나 이메일 인증번호는 보내지 마세요.</p>
     </section>
     <section>
       <h2>앱에서 직접 탈퇴할 때</h2>
       <p>마이페이지에서 <strong>회원 탈퇴</strong>를 누른 뒤 <strong>계정 삭제하고 탈퇴하기</strong>를 선택하세요. 첫 이용 동의 화면에서도 회원 탈퇴를 선택할 수 있습니다.</p>
+    </section>
+    <!-- 2026-12-25 시행: 약관 제4조와 같은 내용을 삭제 안내에도 둔다. -->
+    <section>
+      <h2>플러스를 구독 중일 때</h2>
+      <p>탈퇴해도 Google Play의 플러스 구독은 해지되지 않습니다. 탈퇴 전에 Google Play 앱의 구독 메뉴에서 먼저 해지해 주세요. 환불은 Google Play에서 신청하거나 위 메일로 요청해 주세요.</p>
     </section>
     <section id="records">
       <h2>계정을 유지하고 기록 일부만 삭제할 때</h2>
       <p>서재에서 책을 열고 지우려는 발췌나 감상의 휴지통 버튼을 누르세요. 확인 창에서 <strong>삭제하기</strong>를 선택하면 해당 기록이 삭제됩니다. 책 전체를 삭제하면 그 책에 쓴 발췌와 감상도 함께 삭제됩니다.</p>
       <!-- 181판: 179판에 생긴 기록 관리의 골라 지우기와 180판, 181판의 남기는 글을 적는다. -->
       <p>여러 기록을 한 번에 지우려면 마이페이지의 <strong>기록 관리</strong>에서 <strong>발췌 지우기</strong>나 <strong>감상 지우기</strong>를 고르세요. 이렇게 지워도 그 책의 내용 요약, AI 에세이와 지난 깊게 생각하기는 남고, 그 글 아래에 지운 기록이 있다는 표시가 붙습니다.</p>
-      <p>앱에 접근하기 어렵다면 가입한 이메일로 아래 버튼을 눌러 주세요. 책 제목과 기록 종류, 작성일 등 어떤 항목인지 구분할 단서만 알려 주세요. 감상 전문이나 사진, 비밀번호, 인증번호를 첨부할 필요는 없습니다. 운영자가 본인과 삭제 범위를 확인한 뒤 결과를 회신합니다.</p>
+      <p>앱에 접근하기 어렵다면 가입한 이메일로 아래 버튼을 눌러 주세요. 책 제목과 기록 종류, 작성일 등 어떤 항목인지 구분할 단서만 알려 주세요. 감상 전문이나 사진, 비밀번호, 인증번호를 첨부할 필요는 없습니다. 받은 날부터 10일 안에 처리하고, 결과를 메일로 알려 드립니다.</p>
       <a class="mail" href="mailto:do.encourage.go@gmail.com?subject=%5B%EA%B0%90%EC%A0%95%EA%B0%88%ED%94%BC%5D%20%EC%9D%BC%EB%B6%80%20%EA%B8%B0%EB%A1%9D%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">일부 기록 삭제 요청 메일 작성</a>
     </section>
     <section>
       <h2>탈퇴하면 삭제되는 정보</h2>
-      <p>탈퇴하면 감정갈피 계정, 서재에 담은 책과 발췌, 감상, 요약, 이전 버전에서 올린 사진, 저장한 생각과 남은 갈피가 삭제됩니다. 내 갤러리에 보관한 사진은 휴대폰에서 직접 관리합니다. 완료 후에는 계정으로 이 기록을 다시 열 수 없습니다.</p>
-      <p>탈퇴 전에 만든 백업에는 사본이 남을 수 있습니다. 운영자가 만드는 복구용 서재 백업의 보관 기준은 생성 시점부터 최대 30일입니다. 저장 장치가 꺼져 있거나 연결이 끊겨 정리가 지연되면 다시 연결되는 즉시 처리합니다. 백업에 남은 자료나 법령에 따른 보관 여부와 보관 기간은 위 이메일로 문의해 주세요.</p>
+      <p>탈퇴하면 감정갈피 계정, 서재에 담은 책과 발췌, 감상, 요약, 이전 버전에서 올린 사진, 저장한 생각과 남은 갈피를 서버에서 바로 지웁니다. 내 갤러리에 보관한 사진은 휴대폰에서 직접 관리합니다.</p>
+      <!-- 2026-12-25 시행(대표님 「권고안대로」): 백업은 몇 번 만드는지 적지 않고 지우는 기한만 적는다. -->
+      <p>복구용 백업에 남은 사본은 만든 날부터 30일 안에 지웁니다. 탈퇴를 마친 계정과 기록은 되살려 드리지 않습니다.</p>
     </section>
     <footer><p>감정갈피 운영 마음기록소</p><a href="privacy">개인정보 처리방침</a></footer>
   </main>
