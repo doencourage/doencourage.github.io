@@ -2,6 +2,7 @@
   const pathName = /^\/books\/becoming-a-dad\/prologue(?:\.html)?\/?$/.test(location.pathname) ? "reading"
     : /^\/books(?:\/|\.html$|$)/.test(location.pathname) ? "book"
     : /^\/media(?:\/|\.html$|$)/.test(location.pathname) ? "media"
+    : /^\/(?:apps|galpi|diary)(?:\/|\.html$|$)/.test(location.pathname) ? "apps"
     : decodeURIComponent(location.pathname.split("/").pop() || "index.html");
   const current = pathName === "index.html" || pathName === "a.html" || pathName === "b.html"
     ? "home"
@@ -19,6 +20,7 @@
           <a href="/books" ${current === "book" ? 'aria-current="page"' : ""}>책</a>
           <a href="/reading" ${readingCurrent ? 'aria-current="page"' : ""}>읽을거리</a>
           <a href="/media" ${current === "media" ? 'aria-current="page"' : ""}>미디어</a>
+          <a href="/apps" ${current === "apps" ? 'aria-current="page"' : ""}>앱</a>
           <a href="/about" ${current === "about" ? 'aria-current="page"' : ""}>출판사 소개</a>
         </nav>
       </header>`;
