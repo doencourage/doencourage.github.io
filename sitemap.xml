@@ -433,6 +433,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://doencourage.com/books</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/books/becoming-a-dad</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/books/becoming-a-dad/prologue</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/media</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/media/interviews</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/media/social</loc>
+  </url>
+  <url>
     <loc>https://doencourage.com/book</loc>
   </url>
   <url>
@@ -440,6 +458,18 @@
   </url>
   <url>
     <loc>https://doencourage.com/about</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/submission</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/apps</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/galpi/</loc>
+  </url>
+  <url>
+    <loc>https://doencourage.com/diary/</loc>
   </url>
   <url>
     <loc>https://doencourage.com/article</loc>
@@ -461,38 +491,5 @@
   </url>
   <url>
     <loc>https://doencourage.com/terms/</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/submission</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/books</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/books/becoming-a-dad</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/books/becoming-a-dad/prologue</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/media</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/media/interviews</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/media/social</loc>
-  </url>
-  <url>
-    <loc>https://doencourage.com/apps</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://doencourage.com/galpi</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://doencourage.com/diary</loc>
-    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

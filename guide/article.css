@@ -1,66 +1,117 @@
-/* Shared publisher typography; all legacy article rules stay inside this page. */
-.guide-page .article { padding: 32px 0 90px; }
-.guide-page .article .wrap { width: calc(100% - 40px); max-width: 720px; margin-inline: auto; }
-.guide-page .crumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; font-size: 14px; color: var(--muted); }
-.guide-page .crumb a { text-decoration: underline; text-underline-offset: 4px; }
-.guide-page .kicker { display: block; color: var(--label); font-size: 13px; margin: 0; }
-.guide-page .title { font-family: SUIT, sans-serif; font-size: 40px; font-weight: 650; line-height: 1.35; letter-spacing: -.04em; margin: 12px 0 0; overflow-wrap: anywhere; }
-.guide-page .byline { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin: 20px 0 32px; }
-.guide-page .ph { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
-.guide-page .ph img { width: 100%; height: 100%; object-fit: cover; }
-.guide-page .who b, .guide-page .who .role { display: block; }
-.guide-page .who br { display: none; }
-.guide-page .byline .meta { margin-left: 0; font-size: 13px; }
-.guide-page .tldr { background: var(--field); padding: 26px 30px; margin: 0 0 40px; }
-.guide-page .lab { color: var(--accent); font-size: 12px; font-weight: 650; margin-bottom: 12px; }
-.guide-page .tldr p { margin: 0; line-height: 1.85; }
-.guide-page .hero-fig { margin: 0 0 42px; }
+/* 부모를 위한 글. 바깥 틀은 공통 디자인을 따르고 글 안의 부품만 여기서 정한다. */
+.guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
+.guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
+.guide-page .title { margin: 0; font-size: clamp(31px, 4.2vw, 48px); font-weight: 700; line-height: 1.32; letter-spacing: -.035em; }
+.guide-page .article-description { margin: 22px 0 0; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.8; }
+.guide-page .byline { margin: 28px 0 0; }
+.guide-page .kicker { order: 1; margin: 6px 0 0; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.guide-page .tldr { order: 2; }
+
+.guide-page .tldr { margin: 40px 0 clamp(44px, 5vw, 64px); padding: clamp(26px, 3.4vw, 40px); background: var(--field); }
+.guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
+.guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
+.guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr em { color: var(--ink); font-weight: 650; }
+.guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
 .guide-page .hero-fig img { display: block; width: 100%; height: auto; }
-.guide-page figcaption { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 10px; }
-.guide-page .prose { font-size: 18px; line-height: 1.85; color: var(--body); overflow-wrap: anywhere; }
-.guide-page .prose p { margin: 0 0 1.35em; }
-.guide-page .prose h2 { color: var(--ink); font-size: 26px; font-weight: 650; line-height: 1.6; letter-spacing: -.035em; margin: 2.4em 0 .8em; }
-.guide-page .prose ul, .guide-page .prose ol { padding-left: 1.4em; margin: 0 0 1.6em; }
-.guide-page .prose li { margin-block: .6em; }
-.guide-page .prose a { text-decoration: underline; text-underline-offset: 4px; }
-.guide-page .pull { font-family: MaruBuri, serif; font-size: 24px; line-height: 1.8; border-left: 2px solid var(--accent); padding: 6px 0 6px 24px; margin: 40px 0; color: var(--ink); }
-.guide-page .pull p:last-child { margin-bottom: 0; }
-.guide-page .sources { border-top: 1px solid var(--rule); padding-top: 25px; margin-top: 50px; font-size: 13px; color: var(--muted); }
-.guide-page .faqsec { margin: 50px 0; }
-.guide-page .faqsec h2 { font-size: 23px; margin: 0 0 20px; }
+.guide-page .shared-card { max-width: 580px; margin: 48px auto; }
+.guide-page .shared-card img { display: block; width: 100%; height: auto; }
+.guide-page figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.guide-page .col:not(:has(.tldr)) + .prose { margin-top: clamp(36px, 4vw, 52px); }
+.guide-page .prose { font-size: 18px; line-height: 1.95; color: var(--body); letter-spacing: -.008em; overflow-wrap: anywhere; }
+.guide-page .prose p { margin: 0 0 1.5em; }
+.guide-page .prose h2 { margin: 2.5em 0 .8em; color: var(--ink); font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; line-height: 1.5; letter-spacing: -.035em; text-wrap: balance; }
+.guide-page .prose h3 { margin: 2em 0 .6em; color: var(--ink); font-size: 21px; font-weight: 700; line-height: 1.5; letter-spacing: -.03em; }
+.guide-page .prose ul, .guide-page .prose ol { margin: 0 0 1.6em; padding-left: 1.3em; }
+.guide-page .prose li { margin-block: .55em; }
+.guide-page .prose li::marker { color: var(--muted); }
+.guide-page .prose strong { color: var(--ink); font-weight: 650; }
+.guide-page .prose a { color: var(--accent); text-decoration: underline; }
+.guide-page .pull { margin: 2.2em 0; padding: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(23px, 2.7vw, 32px); line-height: 1.65; letter-spacing: -.03em; text-wrap: balance; }
+.guide-page .pull strong, .guide-page .pull b { font-weight: 400; color: inherit; }
+.guide-page .pull p { margin: 0; }
+
+/* 이름과 뜻을 짝지은 표. 왼쪽이 이름, 오른쪽이 뜻이다. */
+.guide-page .axes { margin: 2.2em 0; border-block: 1px solid var(--ink); }
+.guide-page .axes > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 28px; padding: 18px 0; }
+.guide-page .axes > div + div { border-top: 1px solid var(--rule); }
+.guide-page .axes b, .guide-page .prose h3 { text-wrap: balance; }
+.guide-page .axes b { color: var(--ink); font-weight: 650; line-height: 1.7; letter-spacing: -.02em; }
+.guide-page .axes span { font-size: 17px; line-height: 1.8; }
+
+/* 차례가 있는 설명. 번호 칸을 따로 두어 제목과 글의 왼쪽을 맞춘다. */
+.guide-page .lenses { margin: 2.2em 0; border-top: 1px solid var(--ink); }
+.guide-page .lens { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 26px 0 28px; }
+.guide-page .lens + .lens { border-top: 1px solid var(--rule); }
+.guide-page .lens .n { grid-row: 1 / span 2; color: var(--muted); font-size: 21px; font-weight: 400; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.guide-page .lens > :not(.n) { grid-column: 2; }
+.guide-page .prose .lens h3 { margin: 0; }
+.guide-page .prose .lens p { margin: 12px 0 0; }
+.guide-page .lens .tool { display: block; margin-top: 2px; color: var(--muted); font-size: 16px; font-weight: 400; letter-spacing: -.01em; }
+
+.guide-page .faqsec { margin: clamp(64px, 8vw, 104px) 0 0; padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .faqsec h2, .guide-page .related > h2, .guide-page .related .lab { margin: 0 0 14px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
 .guide-page .faqsec details { border-top: 1px solid var(--rule); }
-.guide-page .faqsec details:last-child { border-bottom: 1px solid var(--rule); }
-.guide-page .faqsec summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
-.guide-page .faq-a { padding: 0 0 22px; font-size: 16px; line-height: 1.9; color: var(--body); }
+.guide-page .faqsec details:first-of-type { border-top: 0; }
+.guide-page .faqsec summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; padding: 14px 0; cursor: pointer; list-style: none; font-size: 18px; font-weight: 650; line-height: 1.55; letter-spacing: -.02em; }
+.guide-page .faqsec summary::-webkit-details-marker { display: none; }
+.guide-page .faqsec summary::after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-right: 4px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: translateY(-3px) rotate(45deg); transition: transform 140ms ease-out; }
+.guide-page .faqsec details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.guide-page .faq-a { padding: 0 32px 26px 0; color: var(--body); font-size: 17px; line-height: 1.9; }
 .guide-page .faq-a p { margin: 0; }
-.guide-page .authorcard { display: flex; gap: 18px; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 28px; margin: 50px 0 36px; font-size: 13px; color: var(--muted); }
-.guide-page .authorcard .nm { font-size: 16px; font-weight: 650; color: var(--ink); }
-.guide-page .authorcard .creds { margin-top: 8px; }
+
+.guide-page .sources { margin-top: clamp(56px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.guide-page .sources ol { margin: 0; padding-left: 1.3em; }
+.guide-page .sources li { margin-block: .5em; }
+.guide-page .sources ul { margin: 0; padding: 0; list-style: none; }
+.guide-page .sources a { color: var(--accent); text-decoration: underline; }
+.guide-page .sources ul + ul { margin-top: 18px; }
+.guide-page .article-source { margin-top: 28px; }
+.guide-page .sources + .article-source { border-top: 0; padding-top: 0; margin-top: 20px; }
+
+.guide-page .authorcard { display: flex; align-items: center; gap: 22px; margin: 28px 0 0; padding: 28px 0 0; border-top: 1px solid var(--rule); }
+.guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
+.guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
+.guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
-.guide-page .softcta { padding: 28px; border-top: 1px solid var(--rule); background: var(--field); margin: 48px 0; }
+
+.guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
-.guide-page .softcta p { margin: 0 0 14px; font-size: 16px; line-height: 1.85; }
-.guide-page .softcta .service-scope { font-size: 13px; color: var(--muted); }
-.guide-page .softcta .btn { display: inline-flex; gap: 28px; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 650; }
-.guide-page .related .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-.guide-page .rcard { display: block; border-top: 1px solid var(--rule); padding: 22px 0; }
-.guide-page .rcard .b { color: var(--muted); font-size: 12px; }
-.guide-page .rcard h4 { font-size: 19px; line-height: 1.6; margin: 8px 0; }
-.guide-page .rcard p { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 0; }
-@media (max-width: 620px) {
-  .guide-page .article { padding-top: 24px; padding-bottom: 60px; }
-  .guide-page .article .wrap { width: calc(100% - 40px); }
-  .guide-page .crumb { margin-bottom: 32px; }
+.guide-page .softcta p { margin: 0 0 14px; }
+
+.guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .related .grid { display: block; }
+.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
+.guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
+.guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
+.guide-page .rcard p { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+
+@media (max-width: 480px) {
+  .guide-page .prose { font-size: 17.5px; }
   .guide-page .title br { display: none; }
-  .guide-page .byline .meta { flex-basis: 100%; margin: 0; }
-  .guide-page .tldr, .guide-page .softcta { padding: 22px 20px; }
-  .guide-page .prose { font-size: 18px; }
-  .guide-page .title { font-size: 30px; }
-  .guide-page .prose h2 { font-size: 23px; }
-  .guide-page .pull { font-size: 21px; padding-left: 18px; }
-  .guide-page .related .grid { grid-template-columns: 1fr; }
+  .guide-page .faq-a { padding-right: 0; }
+  .guide-page .axes > div { grid-template-columns: minmax(0, 1fr); padding: 16px 0 17px; }
+  .guide-page .axes b br { display: none; }
+  .guide-page .lens { grid-template-columns: 32px minmax(0, 1fr); }
 }
-.guide-page .sources { overflow-wrap: anywhere; }
-.guide-page .sources ol { padding-left: 1.4em; }
-.guide-page .sources li { margin-block: .6em; }
+
+/* 줄표로 이은 큰 제목은 뒷말을 아랫줄에 작게 둔다. 줄표는 읽어 주는 기기에만 남긴다 */
+.guide-page .title-dash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.guide-page h1 .title-sub { display: block; margin-top: 12px; font-size: .56em; font-weight: 500; line-height: 1.5; letter-spacing: -.025em; color: var(--body); }
+.guide-page :is(h2, h3) .title-sub { display: block; margin-top: 4px; color: var(--body); font-size: .8em; font-weight: 500; line-height: 1.55; letter-spacing: -.02em; }
+.guide-page .rcard .title-sub { margin-top: 0; color: var(--muted); font-weight: 400; }
+.guide-page .authorcard .role, .guide-page .authorcard .creds span { text-wrap: balance; }
+.guide-page summary { text-wrap: balance; }
+.guide-page .prose .sample { padding: 24px 28px; background: var(--field); font-size: 17px; }
+/* 화면 글꼴에 없는 ć 때문에 이름 전체를 기본 글꼴로 적는다 */
+.guide-page .latin { font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .96em; }
+/* 휴대폰: 글쓴이 칸을 넓혀 자격 줄이 낱말 가운데서 갈라지지 않게 한다 */
+@media (max-width: 480px) {
+  .guide-page .authorcard { gap: 16px; align-items: flex-start; }
+  .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
+}

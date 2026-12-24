@@ -152,9 +152,9 @@
       bookObserver.disconnect(); bookObserver = null;
       homeBook.dataset.homeBookMotion = 'running';
       bookAnimation = homeBook.animate([
-        {transform: 'translateY(-8px) rotateY(0deg)'},
-        {transform: 'translateY(-8px) rotateY(8deg)', offset: 0.45},
-        {transform: 'translateY(-8px) rotateY(0deg)'}
+        {transform: 'translateY(-8px) rotateY(var(--book-rest))'},
+        {transform: 'translateY(-8px) rotateY(calc(var(--book-rest) - 12deg))', offset: 0.45},
+        {transform: 'translateY(-8px) rotateY(var(--book-rest))'}
       ], {duration: 600, easing: 'ease-in-out'});
       bookAnimation.finished.then(finishBook, finishBook);
     }, {threshold: 0.45});

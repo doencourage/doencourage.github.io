@@ -19,6 +19,7 @@
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
+.about-page [data-visit-totals][hidden] { display: none; }
 .about-page [data-visit-totals]:focus-visible,
 .about-page [data-visit-totals][aria-expanded="true"] { color: #6e6c67; }
 .about-page #visit-info { max-width: 56ch; margin-left: auto; color: #6e6c67; font-size: 12px; }

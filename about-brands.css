@@ -1,172 +1,65 @@
-/* Horizontal imprint lockups share the existing typography, rules and page grid. */
-.about-page .principles-motto {
-  margin: 0 0 32px;
-  font-family: "MaruBuri", serif;
-  font-size: 24px;
-  line-height: 1.6;
-  letter-spacing: -.035em;
-}
+/* 출판 브랜드: 첫 화면의 3칸과 출판사 소개 화면 */
+.imprint-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); margin: 0; padding: 6px 0 0; list-style: none; }
+.imprint-grid li { display: flex; flex-direction: column; }
+.imprint-grid .imprint-link { display: block; }
+.imprint-grid .imprint-link img { display: block; width: auto; height: 44px; max-width: 100%; object-fit: contain; object-position: left center; }
+.imprint-grid .imprint-link span { display: block; margin-top: 18px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.imprint-grid .imprint-title { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 16px; font-weight: 600; }
 
-.about-page .imprint-heading {
-  width: 300px;
-  max-width: 100%;
-  text-align: left;
-}
+.about-page main > .page-shell:first-child { padding-bottom: 0; }
+.about-page .page-lead h1 { font-size: clamp(42px, 5.9vw, 82px); line-height: 1.16; letter-spacing: -.04em; }
+/* 첫머리 오른쪽에 펴낸 책 2권을 실제 크기 비율로 세운다 */
+.about-page .about-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: end; gap: 24px clamp(24px, 3vw, 48px); max-width: none; margin-bottom: clamp(36px, 4vw, 60px); }
+.about-books { --mm: clamp(1.2px, .125vw, 1.75px); display: flex; align-items: flex-end; justify-content: flex-end; }
+.about-books .book-stand { --book-height: calc(var(--mm) * 210); --book-rest: 24deg; padding: 0 14px 10px; }
+.about-books .book-stand.essay { --book-height: calc(var(--mm) * 200); }
+.manifesto { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(32px, 5vw, 72px); padding-block: 34px clamp(72px, 9vw, 136px); border-top: 1px solid var(--ink); }
+.manifesto h2 { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; }
+.manifesto-copy p { max-width: 36em; margin: 0 0 1.2em; }
+.manifesto-copy p:last-child { margin-bottom: 0; }
+.principles { background: var(--field); }
+.principles .page-shell { padding-block: clamp(72px, 9vw, 136px); }
+.principles-motto { margin: 14px 0 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; letter-spacing: -.02em; color: var(--body); }
+.principle-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: clamp(40px, 5vw, 68px); }
+.principle { padding-top: 22px; border-top: 1px solid var(--ink); }
+.principle h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; }
+.principle p { margin: 12px 0 0; color: var(--body); font-size: 17px; line-height: 1.85; }
 
-.about-page .imprint-heading h3 {
-  width: 100%;
-  height: 104px;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  line-height: 0;
-}
+.about-imprints { padding-bottom: 0; }
+.imprints-intro { max-width: 34em; margin: 16px 0 clamp(36px, 4vw, 56px); color: var(--body); font-size: 18px; line-height: 1.85; }
+.imprint-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 72px); padding-block: clamp(40px, 5vw, 68px); border-top: 1px solid var(--rule); }
+.imprints-intro + .imprint-detail { border-top-color: var(--ink); }
+.imprint-heading h3 { margin: 0; line-height: 0; }
+.imprint-heading p { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
+.imprint-logo { display: block; width: auto; height: 60px; max-width: 100%; object-fit: contain; object-position: left center; }
+.imprint-statement { margin: 0 0 18px; font-size: clamp(22px, 2.1vw, 28px); font-weight: 650; line-height: 1.5; letter-spacing: -.03em; color: var(--ink); }
+.imprint-copy > p:not([class]) { max-width: 38em; margin: 0; color: var(--body); font-size: 17px; line-height: 1.9; }
+.imprint-book { display: inline-flex; align-items: center; gap: 20px; margin: 28px 0 0; font-size: 17px; font-weight: 600; }
+.imprint-book img { display: block; width: 64px; height: auto; box-shadow: 0 1px 2px rgba(20, 24, 30, .22), 0 10px 18px -8px rgba(20, 24, 30, .36); }
 
-.about-page .imprint-logo {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
+.about-page .split-block { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 72px); padding-block: 30px clamp(64px, 7vw, 104px); border-top: 1px solid var(--ink); }
+.about-page .split-block p { max-width: 38em; margin: 0 0 16px; color: var(--body); font-size: 17px; line-height: 1.9; }
+.about-page .split-block h2 { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; }
+.about-apps-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.about-page .submission-email { margin-bottom: 10px; }
+.about-page .split-block:last-child { padding-bottom: 0; }
 
-.about-page .imprint-logo-maum { width: 280px; }
-.about-page .imprint-logo-haeadam { width: 264px; }
-.about-page .imprint-logo-simriseoga { width: 280px; }
-.about-page .imprint-heading p { margin-top: 16px; }
-
-.about-page .imprint-copy .imprint-statement {
-  margin-bottom: 20px;
-  font-family: "MaruBuri", serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -.04em;
+@media (max-width: 900px) {
+  .manifesto, .imprint-detail, .about-page .split-block, .about-page .about-lead { grid-template-columns: minmax(0, 1fr); }
+  .about-books { --mm: min(.205vw, 1.6px); justify-content: center; }
+  .about-books .book-stand { padding-inline: 9px; }
+  .principle-list { grid-template-columns: minmax(0, 1fr); }
+  .imprint-grid { grid-template-columns: minmax(0, 1fr); }
+  .imprint-grid li { padding-top: 24px; border-top: 1px solid var(--rule); }
+  .imprint-grid li:first-child { padding-top: 0; border-top: 0; }
+  .imprint-logo { height: 52px; }
 }
-
-.home-page .home-imprints {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 48px;
-  align-items: stretch;
-  padding: 28px 0 30px;
-}
-.home-page .home-imprints h2 { grid-column: 1 / -1; }
-.home-page .home-imprints a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 86px auto;
-  align-items: center;
-  gap: 12px 10px;
-  min-width: 0;
-}
-.home-page .home-imprints .home-imprint-logo {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  height: 86px;
-}
-.home-imprint-logo img { display: block; width: 232px; max-width: 100%; height: auto; }
-.home-imprint-logo img[alt="헤아담"] { width: 218px; }
-.home-page .home-imprints .home-imprint-topic { line-height: 1.6; word-break: keep-all; }
-.home-page .home-imprints .brand-arrow { align-self: center; }
-
-@media (max-width: 1100px) {
-  .home-page .home-imprints { column-gap: 30px; }
-  .home-imprint-logo img { width: 210px; }
-  .home-imprint-logo img[alt="헤아담"] { width: 198px; }
-}
-@media (max-width: 870px) {
-  .about-page .imprint-heading { width: 100%; }
-  .about-page .imprint-heading h3 { height: 92px; }
-  .about-page .imprint-logo-maum, .about-page .imprint-logo-simriseoga { width: 240px; }
-  .about-page .imprint-logo-haeadam { width: 226px; }
-  .about-page .imprint-heading p { margin-top: 12px; }
-  .home-page .home-imprints { column-gap: 24px; }
-}
-
-@media (max-width: 620px) {
-  .about-page .principles-motto { font-size: 21px; margin-bottom: 28px; }
-  .about-page .imprint-copy .imprint-statement { font-size: 22px; margin-bottom: 16px; }
-  .home-page .home-imprints { grid-template-columns: 1fr; gap: 0; padding: 22px 0; }
-  .home-page .home-imprints h2 { margin-bottom: 6px; }
-  .home-page .home-imprints a { padding: 18px 0; gap: 6px 12px; }
-  .home-page .home-imprints a + a { border-top: 1px solid var(--rule); }
-  .home-imprint-logo img { width: 232px; }
-  .home-imprint-logo img[alt="헤아담"] { width: 218px; }
-}
-
-/* Home imprint directory */
-.home-page .imprint-index {
-  display: grid;
-  grid-template-columns: minmax(155px, .27fr) minmax(0, 1fr);
-  column-gap: clamp(24px, 3.4vw, 60px);
-  margin-block: 28px 0;
-  padding: 0;
-  border-block: 1px solid var(--rule);
-  border-top-color: var(--ink);
-  color: var(--ink);
-}
-.imprint-index h2 {
-  margin: 34px 0 0;
-  font: 650 clamp(24px, 2.1vw, 30px)/1.25 SUIT, sans-serif;
-  letter-spacing: -.055em;
-}
-.index-list { list-style: none; margin: 5px 0; padding: 0; }
-.index-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 3vw, 52px);
-  padding: 17px 0;
-}
-.index-row + .index-row { border-top: 1px solid var(--rule); }
-.index-brand, .index-book {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  color: var(--ink);
-  text-decoration: none;
-}
-.index-brand { column-gap: clamp(17px, 1.8vw, 31px); }
-.index-logo { display: block; flex: none; width: 142px; max-width: 100%; height: 54px; object-fit: contain; object-position: left center; }
-.index-logo[alt="헤아담"] { object-fit: scale-down; padding-right: 14px; }
-.index-logo[alt="심리서가"] { padding-right: 2px; }
-.index-topic { color: #4e534f; font: 450 15px/1.5 SUIT, sans-serif; letter-spacing: -.025em; word-break: keep-all; }
-.index-arrow { display: inline-block; margin-left: .43em; color: #535954; font: 400 1.13em/1 SUIT, sans-serif; vertical-align: -.015em; }
-.index-book { gap: 17px; }
-.index-cover { display: block; flex: none; width: 51px; height: auto; outline: 1px solid #24251e22; outline-offset: -1px; box-shadow: 1px 2px 4px #24251e15; }
-.index-title { color: var(--ink); font: 400 19px/1.55 MaruBuri, serif; letter-spacing: -.045em; word-break: keep-all; overflow-wrap: break-word; }
-.index-book:is(:hover, :focus-visible) .index-title,
-.index-brand:is(:hover, :focus-visible) .index-topic { text-decoration: underline; text-underline-offset: .22em; }
-.imprint-index a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.imprint-index + [data-site-footer] .site-footer { margin-top: 0; padding-top: 18px; border-top: 0; }
-.imprint-index + [data-site-footer] .footer-legal { margin-top: 0; padding-top: 0; border-top: 0; }
-
-@media (max-width: 1090px) {
-  .home-page .imprint-index { grid-template-columns: 145px minmax(0, 1fr); column-gap: 28px; }
-  .index-brand { flex-direction: column; align-items: flex-start; gap: 1px; }
-  .index-logo { width: 129px; height: 43px; }
-  .index-topic { font-size: 14px; }
-  .index-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  .home-page .imprint-index { display: block; }
-  .imprint-index h2 { margin: 0; padding: 23px 0 4px; font-size: 25px; }
-  .index-list { margin: 0 0 4px; }
-  .index-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: 16px; padding: 15px 0; }
-  .index-title { font-size: 16px; line-height: 1.4; }
-  .index-book { gap: 12px; }
-  .index-cover { width: 42px; }
-  .index-logo { width: 123px; height: 42px; }
-  .index-logo[alt="헤아담"] { padding-right: 12px; }
-  .index-topic { font-size: 13px; line-height: 1.45; }
-}
-@media (max-width: 359px) {
-  .index-row { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 9px; }
-  .index-topic { font-size: 12px; }
-  .index-cover { width: 36px; }
-  .index-book { gap: 8px; }
-  .index-title { font-size: 14px; }
-  .index-logo { width: 108px; height: 38px; }
+@media (min-width: 721px) and (max-width: 900px) {
+  .about-page .about-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+  .about-books { --mm: .128vw; justify-content: flex-end; }
+  .about-books .book-stand { padding-inline: 8px; }
+  .principle-list, .imprint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .principle-list { gap: 28px; }
+  .principle h3 { font-size: 20px; }
+  .imprint-grid li, .imprint-grid li:first-child { padding-top: 0; border-top: 0; }
 }

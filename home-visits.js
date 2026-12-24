@@ -4,7 +4,7 @@
   if (!hosts.includes(location.hostname) || window.__doencourageVisits) return;
   window.__doencourageVisits = true;
   const stores = new Map([
-    ['product.kyobobook.co.kr', 'kyobo'], ['search.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
+    ['product.kyobobook.co.kr', 'kyobo'], ['ebook-product.kyobobook.co.kr', 'kyobo'], ['search.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
     ['yes24.com', 'yes24'], ['aladin.co.kr', 'aladin'], ['smartstore.naver.com', 'naver']
   ]);
   const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs', '/books/becoming-a-dad/prologue']);
@@ -74,9 +74,10 @@
   function display() {
     if (!counter) return;
     if (!snapshot || snapshot.date !== day.format(Date.now())) {
-      counter.textContent = failures ? '방문 통계 재확인 중' : '방문 통계 확인 중';
+      counter.hidden = true;
       return;
     }
+    counter.hidden = false;
     const {today, total, since, updatedAt} = snapshot;
     const started = since.replaceAll('-', '.');
     const time = clock.format(new Date(updatedAt));

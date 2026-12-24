@@ -123,8 +123,10 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="/site-v6.css?v=20261112-identity"><link rel="stylesheet" href="/guide/article.css?v=20261112-motion"><script src="/app.js?v=20261204-books" defer></script><script src="/interaction.js?v=20261112-motion" defer></script>
-<link rel="stylesheet" href="/editorial.css?v=20261112-identity">
+  <link rel="preload" href="/assets/fonts/maum-sans-20261225.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/site-v6.css?v=20261225-shelf"><link rel="stylesheet" href="/guide/article.css?v=20261225-shelf"><script src="/app.js?v=20261225-shelf" defer></script><script src="/interaction.js?v=20261225-shelf" defer></script>
+<link rel="stylesheet" href="/editorial.css?v=20261225-shelf">
 <!-- doencourage analytics -->
 <script src="/home-visits.js?v=20261204-books" defer></script>
 <script src="/analytics.js?v=20261204-books" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
@@ -137,18 +139,18 @@
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="마음기록소 홈">마음기록소</a>
         <nav class="site-menu" aria-label="주요 메뉴">
-          <a href="/books" >책</a>
+          <a href="/books">책</a>
           <a href="/reading" aria-current="page">읽을거리</a>
           <a href="/media">미디어</a>
           <a href="/apps">앱</a>
-          <a href="/about" >출판사 소개</a>
+          <a href="/about">출판사 소개</a>
         </nav>
-      </header></div><article class="article" id="main">
+      </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리로 돌아가기</a></nav>
+    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
 
     <div class="col">
-      <div class="kicker article-classification"><span class="kind-label">심리학 해설</span><span class="topic-label">지능과 학습</span></div>
+      <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">지능과 학습</span></div>
       <h1 class="title">심리평가 보고서 (결과지) 읽는 법</h1>
       <p class="article-description">FSIQ, 95% 신뢰구간, 73%ile… 암호 같은 심리평가 결과지, 부모가 직접 읽는 법. 분류표, 백분위, 신뢰구간, 다섯 지표 네 가지 도구로 결과지 첫 페이지를 해독하는 법을 임상심리전문가가 안내합니다.</p>
 
@@ -161,12 +163,12 @@
     </div>
 
     <div class="col prose">
-      <p>검사 피드백을 받고 집에 돌아온 저녁, 식탁 위에 놓인 결과지 한 장. 펼쳐 보면 표와 그래프, 낯선 영어 약자(FSIQ, VCI, VSI…)가 빼곡하고 그 사이에 ‘평균 상’이니 ‘73%ile’이니 ‘95% 신뢰구간’이니 하는 처음 보는 말이 적혀 있습니다. 검사실에서 들은 설명은 분명 친절했는데, 결과지만 손에 들면 다시 흐릿해지지요. 결과지 첫 문장은 대개 이렇게 생겼습니다.</p>
-      <p style="padding:1rem 1.2rem;background:rgba(188,108,37,.05);border-left:2px solid var(--rust-soft);border-radius:6px;font-size:.98rem;color:#5b5750">“한국판 웩슬러 지능검사(K-WISC-V)로 측정한 결과, 전체지능지수(FSIQ)는 109(95% 신뢰구간 103-115)로 <b>[평균]</b> 수준에 속하며, 동일 연령대의 73%ile에 해당한다. 언어이해 지표가 [평균 상], 나머지 지표는 [평균] 수준으로, 전반적으로 고르게 발달된 것으로 사료된다.”</p>
+      <p>검사 피드백을 받고 집에 돌아온 저녁, 식탁 위에 놓인 결과지 한 장. 펼쳐 보면 표와 그래프, 낯선 영어 약자(FSIQ, VCI, VSI…)⁠가 빼곡하고 그 사이에 ‘평균 상’⁠이니 ‘73%ile’⁠이니 ‘95% 신뢰구간’⁠이니 하는 처음 보는 말이 적혀 있습니다. 검사실에서 들은 설명은 분명 친절했는데, 결과지만 손에 들면 다시 흐릿해지지요. 결과지 첫 문장은 대개 이렇게 생겼습니다.</p>
+      <p class="sample">“한국판 웩슬러 지능검사(K-⁠WISC-⁠V)⁠로 측정한 결과, 전체지능지수(FSIQ)⁠는 109(95% 신뢰구간 103-115)⁠로 <b>[평균]</b> 수준에 속하며, 동일 연령대의 73%ile에 해당한다. 언어이해 지표가 [평균 상], 나머지 지표는 [평균] 수준으로, 전반적으로 고르게 발달된 것으로 사료된다.”</p>
       <p>이 한 문장 안에 네 가지 도구가 다 들어 있습니다. 하나씩 꺼내 보겠습니다.</p>
 
-      <h2>도구 ① 분류표 — 점수의 위치를 읽습니다</h2>
-      <p>지능은 평균이 100점입니다. 학교 시험의 100점 만점과는 다른, 통계상의 기준점이에요. 그리고 전체 아이의 약 절반이 90~109점 사이에 모입니다. 이 구간을 ‘평균’이라 부르지요. 그러니 109점은 평균 범위의 가장 높은 끝자락, 평균에 속하되 그중에서는 꽤 잘하는 편입니다. 아래 표로 우리 아이 점수가 어디쯤인지 확인하실 수 있어요.</p>
+      <h2>도구 ① 분류표<span class="title-dash"> — </span><span class="title-sub">점수의 위치를 읽습니다</span></h2>
+      <p>지능은 평균이 100점입니다. 학교 시험의 100점 만점과는 다른, 통계상의 기준점이에요. 그리고 전체 아이의 약 절반이 90~109점 사이에 모입니다. 이 구간을 ‘평균’⁠이라 부르지요. 그러니 109점은 평균 범위의 가장 높은 끝자락, 평균에 속하되 그중에서는 꽤 잘하는 편입니다. 아래 표로 우리 아이 점수가 어디쯤인지 확인하실 수 있어요.</p>
       <div class="axes">
         <div><b>130 이상</b><span>매우 우수, 상위 2%</span></div>
         <div><b>120~129</b><span>우수, 상위 3~8%</span></div>
@@ -176,22 +178,22 @@
         <div><b>70~79</b><span>낮음, 상위 92~97%</span></div>
         <div><b>69 이하</b><span>매우 낮음, 상위 98% 이상</span></div>
       </div>
-      <p>여기서 기억할 건 하나예요. ‘평균’은 잘하고 못하고를 가르는 말이 아니라 통계적 위치를 나타내는 라벨입니다. ‘평균 수준’이라는 표현에 마음이 내려앉으실 필요가 없어요.</p>
+      <p>여기서 기억할 건 하나예요. ‘평균’⁠은 잘하고 못하고를 가르는 말이 아니라 통계적 위치를 나타내는 라벨입니다. ‘평균 수준’⁠이라는 표현에 마음이 내려앉으실 필요가 없어요.</p>
 
-      <h2>도구 ② 백분위 — 73%ile가 왜 상위 27%인가</h2>
-      <p>많은 부모님이 여기서 고개를 갸웃하십니다. “109점이면 상위 27%라던데, 왜 결과지엔 73%ile라고 쓰지?” 백분위(%ile)는 ‘나보다 낮은 점수를 받은 아이가 몇 명인가’를 보는 숫자예요. 100명이 키 순서로 섰다고 해 봅시다. 우리 아이가 73%ile이면 100명 중 73명이 우리 아이보다 작다는 뜻이고, 앞에서 세면 27번째로 큰 아이가 됩니다.</p>
-      <p>즉 ‘상위 27%’와 ‘73%ile’는 같은 위치를 다르게 부른 것뿐이에요. 상위 27%는 나보다 높은 사람에, 73%ile는 나보다 낮은 사람에 초점을 둡니다. 전 세계 전문가들이 소통 기준을 ‘나보다 낮은 사람의 비율’ 하나로 통일했기 때문에, 결과지에는 백분위로 적힙니다. 낯설어 보여도 뜻은 단순해요.</p>
+      <h2>도구 ② 백분위<span class="title-dash"> — </span><span class="title-sub">73%ile가 왜 상위 27%인가</span></h2>
+      <p>많은 부모님이 여기서 고개를 갸웃하십니다. “109점이면 상위 27%라던데, 왜 결과지엔 73%ile라고 쓰지?” 백분위(%ile)⁠는 ‘나보다 낮은 점수를 받은 아이가 몇 명인가’⁠를 보는 숫자예요. 100명이 키 순서로 섰다고 해 봅시다. 우리 아이가 73%ile이면 100명 중 73명이 우리 아이보다 작다는 뜻이고, 앞에서 세면 27번째로 큰 아이가 됩니다.</p>
+      <p>즉 ‘상위 27%’⁠와 ‘73%ile’⁠는 같은 위치를 다르게 부른 것뿐이에요. 상위 27%는 나보다 높은 사람에, 73%ile는 나보다 낮은 사람에 초점을 둡니다. 전 세계 전문가들이 소통 기준을 ‘나보다 낮은 사람의 비율’ 하나로 통일했기 때문에, 결과지에는 백분위로 적힙니다. 낯설어 보여도 뜻은 단순해요.</p>
 
-      <h2>도구 ③ 신뢰구간 — 점수를 하나의 점이 아니라 범위로 봅니다</h2>
-      <p>109 옆의 작은 글씨 ‘95% 신뢰구간 103-115’가 실은 더 중요한 단서입니다. 검사에는 그날의 컨디션 같은 약간의 오차가 늘 있어서, 점수는 하나의 값이 아니라 폭을 가진 범위로 이해하는 게 정확해요. “실제 능력은 95% 확률로 103~115점 사이”라는 뜻입니다. 이 이야기는 <a href="/guide/iq-%EC%88%AB%EC%9E%90-%ED%95%98%EB%82%98">IQ 숫자 하나가 아이를 다 말해주지 않는다</a>에서 더 자세히 풀어 두었습니다.</p>
+      <h2>도구 ③ 신뢰구간<span class="title-dash"> — </span><span class="title-sub">점수를 하나의 점이 아니라 범위로 봅니다</span></h2>
+      <p>109 옆의 작은 글씨 ‘95% 신뢰구간 103-115’⁠가 실은 더 중요한 단서입니다. 검사에는 그날의 컨디션 같은 약간의 오차가 늘 있어서, 점수는 하나의 값이 아니라 폭을 가진 범위로 이해하는 게 정확해요. “실제 능력은 95% 확률로 103~115점 사이”⁠라는 뜻입니다. 이 이야기는 <a href="/guide/iq-%EC%88%AB%EC%9E%90-%ED%95%98%EB%82%98">IQ 숫자 하나가 아이를 다 말해주지 않는다</a>에서 더 자세히 풀어 두었습니다.</p>
 
-      <h2>도구 ④ 다섯 지표 — 균형을 살핍니다</h2>
-      <p>마지막 문장의 “전반적으로 고르게 발달”은, 지능을 이루는 다섯 영역(언어이해, 시공간, 유동추론, 작업기억, 처리속도)이 비슷한 굵기라는 뜻입니다. 다섯이 고르면 전체 점수 하나로도 아이를 잘 설명할 수 있어요. 반대로 지표 사이 차이가 크면, 평균 점수만 봐선 아이가 실제로 겪는 어려움을 놓칩니다. 각 지표가 무엇을 재는지는 <a href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C">WISC-V 다섯 가지 힘</a>에서 하나씩 보실 수 있어요.</p>
+      <h2>도구 ④ 다섯 지표<span class="title-dash"> — </span><span class="title-sub">균형을 살핍니다</span></h2>
+      <p>마지막 문장의 “전반적으로 고르게 발달”⁠은, 지능을 이루는 다섯 영역(언어이해, 시공간, 유동추론, 작업기억, 처리속도)⁠이 비슷한 굵기라는 뜻입니다. 다섯이 고르면 전체 점수 하나로도 아이를 잘 설명할 수 있어요. 반대로 지표 사이 차이가 크면, 평균 점수만 봐선 아이가 실제로 겪는 어려움을 놓칩니다. 각 지표가 무엇을 재는지는 <a href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C">WISC-⁠V 다섯 가지 힘</a>에서 하나씩 보실 수 있어요.</p>
 
       <h2>이제 같은 문장이 다르게 읽힙니다</h2>
-      <p>네 가지 도구를 손에 쥐고 첫 문장을 다시 보면, 암호가 풀립니다. 109는 한 점이 아니라 103~115의 범위이고, 73%ile는 또래 100명 중 73명이 우리 아이보다 낮다는 위치이며, ‘평균’은 가치 판단이 아니라 통계적 라벨이고, ‘고르게 발달’은 다섯 지표가 비슷한 굵기라는 뜻입니다. 검사는 진실 그 자체가 아니라 진실에 가까이 다가가는 도구예요. 첫 페이지의 위치는 부모님이 직접 읽으시고, 지표 사이 차이가 무엇을 뜻하는지는 전문가와 함께 읽으시면 그다음 모든 페이지가 차분하게 읽힙니다.</p>
+      <p>네 가지 도구를 손에 쥐고 첫 문장을 다시 보면, 암호가 풀립니다. 109는 한 점이 아니라 103~115의 범위이고, 73%ile는 또래 100명 중 73명이 우리 아이보다 낮다는 위치이며, ‘평균’⁠은 가치 판단이 아니라 통계적 라벨이고, ‘고르게 발달’⁠은 다섯 지표가 비슷한 굵기라는 뜻입니다. 검사는 진실 그 자체가 아니라 진실에 가까이 다가가는 도구예요. 첫 페이지의 위치는 부모님이 직접 읽으시고, 지표 사이 차이가 무엇을 뜻하는지는 전문가와 함께 읽으시면 그다음 모든 페이지가 차분하게 읽힙니다.</p>
 
-      <blockquote class="pull">결과지의 숫자는 판결이 아니라 <b>위치</b>입니다. 네 가지 도구면, 그 위치를 부모님이 직접 읽으실 수 있어요.</blockquote>
+      <blockquote class="pull">결과지의 숫자는 판결이 아니라 <b>위치</b>입니다.<br>네 가지 도구면, 그 위치를 부모님이 직접 읽으실 수 있어요.</blockquote>
 
     </div>
   </div>
@@ -199,19 +201,19 @@
   <div class="wrap">
 
 <!-- book-continuation:start -->
-<aside class="book-continuation" aria-label="책으로 이어 읽기"><p>결과지에서 이해한 아이의 모습을 일상의 대화로 이어가 보세요. 『AI 시대, 진로 방향 찾기』에서 무엇을 좋아하고 어떻게 나아가고 싶은지 아이와 함께 생각할 질문들을 만나 보세요.</p><div class="store-links" aria-label="책 구매 서점"><a href="https://product.kyobobook.co.kr/detail/S000221573838" rel="external noopener"><img src="/assets/stores/kyobo.png" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/197648178" rel="external noopener"><img src="/assets/stores/yes24.png" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=403850033" rel="external noopener"><img src="/assets/stores/aladin.png" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div></aside>
+<aside class="book-continuation" aria-label="책으로 이어서 읽기"><p>결과지에서 이해한 아이의 모습을 일상의 대화로 이어가 보세요. 『AI 시대, 진로 방향 찾기』⁠에서 무엇을 좋아하고 어떻게 나아가고 싶은지 아이와 함께 생각할 질문들을 만나 보세요.</p><div class="store-links" aria-label="책 구매 서점"><a href="https://product.kyobobook.co.kr/detail/S000221573838" rel="external noopener"><img src="/assets/stores/kyobo.png" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/197648178" rel="external noopener"><img src="/assets/stores/yes24.png" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=403850033" rel="external noopener"><img src="/assets/stores/aladin.png" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div></aside>
 <!-- book-continuation:end -->
 <section class="faqsec">
       <h2>자주 묻는 질문</h2>
-      <details><summary>상위 27%면 되지, 왜 73%ile로 쓰나요?</summary><div class="faq-a">전 세계 전문가들이 ‘나보다 낮은 점수를 받은 사람의 비율’을 기준으로 통일했기 때문입니다. 73%ile은 또래 100명 중 73명이 우리 아이보다 낮다는 뜻이고, 이는 곧 상위 27%와 같은 위치예요. 같은 것을 다른 방식으로 표현한 것뿐입니다.</div></details>
-      <details><summary>‘평균 수준’이라고 나오면 낮은 건가요?</summary><div class="faq-a">아닙니다. 지능은 평균이 100점이고, 90~109점이 평균 범위로 전체 아이의 약 절반이 여기 속합니다. ‘평균’은 잘하고 못하고를 가르는 가치 판단이 아니라, 통계적인 위치를 나타내는 라벨이에요.</div></details>
-      <details><summary>결과지를 부모가 혼자 해석해도 되나요?</summary><div class="faq-a">첫 페이지의 위치 정보(점수, 백분위, 신뢰구간)는 부모가 직접 읽으실 수 있습니다. 다만 지표 사이의 차이가 무엇을 뜻하는지, 아이에게 어떤 지원이 필요한지 같은 임상적 해석은 전문가와 함께 읽는 것이 안전합니다. 결과지는 판결이 아니라 대화의 출발점입니다.</div></details>
+      <details><summary>상위 27%면 되지, 왜 73%ile로 쓰나요?</summary><div class="faq-a">전 세계 전문가들이 ‘나보다 낮은 점수를 받은 사람의 비율’⁠을 기준으로 통일했기 때문입니다. 73%ile은 또래 100명 중 73명이 우리 아이보다 낮다는 뜻이고, 이는 곧 상위 27%와 같은 위치예요. 같은 것을 다른 방식으로 표현한 것뿐입니다.</div></details>
+      <details><summary>‘평균 수준’⁠이라고 나오면 낮은 건가요?</summary><div class="faq-a">아닙니다. 지능은 평균이 100점이고, 90~109점이 평균 범위로 전체 아이의 약 절반이 여기 속합니다. ‘평균’⁠은 잘하고 못하고를 가르는 가치 판단이 아니라, 통계적인 위치를 나타내는 라벨이에요.</div></details>
+      <details><summary>결과지를 부모가 혼자 해석해도 되나요?</summary><div class="faq-a">첫 페이지의 위치 정보(점수, 백분위, 신뢰구간)⁠는 부모가 직접 읽으실 수 있습니다. 다만 지표 사이의 차이가 무엇을 뜻하는지, 아이에게 어떤 지원이 필요한지 같은 임상적 해석은 전문가와 함께 읽는 것이 안전합니다. 결과지는 판결이 아니라 대화의 출발점입니다.</div></details>
     </section>
 <div class="sources">
         <div class="lab">참고</div>
         <ol>
-          <li>곽금주, 장승민 (2019). K-WISC-V 실시와 채점 지침서. 학지사.</li>
-          <li>Weiss, L. G., Saklofske, D. H., Holdnack, J. A., &amp; Prifitera, A. (2020). WISC-V 임상적 활용과 해석 지침서 (이명경 외 역). 학지사. (원서 2019)</li>
+          <li>곽금주, 장승민 (2019). K-⁠WISC-⁠V 실시와 채점 지침서. 학지사.</li>
+          <li>Weiss, L. G., Saklofske, D. H., Holdnack, J. A., &amp; Prifitera, A. (2020). WISC-⁠V 임상적 활용과 해석 지침서 (이명경 외 역). 학지사. (원서 2019)</li>
         </ol>
       </div>
 <!-- article-dates:start -->
@@ -219,14 +221,14 @@
 <!-- article-dates:end -->
 
 <section class="authorcard">
-      <div class="ph"><img src="/assets/assessment/author.png" alt="안계훈 임상심리전문가"></div>
+      <div class="ph"><img src="/assets/author/ahn-228.webp" width="228" height="228" alt="안계훈 임상심리전문가" loading="lazy"></div>
       <div>
-        <div class="nm">안계훈</div>
+        <a class="nm" href="/저자/안계훈">안계훈</a>
         <div class="role">임상심리전문가, 아동 및 청소년 임상심리 전공</div>
         <div class="creds">
-          <span>임상심리전문가 (한국심리학회 제1322호), 아주대 심리학 석사와 학사</span>
-          <span>「임상심리전문가의 마음 설명서」 지능, 기질, 진로 3부작 저자</span>
-          <span>경찰청 진술분석가와 범죄심리사 슈퍼바이저, 법원과 교육청 위촉</span>
+          <span>한국심리학회 제1322호, 아주대학교 심리학 석사와 학사</span>
+          <span>『AI 시대, 진로 방향 찾기』 저자</span>
+          <span>법원과 교육청 위촉</span>
         </div>
       </div>
     </section>
@@ -234,13 +236,14 @@
     <section class="related">
       <div class="lab">이어서 읽기</div>
       <div class="grid">
-        <a class="rcard" href="/guide/iq-%EC%88%AB%EC%9E%90-%ED%95%98%EB%82%98"><div class="b">지능</div><h4>IQ 숫자 하나가 아이를 다 말해주지 않는다</h4><p>점수는 한 점이 아니라 범위입니다.</p></a>
-        <a class="rcard" href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C"><div class="b">지능</div><h4>WISC-V 지능검사, 다섯 가지 힘 쉽게</h4><p>언어, 시공간, 추론, 기억, 속도로 읽는 머릿속.</p></a>
-        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%8B%AC%EB%A6%AC%EA%B2%80%EC%82%AC-%EC%A2%85%EB%A5%98"><div class="b">종합</div><h4>우리 아이 심리검사, 종류와 고르는 법</h4><p>진로, 기질, 지능, 부모 검사, 뭐부터 고를까.</p></a>
+        <a class="rcard" href="/guide/iq-%EC%88%AB%EC%9E%90-%ED%95%98%EB%82%98"><div class="b">지능과 학습</div><h3>IQ 숫자 하나가 아이를 다 말해주지 않는다</h3><p>점수는 한 점이 아니라 범위입니다.</p></a>
+        <a class="rcard" href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C"><div class="b">지능과 학습</div><h3>WISC-⁠V 지능검사, 다섯 가지 힘 쉽게</h3><p>언어, 시공간, 추론, 기억, 속도로 읽는 머릿속.</p></a>
+        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%8B%AC%EB%A6%AC%EA%B2%80%EC%82%AC-%EC%A2%85%EB%A5%98"><div class="b">검사 이해</div><h3>우리 아이 심리검사, 종류와 고르는 법</h3><p>진로, 기질, 지능, 부모 검사, 뭐부터 고를까.</p></a>
       </div>
     </section>
+    <nav class="article-nav" aria-label="다른 글과 책"><a href="/reading">읽을거리 전체 보기</a><a href="/book">책 소개</a></nav>
   </div>
-</article>
+</article></main>
 
 <div data-site-footer>
       <footer class="site-footer">

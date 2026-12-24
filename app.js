@@ -163,6 +163,81 @@
     updateBook(0, "front", false);
   }
 
+  // 본문 미리보기: 글 제목이나 화살표로 넘기고, 지금 보는 글을 표시한다
+  document.querySelectorAll("[data-peek]").forEach((peek) => {
+    const view = peek.querySelector(".peek-window");
+    const tabs = [...peek.querySelectorAll(".peek-tabs a")];
+    const starts = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+    const move = peek.querySelector(".peek-move");
+    const buttons = [...peek.querySelectorAll("[data-peek-move]")];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const side = () => parseFloat(getComputedStyle(view).scrollPaddingLeft) || 0;
+    const place = (item) => item.getBoundingClientRect().left - view.getBoundingClientRect().left - side();
+    const slide = (left) => view.scrollBy({ left, behavior: calm.matches ? "auto" : "smooth" });
+    const pages = [...view.querySelectorAll("li")];
+    const counter = peek.querySelector("[data-peek-count]");
+    let current = -1;
+    let anchor = 0;
+    let width = pages[0].offsetWidth;
+
+    const update = () => {
+      const atEnd = view.scrollLeft >= view.scrollWidth - view.clientWidth - 4;
+      let now = 0;
+      starts.forEach((item, index) => { if (place(item) <= 40) now = index; });
+      if (atEnd) now = starts.length - 1;
+      buttons[0].disabled = view.scrollLeft <= 4;
+      buttons[1].disabled = atEnd;
+      let page = pages.findIndex((item) => place(item) > -item.offsetWidth / 2);
+      if (page < 0 || atEnd) page = pages.length - (innerWidth > 900 && pages.at(-1).classList.contains("facing") ? 2 : 1);
+      const pair = innerWidth > 900 && pages[page + 1]?.classList.contains("facing");
+      counter.textContent = (page + 1) + (pair ? "-" + (page + 2) : "") + " / " + pages.length;
+      if (now === current) return;
+      current = now;
+      tabs.forEach((tab, index) => {
+        if (index === now) tab.setAttribute("aria-current", "true");
+        else tab.removeAttribute("aria-current");
+      });
+      const row = tabs[now].parentElement;
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[now].offsetLeft - tabs[0].offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
+    };
+
+    tabs.forEach((tab, index) => tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      slide(place(starts[index]));
+    }));
+    const turn = (way) => {
+      const sheets = pages.filter((item) => innerWidth <= 900 || !item.classList.contains("facing")).map(place);
+      const next = way > 0 ? sheets.find((left) => left > 8) : sheets.filter((left) => left < -8).pop();
+      if (next !== undefined) slide(next);
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => turn(Number(button.dataset.peekMove))));
+    view.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      turn(event.key === "ArrowRight" ? 1 : -1);
+    });
+    let waiting = false;
+    view.addEventListener("scroll", () => {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(() => {
+        waiting = false;
+        if (pages[0].offsetWidth === width) anchor = Math.max(0, pages.findIndex((item) => place(item) > -item.offsetWidth / 2));
+        update();
+      });
+    }, { passive: true });
+    // 창 크기가 바뀌어 쪽이 커지거나 작아져도 보던 쪽을 그대로 둔다
+    window.addEventListener("resize", () => {
+      if (pages[0].offsetWidth !== width) {
+        width = pages[0].offsetWidth;
+        view.scrollBy({ left: place(pages[anchor]), behavior: "instant" });
+      }
+      update();
+    });
+    move.hidden = false;
+    update();
+  });
+
   document.querySelectorAll("[data-copy-text], [data-copy-source]").forEach((button) => {
     button.addEventListener("click", async () => {
       const sourceId = button.dataset.copySource;
@@ -184,11 +259,10 @@
   const searchInput = document.querySelector("[data-reading-search]");
   const clearButton = document.querySelector("[data-search-clear]");
   const filterButtons = [...document.querySelectorAll("button[data-topic]")];
-  const formatSelect = document.querySelector("[data-reading-format]");
+  const kindButtons = [...document.querySelectorAll("button[data-kind]")];
   const count = document.querySelector("[data-reading-count]");
   const error = document.querySelector("[data-reading-error]");
   const more = document.querySelector("[data-reading-more]");
-  const featured = document.querySelector("[data-reading-featured]");
   const params = new URLSearchParams(location.search);
   const legacyTopics = {start:"assessment",jinro:"career",gijil:"temperament",yangyuk:"parenting",jineung:"intelligence"};
   const labels = Object.fromEntries(filterButtons.map(b => [b.dataset.topic, b.textContent.trim()]));
@@ -197,20 +271,39 @@
     category:item.dataset.category, topics:(item.dataset.topics || "").split(",").filter(Boolean),
     url:item.getAttribute("href"), source:item.dataset.source, publishedAt:item.dataset.publishedAt || "",
     book:item.dataset.bookTitle && item.dataset.bookImprint
-      ? {title:item.dataset.bookTitle, imprint:item.dataset.bookImprint} : undefined
+      ? {title:item.dataset.bookTitle, imprint:item.dataset.bookImprint, cover:item.dataset.book} : undefined
   }));
   const requestedTopic = params.get("topic") || legacyTopics[location.hash.slice(1)] || "all";
   const state = {posts:staticPosts, topic:labels[requestedTopic] ? requestedTopic : "all",
     category:["excerpt","psychology"].includes(params.get("kind")) ? params.get("kind") : "all",
     query:params.get("q") || "", limit:12};
   searchInput.value = state.query;
-  formatSelect.value = state.category;
-  const kindLabel = kind => kind === "excerpt" ? "책 발췌" : "심리학 해설";
+  const kindLabel = kind => kind === "excerpt" ? "책에서 꺼낸 글" : "부모를 위한 글";
+  const groups = [["excerpt", "책에서 꺼낸 글"], ["psychology", "부모를 위한 글"]];
   function safeUrl(raw) {
     try {
       const url = new URL(raw, location.href);
       return url.origin === location.origin && ["http:","https:"].includes(url.protocol) ? url : null;
     } catch (_) { return null; }
+  }
+  // 목록에는 소개의 앞 문장만 보인다(reading_catalog.py의 lead와 같은 규칙)
+  function lead(text) {
+    const [first, ...rest] = text.replace("임상심리전문가가 ", "").replace(/([.?!])\s+/g, "$1\n").split("\n");
+    let shown = first;
+    for (const sentence of rest) {
+      if (shown.length + 1 + sentence.length > 64) break;
+      shown += " " + sentence;
+    }
+    return shown;
+  }
+  // 「부모 유형 — 철의 마라토너」는 이름을 앞에, 갈래를 뒤에 옅게 둔다(reading_catalog.py의 heading_html과 같은 규칙)
+  function fillHeading(heading, title) {
+    let [main, sub] = title.split(" — ");
+    if (!sub) { heading.textContent = title; return; }
+    if (main.endsWith("유형")) [main, sub] = [sub, main];
+    const small = document.createElement("small");
+    small.textContent = sub;
+    heading.append(main + " ", small);
   }
   function createPost(post) {
     const url = safeUrl(post.url);
@@ -224,18 +317,15 @@
     meta.className = "reading-meta";
     const classification = document.createElement("div");
     classification.className = "article-classification";
-    const kind = document.createElement("span");
-    kind.className = "kind-label";
-    kind.textContent = kindLabel(post.category);
-    classification.append(kind);
     (post.topics || []).map(key => labels[key]).filter(Boolean).forEach(label => {
       const topic = document.createElement("span");
       topic.className = "topic-label";
       topic.textContent = label;
       classification.append(topic);
     });
-    meta.append(classification);
+    if (classification.childElementCount) meta.append(classification);
     if (post.book) {
+      link.dataset.book = post.book.cover || (String(post.book.url || "").startsWith("/books/becoming-a-dad") ? "essay" : "career");
       const book = document.createElement("span");
       book.className = "book-reference reading-book";
       const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -250,10 +340,10 @@
       book.append(icon,title);
       meta.append(book);
     }
-    const title = document.createElement("h2");
-    title.textContent = post.title;
+    const title = document.createElement("h3");
+    fillHeading(title, post.title);
     const description = document.createElement("p");
-    description.textContent = post.description;
+    description.textContent = lead(post.description);
     link.append(meta, title, description);
     return link;
   }
@@ -266,38 +356,78 @@
     if (legacyTopics[url.hash.slice(1)]) url.hash = "";
     history.replaceState(null,"",url);
   }
+  // 띄어쓰기가 달라도 찾는다. 에세이 프롤로그는 소개에 없는 핵심 낱말을 더해 둔다
+  const squeeze = (text) => text.normalize("NFC").toLocaleLowerCase("ko-KR").replace(/\s+/g, "");
+  const extraWords = { "essay-prologue": "난임 시험관 시술 임신 남편 난임 일기" };
+  function resetFilters() {
+    searchInput.value = "";
+    Object.assign(state, { query: "", topic: "all", category: "all", limit: 12 });
+    render();
+    searchInput.focus();
+  }
   function render() {
-    const needle = state.query.trim().normalize("NFC").toLocaleLowerCase("ko-KR");
+    const needle = squeeze(state.query);
+    const inKind = state.posts.filter(post => state.category === "all" || post.category === state.category);
+    const has = topic => topic === "all" || inKind.some(post => (post.topics || []).includes(topic));
+    if (!has(state.topic)) state.topic = "all";
+    filterButtons.forEach(button => { button.hidden = !has(button.dataset.topic); });
     const filtered = state.posts.filter(post => {
       const subjectMatches = state.topic === "all" || (post.topics || []).includes(state.topic);
       const kindMatches = state.category === "all" || post.category === state.category;
-      const text = [post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),...(post.topics || []).map(t=>labels[t] || "")].join(" ").normalize("NFC").toLocaleLowerCase("ko-KR");
+      const text = squeeze([post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords[post.id] || "",...(post.topics || []).map(t=>labels[t] || "")].join(" "));
       return subjectMatches && kindMatches && (!needle || text.includes(needle));
     });
     results.replaceChildren();
-    filtered.slice(0,state.limit).forEach(post => { const node=createPost(post); if(node)results.append(node); });
+    // 책에서 꺼낸 글을 먼저 모두 보여 주고, 부모를 위한 글은 12편씩 보여 준다.
+    let shown = 0, listed = 0;
+    for (const [category, label] of groups) {
+      const posts = filtered.filter(post => post.category === category);
+      if (!posts.length) continue;
+      const heading = document.createElement("h2");
+      heading.className = "reading-group";
+      heading.dataset.group = category;
+      const total = document.createElement("span");
+      total.textContent = posts.length + "편";
+      heading.append(label + " ", total);
+      results.append(heading);
+      const visible = category === "excerpt" ? posts : posts.slice(0, state.limit);
+      const nodes = visible.map(createPost).filter(Boolean);
+      results.append(...nodes);
+      shown += visible.length;
+      listed += posts.length;
+    }
     if (!filtered.length) {
-      const empty=document.createElement("p");
+      const empty=document.createElement("div");
       empty.className="empty-state";
-      empty.textContent="조건에 맞는 글이 없습니다. 검색어를 지우거나 다른 주제를 선택해 주세요.";
+      const words=document.createElement("p");
+      words.textContent="조건에 맞는 글이 없습니다. 다른 낱말로 찾아보시거나 조건을 지워 주세요.";
+      const reset=document.createElement("button");
+      reset.type="button";
+      reset.className="button";
+      reset.textContent="조건 지우기";
+      reset.addEventListener("click",resetFilters);
+      empty.append(words,reset);
       results.append(empty);
     }
+    clearButton.hidden = !state.query;
     const hasFilters = Boolean(needle || state.topic !== "all" || state.category !== "all");
-    const shown = Math.min(state.limit, filtered.length);
-    count.textContent = hasFilters
-      ? "검색 결과 " + filtered.length + "편" + (shown < filtered.length ? " 중 " + shown + "편 표시" : "")
-      : "전체 " + filtered.length + "편 중 " + shown + "편";
-    more.hidden = state.limit >= filtered.length;
-    more.textContent = "글 더 보기 (" + Math.min(state.limit,filtered.length) + "/" + filtered.length + ")";
-    featured.hidden = hasFilters;
+    count.textContent = (hasFilters ? "고른 글 " : "전체 ") + listed + "편";
+    more.hidden = shown >= listed;
+    more.textContent = "글 더 보기, " + listed + "편 중 " + shown + "편";
+    kindButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.kind===state.category)));
     filterButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.topic===state.topic)));
     saveFilters();
   }
   searchInput.addEventListener("input",()=>{state.query=searchInput.value;state.limit=12;render();});
   clearButton.addEventListener("click",()=>{searchInput.value="";state.query="";state.limit=12;searchInput.focus();render();});
-  formatSelect.addEventListener("change",()=>{state.category=formatSelect.value;state.limit=12;render();});
+  kindButtons.forEach(button=>button.addEventListener("click",()=>{state.category=button.dataset.kind;state.limit=12;render();}));
   filterButtons.forEach(button=>button.addEventListener("click",()=>{state.topic=button.dataset.topic;state.limit=12;render();}));
-  more.addEventListener("click",()=>{state.limit+=12;render();});
+  more.addEventListener("click",()=>{
+    const before = results.querySelectorAll(".reading-item").length;
+    state.limit += 12;
+    render();
+    results.querySelectorAll(".reading-item")[before]?.focus({ preventScroll: true });
+  });
   function validPost(post) {
     return post && ["id","title","description","url","source","publishedAt"].every(key=>typeof post[key]==="string")
       && ["excerpt","psychology"].includes(post.category) && Array.isArray(post.topics)
