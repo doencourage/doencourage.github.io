@@ -98,7 +98,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -111,6 +111,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -167,14 +168,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -199,7 +210,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><style id="shared-card-style">.shared-card{max-width:560px;margin:36px auto}.shared-card img{display:block;width:100%;height:auto}.shared-card figcaption{font-size:14px;line-height:1.6;color:#62625b;margin-top:8px}</style><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><style id="shared-card-style">.shared-card{max-width:560px;margin:36px auto}.shared-card img{display:block;width:100%;height:auto}.shared-card figcaption{font-size:14px;line-height:1.6;color:#62625b;margin-top:8px}</style><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -221,40 +237,46 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=career">진로와 흥미</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">진로와 흥미</span></div>
-      <h1 class="title">좋아하는 게 없는 아이, 부모는 무엇부터 살펴야 할까요?</h1>
+      <h1 class="title">좋아하는 게 없는 아이, 부모는 무엇부터 살펴야 할까요?</h1>
       <p class="article-description">아이의 경험과 시도할 때의 부담을 살피며, 가까운 활동과 대화로 흥미를 알아가는 방법을 소개합니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 4분</span></div>
 
       </div>
 
-    <div class="col prose" data-common-id="CR-02" data-common-version="f194c6467071"><div data-common-body="true"><p><strong>“좋아하는 게 없어요”⁠라는 말을 들으면, 아이가 무엇을 해 봤는지와 새로운 활동을 어떻게 느끼는지부터 살펴보세요.</strong> 아직 해 본 일이 적을 수도 있고, 잘하지 못할까 봐 시도하기 어려울 수도 있습니다. 직업 이름을 고르는 질문이 부담스러운 경우도 있습니다. 같은 대답이라도 다음에 나눌 대화는 달라질 수 있습니다.[1]</p>
+    <div class="col prose" data-common-id="CR-02" data-common-version="f194c6467071"><div data-common-body="true"><p><strong>“좋아하는 게 없어요”⁠라는 말을 들으면, 아이가 무엇을 해 봤는지와 새로운 활동을 어떻게 느끼는지부터 살펴보세요.</strong> 아직 해 본 일이 적을 수도 있고, 잘하지 못할까 봐 시도하기 어려울 수도 있습니다.</p>
+      <p>직업 이름을 고르는 질문이 부담스러운 경우도 있습니다. 같은 대답이라도 다음에 나눌 대화는 달라질 수 있습니다.[1]</p>
 <p>“커서 뭐가 되고 싶어?”⁠라는 질문에 아이가 “몰라”⁠라고 답합니다. 부모님은 다른 집 아이의 뚜렷한 꿈을 떠올리며 조바심이 날 수 있습니다. 그래서 운동도 권하고 악기도 권하지만 아이의 대답은 여전히 시큰둥합니다. 이럴 때는 새로운 활동을 더 정하기 전에, 아이가 말한 “없어”⁠의 뜻을 조금 더 들어 보아야 합니다.</p>
 <h2>직업을 고르는 질문부터 잠시 바꿔 보세요</h2>
 <p>장래희망을 말하지 못하는 것과 좋아하는 활동을 말하지 못하는 것은 다를 수 있습니다. 아이가 그림 그리기를 즐겨도 화가라는 직업을 선택할 만큼 그 일을 잘 아는 것은 아닙니다. 좋아하는 일을 곧바로 직업으로 말하라고 하면 답하기 어려울 수 있지요.</p>
-<p>책 12장에서는 직업 목록을 제시하기보다 아이가 즐기는 활동을 물어보자고 권합니다.[1] “의사, 선생님, 경찰 중에는 뭐가 좋아?” 대신 “요즘 했던 일 중 다시 하고 싶은 게 있어?”⁠라고 물어볼 수 있습니다. “잘 모르겠어”⁠라고 해도 곧장 다른 직업을 나열하지 않고, 최근 하루를 함께 떠올려 보세요.</p>
+<p>책 12장에서는 직업 목록을 제시하기보다 아이가 즐기는 활동을 물어보자고 권합니다.[1] “의사, 선생님, 경찰 중에는 뭐가 좋아?” 대신 “요즘 했던 일 중 다시 하고 싶은 게 있어?”⁠라고 물어볼 수 있습니다. “잘 모르겠어”⁠라고 해도 곧장 다른 직업을 나열하지 않고, 최근 하루를 함께 떠올려 보세요.</p>
 <p>가령 아이가 친구와 놀았던 일이 좋았다고 답했다면, 무엇을 하며 놀았는지 들어 보세요. 같이 규칙을 정했는지, 이야기를 만들었는지, 몸을 움직이며 놀았는지에 따라 이어 갈 이야기가 생깁니다. 이 장면은 질문하는 방법을 설명하기 위한 예시입니다. 대답 하나를 흥미 유형이나 적성으로 곧바로 분류할 필요는 없습니다.</p>
 <figure class="shared-card"><img src="/assets/guide/cr-02-02.webp?v=683961dbf9" width="1080" height="1080" loading="lazy" alt="글 카드. 없어요의 뜻을 먼저 들어보세요. 해 본 일이 적을 수도, 실패가 걱정될 수도, 직업을 고르라는 질문이 부담스러울 수도 있습니다."></figure><h2>새 활동을 권할 때 아이의 부담을 함께 보세요</h2>
-<p>『AI 시대, 진로 방향 찾기』 4장은 경험이 적어 원하는 것을 아직 모르는 모습과, 실패가 걱정돼 시도를 주저하는 모습을 구분해 설명합니다.[2] 부모가 다음에 어떤 도움을 줄지 생각하기 위한 구분입니다. 두 가지만으로 모든 아이의 상태를 설명할 수는 없습니다.</p>
-<p>아이가 “어떤 건지 모르겠는데 한번 해 볼까?”⁠라고 한다면, 짧게 경험해 볼 기회를 함께 고를 수 있습니다. 반면 “가면 또 못할 텐데”⁠라고 한다면, 활동을 더 권하기 전에 무엇이 걱정되는지 들어 보세요. 친구와 비교되는 일이 싫은지, 잘해야 한다는 부담이 있는지, 그날은 피곤한지부터 알아볼 수 있습니다.</p>
-<p>“어차피”⁠라는 한마디나 체험 한 번의 거절만으로 아이를 무기력한 상태라고 판단할 수는 없습니다. 최근에 달라진 점이 있는지, 다른 상황에서는 어떤지, 아이가 설명하는 이유는 무엇인지 함께 살펴야 합니다. 책에서 소개하는 관찰 방법도 진단을 대신하는 검사로 사용하지 않습니다.</p>
+<p>『AI 시대, 진로 방향 찾기』 4장은 경험이 적어 원하는 것을 아직 모르는 모습과, 실패가 걱정돼 시도를 주저하는 모습을 구분해 설명합니다.[2] 부모가 다음에 어떤 도움을 줄지 생각하기 위한 구분입니다. 두 가지만으로 모든 아이의 상태를 설명할 수는 없습니다.</p>
+<p>아이가 “어떤 건지 모르겠는데 한번 해 볼까?”⁠라고 한다면, 짧게 경험해 볼 기회를 함께 고를 수 있습니다.</p>
+      <p>반면 “가면 또 못할 텐데”⁠라고 한다면, 활동을 더 권하기 전에 무엇이 걱정되는지 들어 보세요. 친구와 비교되는 일이 싫은지, 잘해야 한다는 부담이 있는지, 그날은 피곤한지부터 알아볼 수 있습니다.</p>
+<p>“어차피”⁠라는 한마디나 체험 한 번의 거절만으로 아이를 무기력한 상태라고 판단할 수는 없습니다. 최근에 달라진 점이 있는지, 다른 상황에서는 어떤지, 아이가 설명하는 이유는 무엇인지 함께 살펴야 합니다. 책에서 소개하는 관찰 방법도 진단을 대신하는 검사로 사용하지 않습니다.</p>
 <figure class="shared-card"><img src="/assets/guide/cr-02-03.webp?v=16c96b63ad" width="1080" height="1080" loading="lazy" alt="책 읽는 아이의 옆모습 사진과 글. 가까운 활동 하나를 가볍게 해 보세요. 빈 상자로 만들기, 궁금한 주제의 책 찾아보기, 가족 나들이에서 맡고 싶은 일 고르기. 사진은 예시 장면입니다."></figure><h2>경험이 적다면, 가까운 활동 하나를 골라 보세요</h2>
 <p>책 4장은 손으로 만들기, 원리를 알아보기, 표현하기, 돕기, 제안하기, 정리하기 등 서로 다른 활동을 가볍게 경험해 보도록 제안합니다.[3] 모든 활동에 등록할 필요는 없습니다. 집과 동네에서 해 볼 수 있고 아이가 고를 수 있는 일부터 시작해도 됩니다.</p>
-<p>예를 들어 만들기를 해 보고 싶다면 빈 상자로 작은 물건을 만들 수 있습니다. 무언가가 궁금하다면 도서관에서 그 주제의 책을 함께 찾아볼 수 있지요. 사람들과 하는 일을 좋아할지 궁금하면 가족 나들이에서 자신이 맡고 싶은 일을 골라 보게 할 수도 있습니다. 책의 활동 제안을 집에서 시도할 수 있게 바꾼 예시들입니다.</p>
-<p>활동을 정할 때에는 “이번에는 네가 뭘 좋아하는지 꼭 알아내자”⁠라는 목표를 덧붙이지 않아도 됩니다. 해 본 뒤 다시 하고 싶은 부분이 생기는지 알아보는 정도면 충분합니다. 낯설어서 처음에는 조용할 수도 있으니, 한 번의 표정만으로 맞다거나 안 맞는다고 결론짓지 마세요.</p>
+<p>예를 들어 만들기를 해 보고 싶다면 빈 상자로 작은 물건을 만들 수 있습니다. 무언가가 궁금하다면 도서관에서 그 주제의 책을 함께 찾아볼 수 있지요.</p>
+      <p>사람들과 하는 일을 좋아할지 궁금하면 가족 나들이에서 자신이 맡고 싶은 일을 골라 보게 할 수도 있습니다. 책의 활동 제안을 집에서 시도할 수 있게 바꾼 예시들입니다.</p>
+<p>활동을 정할 때에는 “이번에는 네가 뭘 좋아하는지 꼭 알아내자”⁠라는 목표를 덧붙이지 않아도 됩니다. 해 본 뒤 다시 하고 싶은 부분이 생기는지 알아보는 정도면 충분합니다. 낯설어서 처음에는 조용할 수도 있으니, 한 번의 표정만으로 맞다거나 안 맞는다고 결론짓지 마세요.</p>
 <h2>실패가 걱정된다면, 부담부터 줄여 보세요</h2>
-<p>아이가 “못하면 어떡해?”⁠라고 묻는다면 무엇을 잘해야 한다고 생각하는지 먼저 들어 보세요. 완성품을 보여 줘야 하거나 점수를 받아야 한다고 생각할 수 있습니다. 그런 부담을 알게 되면, 결과를 평가하지 않고 잠깐 해 볼 방법을 함께 정할 수 있습니다. “처음 해 보는 거니까 구경부터 해도 돼”⁠처럼 아이가 선택할 수 있는 범위를 알려 주세요.</p>
+<p>아이가 “못하면 어떡해?”⁠라고 묻는다면 무엇을 잘해야 한다고 생각하는지 먼저 들어 보세요. 완성품을 보여 줘야 하거나 점수를 받아야 한다고 생각할 수 있습니다.</p>
+      <p>그런 부담을 알게 되면, 결과를 평가하지 않고 잠깐 해 볼 방법을 함께 정할 수 있습니다. “처음 해 보는 거니까 구경부터 해도 돼”⁠처럼 아이가 선택할 수 있는 범위를 알려 주세요.</p>
 <p>책에서는 새 경험을 늘리는 것에 앞서 잘하지 않아도 괜찮다고 느낄 수 있게 도와주라고 권합니다.[2] 부모의 반응도 구체적이면 좋습니다. 그림을 보자마자 실력을 평가하기보다 “여기에는 네가 좋아하는 색을 썼네”⁠라고 관찰한 내용을 말할 수 있습니다. 아이가 설명하고 싶어 하면 듣고, 그날은 말하고 싶지 않다면 기다려 주세요.</p>
 <p>경험을 제안했는데 거절했다고 그 활동을 영영 포기할 필요도, 바로 다시 설득할 필요도 없습니다. 이유를 들은 뒤 시간이나 함께하는 사람을 바꾸어 볼지 아이와 의논할 수 있습니다. 시도 여부까지 부모가 모두 결정하면 아이가 무엇을 원하는지 알아보기 어렵습니다.</p>
 <figure class="shared-card"><img src="/assets/guide/cr-02-05.webp?v=8c20f717f1" width="1080" height="1080" loading="lazy" alt="글 카드. 오늘 해 보니까, 어땠어? 배운 내용을 확인하기 전에 느낌부터 물어보세요. 1번의 대답으로 적성을 정하지 않습니다."></figure><h2>다녀온 뒤에는 배운 것보다 느낌을 물어보세요</h2>
 <p>책은 활동을 마친 뒤 평가하는 질문을 잠시 줄이고, 이후에 아이가 어떤 이야기를 다시 꺼내는지 살펴보자고 권합니다.[4] “뭘 배웠어?”⁠라고 확인하기 전에 “오늘 해 보니까 어땠어?”⁠라고 물어보세요. 재미없었다는 답도 아이가 다음 활동을 고를 때 참고할 수 있는 이야기입니다.</p>
-<p>부모님은 ‘해 본 일, 아이가 한 말, 다시 하고 싶어 한 부분’⁠을 짧게 적어 두어도 좋습니다. 점수를 매기거나 형제와 비교하는 기록은 필요하지 않습니다. 몇 번의 경험을 함께 돌아보면서 아이가 원하는 도움을 물어보세요. 지금 좋아하는 것을 선뜻 말하지 못해도, 자신의 경험을 이야기하고 다음에 해 볼 일을 선택하는 것부터 시작할 수 있습니다.</p></div></div></div>
+<p>부모님은 ‘해 본 일, 아이가 한 말, 다시 하고 싶어 한 부분’⁠을 짧게 적어 두어도 좋습니다. 점수를 매기거나 형제와 비교하는 기록은 필요하지 않습니다.</p>
+      <p>몇 번의 경험을 함께 돌아보면서 아이가 원하는 도움을 물어보세요. 지금 좋아하는 것을 선뜻 말하지 못해도, 자신의 경험을 이야기하고 다음에 해 볼 일을 선택하는 것부터 시작할 수 있습니다.</p></div></div></div>
 
   <div class="wrap">
 
@@ -287,10 +309,11 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
-        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%A7%84%EB%A1%9C-%EB%AD%90%EB%B6%80%ED%84%B0"><div class="b">진로와 흥미</div><h3>우리 아이 진로, 뭐부터 봐야 할까요</h3><p>흥미, 기질, 성격, 세 가지로 읽는 진로.</p></a>
+        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%A7%84%EB%A1%9C-%EB%AD%90%EB%B6%80%ED%84%B0"><div class="b">진로와 흥미</div><h3>우리 아이 진로, 뭐부터 봐야 할까요</h3><p>흥미, 기질, 성격, 세 가지로 읽는 진로.</p></a>
         <a class="rcard" href="/guide/%ED%99%80%EB%9E%9C%EB%93%9C-%EC%A7%84%EB%A1%9C%EA%B2%80%EC%82%AC-6%EC%9C%A0%ED%98%95"><div class="b">진로와 흥미</div><h3>홀랜드 진로검사(RIASEC) 6유형, 쉽게 읽기</h3><p>우리 아이는 어디에 마음이 갈까요.</p></a>
         <a class="rcard" href="/guide/%EA%B2%8C%EC%9E%84-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%A7%84%EB%A1%9C"><div class="b">진로와 흥미</div><h3>게임과 유튜브만 좋아하는데, 흥미로 봐도 될까요</h3><p>매체 안에서 무엇을 하는지가 중요합니다.</p></a>
       </div>
@@ -301,6 +324,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

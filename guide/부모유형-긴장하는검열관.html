@@ -124,7 +124,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -137,6 +137,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -193,14 +194,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -225,7 +236,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -247,26 +263,28 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=parenting">부모와 양육</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">부모와 양육</span></div>
       <h1 class="title">긴장하는 검열관<span class="title-dash">, </span><span class="title-sub">부모 유형</span></h1>
       <p class="article-description">아이 행동이 남에게 어떻게 보일지 늘 신경 쓰이고, 사소한 실수도 그냥 넘기기 어려운 부모. 경계심과 사회적 민감성이 높은 ‘긴장하는 검열관’ 유형의 강점과 다뤄야 할 것을 임상심리전문가가 설명합니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 2분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>식당에서 아이가 떠들면 주변 시선이 먼저 느껴집니다. 아이 옷매무새, 인사성, 젓가락질까지 눈에 들어와요. <b>위험을 살피는 힘과 사람들의 반응을 읽는 힘이 함께 큰 부모</b>입니다. 기준이 분명하고 세심하다는 뜻이에요. 다만 그 눈이 아이에게 늘 켜져 있으면 아이는 <b>자기 행동을 매순간 검사받는다고 느낍니다.</b> 다룰 것은 그 눈이 향하는 방향입니다.</p>
+        <p>식당에서 아이가 떠들면 주변 시선이 먼저 느껴집니다. 아이 옷매무새, 인사성, 젓가락질까지 눈에 들어와요. <b>위험을 살피는 힘과 사람들의 반응을 읽는 힘이 함께 큰 부모</b>입니다. 기준이 분명하고 세심하다는 뜻이에요.</p>
+      <p>다만 그 눈이 아이에게 늘 켜져 있으면 아이는 <b>자기 행동을 매순간 검사받는다고 느낍니다.</b> 다룰 것은 그 눈이 향하는 방향입니다.</p>
       </div>
     </div>
 
     <div class="col prose">
       <h2>이런 부모예요</h2>
-      <p>어긋난 부분이 먼저 눈에 들어옵니다. 아이가 그린 그림 열 장 중에 잘 그린 아홉 장보다 삐뚤어진 한 장이 보여요. 그래서 칭찬보다 “여기 이렇게 하면 더 좋겠는데”⁠가 먼저 나갑니다. 아이를 사랑하지 않아서가 아니라, 그 부분이 눈에 띄기 때문입니다.</p>
+      <p>어긋난 부분이 먼저 눈에 들어옵니다. 아이가 그린 그림 열 장 중에 잘 그린 아홉 장보다 삐뚤어진 한 장이 보여요. 그래서 칭찬보다 “여기 이렇게 하면 더 좋겠는데”⁠가 먼저 나갑니다. 아이를 사랑하지 않아서가 아니라, 그 부분이 눈에 띄기 때문입니다.</p>
       <p>남들 앞에서는 더 예민해집니다. 아이가 남에게 어떻게 보일지, 예의 없다는 말을 듣지 않을지 신경이 곤두서지요. 그래서 밖에서 아이를 더 다그치게 되고, 집에 돌아와 후회합니다.</p>
 
       <h2>강점</h2>
@@ -274,12 +292,13 @@
       <p><b>세심하게 살핍니다.</b> 아이의 작은 변화를 놓치지 않습니다. 표정이 어두워진 것, 평소와 다른 말투. 이 예민함은 아이가 힘들 때 가장 먼저 알아채는 힘이 됩니다.</p>
 
       <h2>다뤄야 할 것</h2>
-      <p><b>지적의 총량을 정하세요.</b> 눈에 보이는 대로 다 말하면 아이는 하루 종일 지적을 듣습니다. 하루에 몇 번까지만 말한다고 스스로 정해 보세요. 그리고 지적 하나에 인정 하나를 붙이시길 권합니다. 이 유형은 잘한 것이 눈에 잘 안 들어오니, 의식적으로 찾아서 말해 주셔야 균형이 맞습니다.</p>
-      <p><b>밖의 시선과 아이를 분리하세요.</b> 아이를 혼내는 이유가 정말 아이를 위해서인지, 남들에게 어떻게 보일까 봐인지 한 번 구분해 보세요. 후자라면 그건 아이의 문제가 아니라 부모의 긴장입니다. 그 긴장을 아이에게 넘기지 않는 것이 이 유형의 가장 중요한 숙제예요.</p>
-      <p><b>실수 앞에서 잠깐 멈추세요.</b> 아이가 컵을 엎었을 때 표정이 먼저 굳으면, 아이는 그 표정을 평생 기억합니다. 특히 아이도 눈치를 잘 보는 성향이라면 이 조합은 아이를 크게 위축시켜요. “괜찮아, 닦으면 돼”⁠가 나올 때까지 잠깐만 멈춰 보세요. 실수해도 부모 얼굴이 변하지 않는 경험이 아이에게는 안전의 바탕이 됩니다. 아이가 이미 눈치를 많이 본다면 <a href="/guide/%EA%B8%B0%EC%A7%88-%EC%B6%A9%EC%8B%A4%ED%95%9C%EB%8C%80%EC%9B%90">충실한 대원, 기질 유형</a>을 함께 읽어 보시길 권합니다.</p>
+      <p><b>지적의 총량을 정하세요.</b> 눈에 보이는 대로 다 말하면 아이는 하루 종일 지적을 듣습니다. 하루에 몇 번까지만 말한다고 스스로 정해 보세요. 그리고 지적 하나에 인정 하나를 붙이시길 권합니다. 이 유형은 잘한 것이 눈에 잘 안 들어오니, 의식적으로 찾아서 말해 주셔야 균형이 맞습니다.</p>
+      <p><b>밖의 시선과 아이를 분리하세요.</b> 아이를 혼내는 이유가 정말 아이를 위해서인지, 남들에게 어떻게 보일까 봐인지 한 번 구분해 보세요. 후자라면 그건 아이의 문제가 아니라 부모의 긴장입니다. 그 긴장을 아이에게 넘기지 않는 것이 이 유형의 가장 중요한 숙제예요.</p>
+      <p><b>실수 앞에서 잠깐 멈추세요.</b> 아이가 컵을 엎었을 때 표정이 먼저 굳으면, 아이는 그 표정을 평생 기억합니다. 특히 아이도 눈치를 잘 보는 성향이라면 이 조합은 아이를 크게 위축시켜요.</p>
+      <p>“괜찮아, 닦으면 돼”⁠가 나올 때까지 잠깐만 멈춰 보세요. 실수해도 부모 얼굴이 변하지 않는 경험이 아이에게는 안전의 바탕이 됩니다. 아이가 이미 눈치를 많이 본다면 <a href="/guide/%EA%B8%B0%EC%A7%88-%EC%B6%A9%EC%8B%A4%ED%95%9C%EB%8C%80%EC%9B%90">충실한 대원, 기질 유형</a>을 함께 읽어 보시길 권합니다.</p>
       <p>그리고 이 성향을 부모 자격의 문제로 여기지 마세요. 자책은 아무것도 바꾸지 못합니다. 그 이야기는 <a href="/guide/%EC%96%91%EC%9C%A1-%EC%9E%90%EC%B1%85">자책은 양육의 연료가 되지 못합니다</a>에 적어 두었어요.</p>
 
-      <blockquote class="pull">아이가 잘한 것은 눈에 잘 안 들어옵니다.<br><b>그래서 의식적으로 찾아 말해 주셔야 합니다.</b></blockquote>
+      <blockquote class="pull">아이가 잘한 것은 눈에 잘 안 들어옵니다.<br><b>그래서 의식적으로 찾아 말해 주셔야 합니다.</b></blockquote>
 
     </div>
   </div>
@@ -292,7 +311,7 @@
 <section class="faqsec">
       <h2>자주 묻는 질문</h2>
       <details><summary>남들 눈에 어떻게 보일지 자꾸 신경 쓰여요.</summary><div class="faq-a">사람들의 반응을 민감하게 읽는 성향에서 오는 일입니다. 덕분에 배려도 깊고 기준도 분명하지요. 다만 그 시선이 아이에게 향하면, 아이는 자기 행동을 늘 검사받는다고 느낍니다. 밖에서의 평가와 집 안에서의 아이를 분리해 보시면 좋습니다.</div></details>
-      <details><summary>지적하는 말이 자꾸 먼저 나가요.</summary><div class="faq-a">어긋난 부분이 눈에 먼저 들어오는 성향이라 그렇습니다. 하루에 몇 번까지만 지적한다고 미리 정해 보세요. 그리고 지적 하나에 인정 하나를 붙이면 균형이 맞습니다. 아이가 잘한 것은 눈에 잘 안 들어오니, 의식적으로 찾아 말해 주셔야 합니다.</div></details>
+      <details><summary>지적하는 말이 자꾸 먼저 나가요.</summary><div class="faq-a">어긋난 부분이 눈에 먼저 들어오는 성향이라 그렇습니다. 하루에 몇 번까지만 지적한다고 미리 정해 보세요. 그리고 지적 하나에 인정 하나를 붙이면 균형이 맞습니다. 아이가 잘한 것은 눈에 잘 안 들어오니, 의식적으로 찾아 말해 주셔야 합니다.</div></details>
       <details><summary>아이가 제 눈치를 너무 봐요.</summary><div class="faq-a">이미 신호가 오고 있는 겁니다. 특히 아이도 사람 눈치를 잘 보는 성향이라면 그 조합이 아이를 크게 위축시켜요. 아이가 실수해도 부모 표정이 변하지 않는 경험이 필요합니다. 실수 앞에서 잠깐 멈추고 반응하는 연습을 해 보세요.</div></details>
     </section>
 <div class="sources">
@@ -320,8 +339,10 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
+    <nav class="series" aria-labelledby="series-title"><h2 class="lab" id="series-title">부모 유형 10편</h2><ul><li><a href="/guide/부모유형-불안한기획자">불안한 기획자</a></li><li><span aria-current="page">긴장하는 검열관</span></li><li><a href="/guide/부모유형-앞서나가는행동파">앞서나가는 행동파</a></li><li><a href="/guide/부모유형-따뜻한둥지지킴이">따뜻한 둥지 지킴이</a></li><li><a href="/guide/부모유형-열정적응원단장">열정적인 응원단장</a></li><li><a href="/guide/부모유형-묵묵한관리인">묵묵한 관리인</a></li><li><a href="/guide/부모유형-폭풍속의사공">폭풍 속의 사공</a></li><li><a href="/guide/부모유형-안전제일보안관">안전 제일 보안관</a></li><li><a href="/guide/부모유형-독립형캠프장">독립형 캠프장</a></li><li><a href="/guide/부모유형-철의마라토너">철의 마라토너</a></li></ul></nav>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
         <a class="rcard" href="/guide/%EB%B6%80%EB%AA%A8-%EA%B2%80%EC%82%AC-tci-pat2"><div class="b">부모와 양육</div><h3>부모도 검사받나요? 부모 기질과 양육태도</h3><p>아이를 답답해하는 마음의 절반은 부모 기질에서 옵니다.</p></a>
         <a class="rcard" href="/guide/%EB%B6%80%EB%AA%A8%EC%9C%A0%ED%98%95-%EB%B6%88%EC%95%88%ED%95%9C%EA%B8%B0%ED%9A%8D%EC%9E%90"><div class="b">부모와 양육</div><h3>불안한 기획자, 부모 유형</h3><p>찾아보는 힘과 걱정하는 힘이 함께 큰 부모.</p></a>
@@ -334,6 +355,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

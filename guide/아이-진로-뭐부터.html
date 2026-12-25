@@ -122,7 +122,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -135,6 +135,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -191,14 +192,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -223,7 +234,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -245,20 +261,21 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=assessment">검사 이해</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">검사 이해</span></div>
-      <h1 class="title">우리 아이 진로, 뭐부터 봐야 할까요?<span class="title-dash"> — </span><span class="title-sub">흥미, 기질, 성격, 세 개의 렌즈</span></h1>
-      <p class="article-description">AI 시대, 아이 진로가 막막한 부모를 위한 임상심리전문가의 정리. 진로는 우리 아이가 어떤 아이인지 먼저 읽는 데서 시작합니다. 흥미, 기질, 성격 세 렌즈로 보는 법.</p>
+      <h1 class="title">우리 아이 진로, 뭐부터 봐야 할까요?<span class="title-dash"> — </span><span class="title-sub">흥미, 기질, 성격, 세 개의 렌즈</span></h1>
+      <p class="article-description">AI 시대, 아이 진로가 막막한 부모를 위한 임상심리전문가의 정리. 진로는 우리 아이가 어떤 아이인지 먼저 읽는 데서 시작합니다. 흥미, 기질, 성격 세 렌즈로 보는 법.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 2분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>아이 진로는 직업 이름부터 정하는 일이 아닙니다. 우리 아이가 어떤 아이인지 먼저 읽는 데서 시작하지요. 부모님이 보실 건 세 가지입니다. 무엇에 마음이 가는지(흥미), 어떤 속도로 나아가는지(기질), 좋아하는 걸 끝까지 밀고 가는 힘(성격)⁠이에요. 셋을 따로 보면 조각입니다. 함께 겹쳐 볼 때 우리 아이만의 진로가 보이기 시작해요.</p>
+        <p>아이 진로는 직업 이름부터 정하는 일이 아닙니다. 우리 아이가 어떤 아이인지 먼저 읽는 데서 시작하지요. 부모님이 보실 건 세 가지입니다. 무엇에 마음이 가는지(흥미), 어떤 속도로 나아가는지(기질), 좋아하는 걸 끝까지 밀고 가는 힘(성격)⁠이에요. 셋을 따로 보면 조각입니다. 함께 겹쳐 볼 때 우리 아이만의 진로가 보이기 시작해요.</p>
       </div>
     </div>
 
@@ -268,29 +285,30 @@
 
       <h2>왜 진로가 이렇게 막막할까요</h2>
       <p>예전에는 답이 비교적 분명했습니다. 좋은 대학, 안정적인 직장. 그런데 지금은 어느 길이 안전하다고 말하기 어렵습니다. 무난하게 잘하는 일은 이제 AI가 더 빠르고 싸게 해버리니까요. 그래서 오히려 좋아하고, 잘하고, 끝까지 하는 아이만의 특성이 더 중요해졌습니다. 남을 따라가기보다 우리 아이한테 맞는 길을 찾아야 하는 때예요.</p>
-      <p>우리 아이를 볼 때 세 개의 렌즈를 번갈아 껴 본다고 생각하면 편합니다. 렌즈를 바꿀 때마다 아이의 다른 면이 보이거든요.</p>
+      <p>우리 아이를 볼 때 세 개의 렌즈를 번갈아 껴 본다고 생각하면 편합니다. 렌즈를 바꿀 때마다 아이의 다른 면이 보이거든요.</p>
 
-      <h2>아이 진로를 읽는 세 개의 렌즈</h2>
+      <h2>아이 진로를 읽는 세 개의 렌즈</h2>
       <div class="lenses">
         <div class="lens">
           <div class="n">1</div>
           <h3>흥미 — 무엇에 마음이 가는가 <span class="tool">진로검사(Holland)</span></h3>
-          <p>어디서 아이 눈빛이 살아나는지 보는 렌즈입니다. 흥미는 아이가 무엇에 마음이 가는지 알려주는 신호예요. 한 가지 팁이 있어요. 흥미는 ‘의사, 교사’ 같은 직업 이름보다 ‘고치다, 돌보다, 짓다’ 같은 동사로 읽으면 좋아요. 직업은 사라져도 그 동사는 다른 일로 옮겨 가거든요.</p>
+          <p>어디서 아이 눈빛이 살아나는지 보는 렌즈입니다. 흥미는 아이가 무엇에 마음이 가는지 알려주는 신호예요. 한 가지 팁이 있어요. 흥미는 ‘의사, 교사’ 같은 직업 이름보다 ‘고치다, 돌보다, 짓다’ 같은 동사로 읽으면 좋아요. 직업은 사라져도 그 동사는 다른 일로 옮겨 가거든요.</p>
         </div>
         <div class="lens">
           <div class="n">2</div>
           <h3>기질 — 어떻게 나아가는가 <span class="tool">기질 및 성격검사(TCI)</span></h3>
-          <p>같은 흥미라도 기질이 다르면 가는 길이 달라집니다. 한 아이는 여러 가지를 넓게 다니고, 한 아이는 하나를 깊게 파지요. 흥미가 ‘어디로 가느냐’⁠라면, 기질은 ‘어떤 속도와 방식으로 걷느냐’⁠입니다.</p>
+          <p>같은 흥미라도 기질이 다르면 가는 길이 달라집니다. 한 아이는 여러 가지를 넓게 다니고, 한 아이는 하나를 깊게 파지요. 흥미가 ‘어디로 가느냐’⁠라면, 기질은 ‘어떤 속도와 방식으로 걷느냐’⁠입니다.</p>
         </div>
         <div class="lens">
           <div class="n">3</div>
-          <h3>성격 — 좋아하는 걸 끝까지 가게 하는 힘 <span class="tool">기질 및 성격검사(TCI)</span></h3>
-          <p>좋아하는 마음만으로는 끝까지 가기 어렵습니다. 그 마음을 밀고 가는 건 성격이에요. 스스로 정하고 책임지는 힘, 사람들과 함께 해내는 힘, 답이 없을 때 스스로 질문을 던지는 힘이지요. 좋아하는 일을 진짜 진로로 만드는 건 결국 이 힘입니다.</p>
+          <h3>성격 — 좋아하는 걸 끝까지 가게 하는 힘 <span class="tool">기질 및 성격검사(TCI)</span></h3>
+          <p>좋아하는 마음만으로는 끝까지 가기 어렵습니다. 그 마음을 밀고 가는 건 성격이에요. 스스로 정하고 책임지는 힘, 사람들과 함께 해내는 힘, 답이 없을 때 스스로 질문을 던지는 힘이지요. 좋아하는 일을 진짜 진로로 만드는 건 결국 이 힘입니다.</p>
         </div>
       </div>
 
       <h2>왜 셋을 겹쳐 봐야 할까요</h2>
-      <p>하나만 보면 잘못 읽기 쉽습니다. 흥미만 보고 “좋아하니까 시키자” 했다가 기질과 안 맞아 지치기도 하고, 성격이 아직 여물지 않아 금세 그만두기도 하지요. 세 렌즈를 겹칠 때에야 “이 아이는 이런 걸 좋아하고(흥미), 이런 방식으로 움직이고(기질), 이런 힘으로 끝까지 가는(성격) 아이구나” 하는 한 문장이 나옵니다. 그건 남을 따라 그린 길이 아니에요. 우리 아이한테서 나온 진로입니다.</p>
+      <p>하나만 보면 잘못 읽기 쉽습니다. 흥미만 보고 “좋아하니까 시키자” 했다가 기질과 안 맞아 지치기도 하고, 성격이 아직 여물지 않아 금세 그만두기도 하지요.</p>
+      <p>세 렌즈를 겹칠 때에야 “이 아이는 이런 걸 좋아하고(흥미), 이런 방식으로 움직이고(기질), 이런 힘으로 끝까지 가는(성격) 아이구나” 하는 한 문장이 나옵니다. 그건 남을 따라 그린 길이 아니에요. 우리 아이한테서 나온 진로입니다.</p>
       <p>여기에 하나가 더 있습니다. 아이를 보는 부모님 자신의 기질이에요. 아이의 특성과 부모님의 특성이 어긋나는 순간, 좋은 조언도 잔소리가 됩니다. 그래서 아이뿐 아니라 부모님의 기질과 양육태도까지 함께 볼 때, 진로 대화가 한결 부드러워지지요.</p>
 
       <blockquote class="pull">진로는 직업을 고르는 일이 아닙니다.<br><b>아이를 읽는 일</b>이지요.</blockquote>
@@ -305,9 +323,9 @@
 <!-- book-continuation:end -->
 <section class="faqsec">
       <h2>자주 묻는 질문</h2>
-      <details><summary>진로검사는 몇 학년부터 받는 게 좋나요?</summary><div class="faq-a">초등 4학년부터 고등학생까지를 기준으로 합니다. 이 무렵이면 흥미와 기질이 어느 정도 안정적으로 드러나거든요. 진로를 딱 정하려고 받는 게 아니에요. 방향을 넓게 보려고 받는 겁니다.</div></details>
+      <details><summary>진로검사는 몇 학년부터 받는 게 좋나요?</summary><div class="faq-a">초등 4학년부터 고등학생까지를 기준으로 합니다. 이 무렵이면 흥미와 기질이 어느 정도 안정적으로 드러나거든요. 진로를 딱 정하려고 받는 게 아니에요. 방향을 넓게 보려고 받는 겁니다.</div></details>
       <details><summary>흥미랑 진로는 같은 건가요?</summary><div class="faq-a">흥미는 무엇에 마음이 가는가라는 재료입니다. 진로는 그 흥미가 기질과 성격과 만나 만들어지는 방향이지요. 그래서 흥미검사 하나만으로 진로가 정해지지는 않아요.</div></details>
-      <details><summary>검사 하나만 받으면 안 되나요?</summary><div class="faq-a">받으실 수는 있어요. 다만 조각만 보게 됩니다. 같은 흥미도 기질에 따라 다른 길로 가고, 좋아해도 성격이 받쳐주지 않으면 끝까지 가기 어렵거든요. 흥미, 기질, 성격을 겹쳐 볼 때 우리 아이만의 진로가 보입니다.</div></details>
+      <details><summary>검사 하나만 받으면 안 되나요?</summary><div class="faq-a">받으실 수는 있어요. 다만 조각만 보게 됩니다. 같은 흥미도 기질에 따라 다른 길로 가고, 좋아해도 성격이 받쳐주지 않으면 끝까지 가기 어렵거든요. 흥미, 기질, 성격을 겹쳐 볼 때 우리 아이만의 진로가 보입니다.</div></details>
     </section>
 <div class="sources">
         <div class="lab">참고</div>
@@ -334,8 +352,9 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
         <a class="rcard" href="/guide/%ED%99%80%EB%9E%9C%EB%93%9C-%EC%A7%84%EB%A1%9C%EA%B2%80%EC%82%AC-6%EC%9C%A0%ED%98%95"><div class="b">진로와 흥미</div><h3>홀랜드 진로검사(RIASEC) 6유형, 부모가 쉽게 읽는 법</h3><p>우리 아이는 어디에 마음이 갈까요.</p></a>
         <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88%EA%B2%80%EC%82%AC-%EA%BC%AD-%EB%B0%9B%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C"><div class="b">기질과 성격</div><h3>아이 기질검사(TCI), 꼭 받아야 할까?</h3><p>산만한 게 기질일까요? 검사가 필요한 신호.</p></a>
@@ -348,6 +367,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

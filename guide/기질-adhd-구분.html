@@ -121,7 +121,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -134,6 +134,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -190,14 +191,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -222,7 +233,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -244,28 +260,32 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=temperament">기질과 성격</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">기질과 성격</span></div>
       <h1 class="title">기질검사가 ADHD랑 겹쳐 보여요<span class="title-dash"> — </span><span class="title-sub">구분하는 법</span></h1>
       <p class="article-description">자극추구가 높은 기질과 ADHD 증상은 겉으로 겹쳐 보일 수 있습니다. 임상심리전문가가 기질과 ADHD를 구분하는 기준(기능 손상과 일관성)⁠과, 언제 소아정신과 평가를 받아야 하는지 정리했습니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 4분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>자극추구가 높은 기질과 ADHD 증상은 겉으로 겹쳐 보일 수 있습니다. 둘을 가르는 핵심은 <b>기능 손상</b>과 <b>일관성</b>이에요. 좋아하는 일조차 이어가지 못하고 아이 스스로 힘들어한다면 기질만으로 설명하기 어렵습니다. 다만 이 글은 진단이 아닙니다. ADHD가 의심되면 <b>소아정신과 전문의 등 전문가의 평가</b>를 받아 보시기를 권합니다.</p>
+        <p>자극추구가 높은 기질과 ADHD 증상은 겉으로 겹쳐 보일 수 있습니다. 둘을 가르는 핵심은 <b>기능 손상</b>과 <b>일관성</b>이에요. 좋아하는 일조차 이어가지 못하고 아이 스스로 힘들어한다면 기질만으로 설명하기 어렵습니다.</p>
+      <p>다만 이 글은 진단이 아닙니다. ADHD가 의심되면 <b>소아정신과 전문의 등 전문가의 평가</b>를 받아 보시기를 권합니다.</p>
       </div>
     </div>
 
     <div class="col prose">
-      <p>상담실에서 자주 듣는 걱정이 있습니다. “우리 아이가 원래 활발한 건가요, 혹시 ADHD인가요?” 자극추구가 높은 아이의 모습은 ADHD의 증상과 겉으로 상당히 겹쳐 보일 수 있어요. 그래서 부모님 혼자 판단하기가 참 어렵지요. 먼저 분명히 해 둘 것이 있습니다. 이 글은 진단이 아닙니다. 구분에 도움이 되는 기준을 정리한 안내일 뿐이고, ADHD가 의심될 때 판단은 소아정신과 전문의 같은 전문가의 몫입니다.</p>
+      <p>상담실에서 자주 듣는 걱정이 있습니다. “우리 아이가 원래 활발한 건가요, 혹시 ADHD인가요?” 자극추구가 높은 아이의 모습은 ADHD의 증상과 겉으로 상당히 겹쳐 보일 수 있어요. 그래서 부모님 혼자 판단하기가 참 어렵지요.</p>
+      <p>먼저 분명히 해 둘 것이 있습니다. 이 글은 진단이 아닙니다. 구분에 도움이 되는 기준을 정리한 안내일 뿐이고, ADHD가 의심될 때 판단은 소아정신과 전문의 같은 전문가의 몫입니다.</p>
 
       <h2>왜 기질과 ADHD가 겹쳐 보일까요?</h2>
-      <p>자극추구가 높고 조심성이 낮은 아이들이 있습니다. 이 아이들은 가만히 앉아 있기를 힘들어하고, 새로운 자극을 끊임없이 찾고, 생각보다 몸이 먼저 움직여요. 그런데 이 세 가지 모습은 ADHD에서도 공통으로 관찰됩니다. 겉으로 드러나는 행동만 보면 둘을 가르기 어려운 까닭이 여기에 있어요. 겹쳐 보인다고 해서 둘이 같은 것은 아닙니다. 조금 더 안을 들여다보면 구분되는 지점이 있습니다.</p>
+      <p>자극추구가 높고 조심성이 낮은 아이들이 있습니다. 이 아이들은 가만히 앉아 있기를 힘들어하고, 새로운 자극을 끊임없이 찾고, 생각보다 몸이 먼저 움직여요.</p>
+      <p>그런데 이 세 가지 모습은 ADHD에서도 공통으로 관찰됩니다. 겉으로 드러나는 행동만 보면 둘을 가르기 어려운 까닭이 여기에 있어요. 겹쳐 보인다고 해서 둘이 같은 것은 아닙니다. 조금 더 안을 들여다보면 구분되는 지점이 있습니다.</p>
 
       <h2>기질에서 온 행동은 어떤 특징이 있나요?</h2>
       <p>타고난 기질에서 오는 활발함에는 몇 가지 특징이 있어요.</p>
@@ -277,20 +297,20 @@
       </ul>
 
       <h2>ADHD를 의심할 신호는 무엇인가요?</h2>
-      <p>반대로, 기질만으로는 설명하기 어려운 신호도 있습니다. 핵심은 ‘기능 손상’⁠이에요. 타고난 성향은 아이의 하루에 색깔을 더할 뿐, 해야 할 일을 못 하게 막지는 않습니다. 다음과 같은 모습이 반복된다면 전문가 평가를 생각해 볼 때입니다.</p>
+      <p>반대로, 기질만으로는 설명하기 어려운 신호도 있습니다. 핵심은 ‘기능 손상’⁠이에요. 타고난 성향은 아이의 하루에 색깔을 더할 뿐, 해야 할 일을 못 하게 막지는 않습니다. 다음과 같은 모습이 반복된다면 전문가 평가를 생각해 볼 때입니다.</p>
       <ul>
         <li><b>흥미와 무관하게 어려워합니다.</b> 좋아서 시작한 놀이인데도 5분을 넘기지 못하고, 자기가 보던 만화에서도 자꾸 주의가 튑니다. 원하는 일조차 이어가기 힘든 패턴이지요.</li>
-        <li><b>조절하고 싶어도 잘 안 됩니다.</b> 아이가 “나도 이러고 싶지 않은데 몸이 안 멈춰요”⁠라고 말한 적이 있다면 그 말을 진지하게 들어주세요. 노력으로 눌러지지 않는 영역의 신호입니다.</li>
+        <li><b>조절하고 싶어도 잘 안 됩니다.</b> 아이가 “나도 이러고 싶지 않은데 몸이 안 멈춰요”⁠라고 말한 적이 있다면 그 말을 진지하게 들어주세요. 노력으로 눌러지지 않는 영역의 신호입니다.</li>
         <li><b>아이 자신이 고통스러워합니다.</b> 학교에서, 친구 사이에서, 숙제 앞에서 반복해서 좌절하고 스스로를 탓해요. 일상과 학업의 기능이 실제로 무너지기 시작합니다.</li>
       </ul>
       <p>다시 강조하지만 이 신호들은 진단이 아닙니다. 전문가에게 가져갈 관찰의 단서일 뿐이에요.</p>
 
       <h2>집에서 무엇을 관찰하면 되나요?</h2>
-      <p>판단은 전문가가 하지만, 관찰은 매일 곁에 있는 부모님이 가장 잘합니다. 다음 네 가지를 며칠 동안 메모해 두면 평가에 큰 도움이 돼요.</p>
+      <p>판단은 전문가가 하지만, 관찰은 매일 곁에 있는 부모님이 가장 잘합니다. 다음 네 가지를 며칠 동안 메모해 두면 평가에 큰 도움이 돼요.</p>
       <ol>
         <li><b>언제부터였나요.</b> 갓난아기 때부터 꾸준했는지, 최근 몇 달 사이 심해졌는지 적어 봅니다.</li>
         <li><b>어디서나 그런가요.</b> 집, 학교, 학원, 놀이터 가운데 특정 장소에서만 그런지, 어디서든 그런지 살펴봐요.</li>
-        <li><b>좋아하는 일도 못 이어가나요.</b> 아이가 정말 좋아하는 활동에서의 집중 시간을 눈여겨봅니다.</li>
+        <li><b>좋아하는 일도 못 이어가나요.</b> 아이가 정말 좋아하는 활동에서의 집중 시간을 눈여겨봅니다.</li>
         <li><b>아이가 힘들어하나요.</b> 스스로 속상해하거나 자책하는 말을 하는지 기록해 둬요.</li>
       </ol>
       <p>이 메모를 들고 전문가를 찾으면, 짧은 진료 시간 안에서도 훨씬 정확한 평가를 받을 수 있습니다.</p>
@@ -305,7 +325,8 @@
       <p>이럴 때는 기질을 다룬 책이나 글로 해결하려 하지 마시고, 전문의를 찾아가 보세요. 이르게 확인할수록 아이가 겪는 어려움을 덜어 주기가 수월해집니다.</p>
 
       <h2>기질과 ADHD, 둘 다일 수도 있나요?</h2>
-      <p>있을 수 있습니다. ‘기질이 활발한 것’⁠과 ‘ADHD’⁠는 서로 배타적이지 않아요. 자극추구가 높은 아이가 ADHD를 함께 가질 수도 있습니다. 이때 기질에 대한 이해가 ADHD 치료를 대신하지는 못합니다. 다만 치료와 나란히 갈 때, 아이의 강점을 살리는 방향으로 돕기가 한결 수월해져요. 두 관점은 경쟁하지 않습니다. 서로를 채워 줍니다.</p>
+      <p>있을 수 있습니다. ‘기질이 활발한 것’⁠과 ‘ADHD’⁠는 서로 배타적이지 않아요. 자극추구가 높은 아이가 ADHD를 함께 가질 수도 있습니다. 이때 기질에 대한 이해가 ADHD 치료를 대신하지는 못합니다.</p>
+      <p>다만 치료와 나란히 갈 때, 아이의 강점을 살리는 방향으로 돕기가 한결 수월해져요. 두 관점은 경쟁하지 않습니다. 서로를 채워 줍니다.</p>
 
       <blockquote class="pull">겉모습은 겹쳐 보일 수 있습니다.<br><b>구분의 기준은 기능 손상과 일관성</b>이고, 확정은 전문가 평가의 몫이지요.</blockquote>
 
@@ -321,7 +342,7 @@
       <h2>자주 묻는 질문</h2>
       <details><summary>기질검사로 ADHD를 알 수 있나요?</summary><div class="faq-a">아니요. 기질검사는 아이가 타고난 성향을 보여 줄 뿐, ADHD를 진단하지 않습니다. ADHD 감별은 소아정신과 전문의 등 전문가의 임상 평가가 필요해요.</div></details>
       <details><summary>자극추구가 높으면 ADHD인가요?</summary><div class="faq-a">그렇지 않습니다. 겉으로 드러나는 행동이 겹칠 수 있지만 둘은 별개예요. 좋아하는 일조차 이어가지 못하는 기능 손상과, 아이 자신의 지속적인 어려움이 함께 보일 때 전문가 평가를 권합니다.</div></details>
-      <details><summary>기질이 활발한 아이가 ADHD도 같이 있을 수 있나요?</summary><div class="faq-a">있을 수 있습니다. 두 가지는 서로 배타적이지 않아요. 이때도 진단과 치료는 전문가의 몫이고, 기질에 대한 이해는 치료를 대신하지 않고 도울 뿐입니다.</div></details>
+      <details><summary>기질이 활발한 아이가 ADHD도 같이 있을 수 있나요?</summary><div class="faq-a">있을 수 있습니다. 두 가지는 서로 배타적이지 않아요. 이때도 진단과 치료는 전문가의 몫이고, 기질에 대한 이해는 치료를 대신하지 않고 도울 뿐입니다.</div></details>
     </section>
 <div class="sources">
         <div class="lab">참고</div>
@@ -348,11 +369,12 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
         <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88%EA%B2%80%EC%82%AC-%EA%BC%AD-%EB%B0%9B%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C"><div class="b">기질과 성격</div><h3>아이 기질검사(TCI), 꼭 받아야 할까?</h3><p>검사가 필요한 신호와 판단 기준을 정리했어요.</p></a>
-        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88-10%EC%9C%A0%ED%98%95"><div class="b">기질과 성격</div><h3>기질 10유형, 우리 아이는 어디에 가까울까</h3><p>네 축이 만드는 열 가지 유형을 쉽게 읽어요.</p></a>
+        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88-10%EC%9C%A0%ED%98%95"><div class="b">기질과 성격</div><h3>기질 10유형, 우리 아이는 어디에 가까울까</h3><p>네 축이 만드는 열 가지 유형을 쉽게 읽어요.</p></a>
         <a class="rcard" href="/guide/%EB%B6%80%EB%AA%A8-%EA%B2%80%EC%82%AC-tci-pat2"><div class="b">부모와 양육</div><h3>부모 양육태도검사(PAT-⁠2)⁠란? 아이와 나 사이의 거리</h3><p>아이를 답답해하는 마음의 절반은 부모의 기질에서 옵니다.</p></a>
       </div>
     </section>
@@ -362,6 +384,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

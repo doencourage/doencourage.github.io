@@ -1,9 +1,19 @@
 /* 모든 화면이 같은 머리글을 쓴다 */
-:root body [data-site-header] { width: 100%; max-width: none; margin: 0; padding: 0; }
+:root body [data-site-header] { width: 100%; max-width: none; margin: 0 0 var(--head-under); padding: 0; background: #fff; }
+/* 위로 올릴 때만 다시 나온다(app.js). 스크립트가 없으면 맨 위에 그대로 있다 */
+:root { --head-tall: 72px; --head-over: 16px; --head-under: 16px; }
+:root[data-head] body [data-site-header] { position: sticky; top: calc(-1 * var(--head-over)); z-index: 15; box-shadow: 0 1px 0 #e3e3e0; }
+:root[data-head="near"] body [data-site-header] { animation: head-near .14s ease-out; }
+:root[data-head="away"] body [data-site-header]:not(:focus-within) { visibility: hidden; transform: translateY(-100%); transition: transform .12s ease-out, visibility 0s .12s; }
+:root[data-head="near"] { scroll-padding-top: var(--head-tall); }
+@keyframes head-near { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-head] body [data-site-header] { animation: none !important; transition: none !important; }
+}
 :root body .site-header {
   box-sizing: border-box;
   width: min(1200px, 100% - 2 * clamp(22px, 5.5vw, 120px)); max-width: none;
-  min-height: 104px; margin: 0 auto; padding: 0;
+  min-height: 88px; margin: 0 auto; padding: 16px 0 0;
   display: flex; align-items: center; justify-content: space-between; gap: 32px;
   position: static; border: 0; background: #fff; color: #161616;
   font: 400 17px/1.65 "Maum Sans", "SUIT", sans-serif; letter-spacing: normal;
@@ -19,7 +29,7 @@
 }
 :root body .site-header .site-menu {
   display: flex; align-items: center; flex-wrap: nowrap; gap: 6px;
-  position: static; width: auto; min-width: 0; max-width: none; margin: 0 -14px 0 0; padding: 0;
+  position: static; width: auto; min-width: 0; max-width: none; margin: 0 0 0 auto; padding: 0;
   overflow-x: auto; scrollbar-width: none; border: 0; box-shadow: none; background: transparent;
   font: 560 16px/1 "Maum Sans", "SUIT", sans-serif; letter-spacing: -.015em; color: #333; white-space: nowrap;
 }
@@ -34,12 +44,20 @@
 :root body .site-header .site-menu a[aria-current="page"]::after {
   content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: #161616;
 }
+:root body .site-header .site-find {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: -14px; padding: 8px 0 8px 14px;
+  font: 560 16px/1 "Maum Sans", "SUIT", sans-serif; letter-spacing: -.015em; color: #333; text-decoration: none; white-space: nowrap;
+}
+:root body .site-header .site-find svg { width: 18px; height: 18px; }
 @media (max-width: 760px) {
-  :root body .site-header { min-height: 0; padding: 14px 0 6px; flex-direction: column; align-items: stretch; gap: 4px; }
-  :root body .site-header .wordmark { align-self: flex-start; font-size: 24px; gap: 9px; }
+  :root { --head-tall: 104px; --head-over: 8px; --head-under: 0px; }
+  :root body .site-header { min-height: 0; padding: 14px 0 6px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+  :root body .site-header .site-find { grid-area: 1 / 2; margin: 0; }
+  :root body .site-header .site-menu { grid-area: 2 / 1 / auto / span 2; }
+  :root body .site-header .wordmark { justify-self: start; font-size: 24px; gap: 9px; }
   :root body .site-header .wordmark::before { flex-basis: 24px; width: 24px; height: 24px; }
   /* 양 끝 메뉴의 글자가 본문 왼쪽 선, 오른쪽 선과 맞는다 */
-  :root body .site-header .site-menu { justify-content: space-between; gap: 0; margin: 0 -9px; font-size: 16px; }
+  :root body .site-header .site-menu { justify-content: space-between; flex-wrap: wrap; gap: 0; margin: 0 -9px; font-size: 16px; }
   :root body .site-header .site-menu a { min-width: 0; padding: 8px 9px; }
   :root body .site-header .site-menu a[aria-current="page"]::after { left: 9px; right: 9px; }
 }
@@ -49,3 +67,9 @@
   :root body .site-header .site-menu a[aria-current="page"]::after { left: 7px; right: 7px; }
 }
 @media print { :root body .site-header { display: none; } }
+@media (forced-colors: active) {
+  :root body .site-header .site-menu a[aria-current="page"]::after { background: LinkText; }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  :root body .site-header .wordmark::before { filter: invert(1); }
+}

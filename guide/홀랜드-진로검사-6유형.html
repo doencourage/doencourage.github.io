@@ -122,7 +122,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -135,6 +135,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -191,14 +192,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -223,7 +234,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -245,28 +261,30 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=career">진로와 흥미</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">진로와 흥미</span></div>
       <h1 class="title">홀랜드 진로검사(RIASEC) 6유형, 부모가 쉽게 읽는 법</h1>
       <p class="article-description">홀랜드 진로검사(RIASEC) 6유형(현실형, 탐구형, 예술형, 사회형, 진취형, 관습형)⁠을 임상심리전문가가 부모 눈높이로 풀었습니다. 어릴 때 신호와 흥미를 동사로 읽는 법까지 정리했어요.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 6분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>홀랜드 진로검사(RIASEC)⁠는 아이의 흥미를 <em>여섯 유형</em>으로 나눠, 우리 아이가 어디에 마음이 가는지 보여 주는 검사입니다. 중요한 팁이 하나 있어요. 흥미는 ‘의사, 교사’ 같은 직업 이름보다 ‘고치다, 돌보다, 짓다’ 같은 <b>동사</b>로 읽으면 훨씬 잘 보입니다. 그리고 대부분의 아이는 한 유형에만 속하지 않아요. 두세 유형이 섞여 있는 게 자연스럽거든요.</p>
+        <p>홀랜드 진로검사(RIASEC)⁠는 아이의 흥미를 <em>여섯 유형</em>으로 나눠, 우리 아이가 어디에 마음이 가는지 보여 주는 검사입니다. 중요한 팁이 하나 있어요.</p>
+      <p>흥미는 ‘의사, 교사’ 같은 직업 이름보다 ‘고치다, 돌보다, 짓다’ 같은 <b>동사</b>로 읽으면 훨씬 잘 보입니다. 그리고 대부분의 아이는 한 유형에만 속하지 않아요. 두세 유형이 섞여 있는 게 자연스럽거든요.</p>
       </div>
     </div>
 
     <div class="col prose">
-      <p>“우리 아이는 커서 뭐가 될까.” 아이 얼굴을 보다 문득 마음이 무거워지는 밤이 있으시지요. 그럴 때 가장 먼저 보게 되는 것이 아이의 흥미입니다. 아이가 어디에서 눈을 반짝이는지 알면 진로 이야기의 절반은 이미 시작된 거예요. 홀랜드 진로검사(RIASEC)⁠는 그 흥미를 여섯 유형으로 정리해 보여 주는 검사입니다.</p>
+      <p>“우리 아이는 커서 뭐가 될까.” 아이 얼굴을 보다 문득 마음이 무거워지는 밤이 있으시지요. 그럴 때 가장 먼저 보게 되는 것이 아이의 흥미입니다. 아이가 어디에서 눈을 반짝이는지 알면 진로 이야기의 절반은 이미 시작된 거예요. 홀랜드 진로검사(RIASEC)⁠는 그 흥미를 여섯 유형으로 정리해 보여 주는 검사입니다.</p>
 
       <h2>홀랜드 진로검사(RIASEC)⁠란 무엇인가요?</h2>
-      <p>RIASEC은 미국의 심리학자 존 홀랜드(John Holland)⁠가 정리한 흥미 이론입니다. 사람의 흥미를 여섯 유형으로 나누고, 그 유형을 조합해 한 사람을 설명해요. 여섯 글자는 각 유형의 앞 글자입니다.</p>
+      <p>RIASEC은 미국의 심리학자 존 홀랜드(John Holland)⁠가 정리한 흥미 이론입니다. 사람의 흥미를 여섯 유형으로 나누고, 그 유형을 조합해 한 사람을 설명해요. 여섯 글자는 각 유형의 앞 글자입니다.</p>
       <div class="axes">
         <div><b>R 현실형</b><span>손과 몸으로 만들고 고치는 데 끌린다</span></div>
         <div><b>I 탐구형</b><span>원리를 캐묻고 알아내는 데 끌린다</span></div>
@@ -275,65 +293,70 @@
         <div><b>E 진취형</b><span>사람을 이끌고 일을 벌이는 데 끌린다</span></div>
         <div><b>C 관습형</b><span>질서를 세우고 관리하는 데 끌린다</span></div>
       </div>
-      <p>병원, 학교, 진로상담에서 실제로 쓰는 표준화 검사이고, 만들어진 지 60년이 넘었습니다. 여섯 유형의 이름은 현실형, 탐구형, 예술형, 사회형, 진취형, 관습형입니다. 이름만 보면 조금 딱딱하지요. 그래서 아래에서는 각 유형에 기억하기 쉬운 별명을 하나씩 붙여, 아이 얼굴을 그림처럼 떠올려 보시게 했습니다.</p>
+      <p>병원, 학교, 진로상담에서 실제로 쓰는 표준화 검사이고, 만들어진 지 60년이 넘었습니다. 여섯 유형의 이름은 현실형, 탐구형, 예술형, 사회형, 진취형, 관습형입니다.</p>
+      <p>이름만 보면 조금 딱딱하지요. 그래서 아래에서는 각 유형에 기억하기 쉬운 별명을 하나씩 붙여, 아이 얼굴을 그림처럼 떠올려 보시게 했습니다.</p>
 
-      <h2>여섯 유형, 우리 아이는 어디에 끌릴까요?</h2>
-      <p>여섯 유형을 한 곳씩 짧게 소개해 드릴게요. 읽으시면서 우리 아이 얼굴이 어느 칸에서 떠오르는지 살펴보시면 됩니다.</p>
+      <h2>여섯 유형, 우리 아이는 어디에 끌릴까요?</h2>
+      <p>여섯 유형을 한 곳씩 짧게 소개해 드릴게요. 읽으시면서 우리 아이 얼굴이 어느 칸에서 떠오르는지 살펴보시면 됩니다.</p>
       <div class="lenses">
         <div class="lens">
           <div class="n">1</div>
           <h3>현실형(R), 뚝딱 만들고 고치는 아이 <span class="tool">별명 ‘정글’</span></h3>
-          <p>손과 몸으로 세상을 만나는 아이예요. 레고를 쌓고 고장 난 물건을 뜯어보고, 운동장에서 시간을 잊고 뛰고, 흙, 물, 동물 앞에서 표정이 달라집니다. 핵심 동사는 만들기, 고치기, 움직이기예요.</p>
+          <p>손과 몸으로 세상을 만나는 아이예요. 레고를 쌓고 고장 난 물건을 뜯어보고, 운동장에서 시간을 잊고 뛰고, 흙, 물, 동물 앞에서 표정이 달라집니다. 핵심 동사는 만들기, 고치기, 움직이기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-현실형">현실형(R) 자세히 읽기</a></p>
         </div>
         <div class="lens">
           <div class="n">2</div>
           <h3>탐구형(I), 끝없이 “왜?”⁠를 묻는 아이 <span class="tool">별명 ‘심해’</span></h3>
-          <p>끝없이 “왜?”⁠를 묻는 아이입니다. 한 번 궁금해지면 끝을 보고 싶어 하고, 좋아하는 한 분야는 또래보다 훨씬 깊이 파고들어요. 핵심 동사는 캐묻기, 알아내기, 따져보기예요.</p>
+          <p>끝없이 “왜?”⁠를 묻는 아이입니다. 한 번 궁금해지면 끝을 보고 싶어 하고, 좋아하는 한 분야는 또래보다 훨씬 깊이 파고들어요. 핵심 동사는 캐묻기, 알아내기, 따져보기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-탐구형">탐구형(I) 자세히 읽기</a></p>
         </div>
         <div class="lens">
           <div class="n">3</div>
           <h3>예술형(A), 머릿속 상상을 꺼내는 아이 <span class="tool">별명 ‘미지의 섬’</span></h3>
-          <p>머릿속에 있는 것을 바깥에 꺼내 보이는 아이예요. 종이만 있으면 그리고, 이야기를 짓고, 매번 조금씩 다른 자기 색을 내고 싶어 합니다. 핵심 동사는 표현하기, 상상하기, 짓기예요.</p>
+          <p>머릿속에 있는 것을 바깥에 꺼내 보이는 아이예요. 종이만 있으면 그리고, 이야기를 짓고, 매번 조금씩 다른 자기 색을 내고 싶어 합니다. 핵심 동사는 표현하기, 상상하기, 짓기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-예술형">예술형(A) 자세히 읽기</a></p>
         </div>
         <div class="lens">
           <div class="n">4</div>
           <h3>사회형(S), 사람을 돌보고 잇는 아이 <span class="tool">별명 ‘마을’</span></h3>
-          <p>사람이 곧 세계인 아이입니다. 누가 슬픈지 먼저 알아채고, 친구의 고민을 들어 주고, 사람 사이의 어긋남을 그냥 지나치지 못해요. 핵심 동사는 돕기, 가르치기, 잇기예요.</p>
+          <p>사람이 곧 세계인 아이입니다. 누가 슬픈지 먼저 알아채고, 친구의 고민을 들어 주고, 사람 사이의 어긋남을 그냥 지나치지 못해요. 핵심 동사는 돕기, 가르치기, 잇기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-사회형">사회형(S) 자세히 읽기</a></p>
         </div>
         <div class="lens">
           <div class="n">5</div>
           <h3>진취형(E), 앞장서서 길을 여는 아이 <span class="tool">별명 ‘새 항로’</span></h3>
-          <p>앞장서서 길을 여는 아이예요. 무언가를 자기 손으로 시작하고, 사람을 모으고, 지는 걸 못 견뎌 다음 판에 더 잘하려 듭니다. 핵심 동사는 이끌기, 설득하기, 시작하기예요.</p>
+          <p>앞장서서 길을 여는 아이예요. 무언가를 자기 손으로 시작하고, 사람을 모으고, 지는 걸 못 견뎌 다음 판에 더 잘하려 듭니다. 핵심 동사는 이끌기, 설득하기, 시작하기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-진취형">진취형(E) 자세히 읽기</a></p>
         </div>
         <div class="lens">
           <div class="n">6</div>
           <h3>관습형(C), 질서를 세우고 관리하는 아이 <span class="tool">별명 ‘기지’</span></h3>
-          <p>질서를 세우고 관리하는 아이입니다. 장난감을 줄 세우고, 자기 시간표를 짜고, 규칙과 기록을 좋아해요. 핵심 동사는 정리하기, 계획하기, 챙기기예요.</p>
+          <p>질서를 세우고 관리하는 아이입니다. 장난감을 줄 세우고, 자기 시간표를 짜고, 규칙과 기록을 좋아해요. 핵심 동사는 정리하기, 계획하기, 챙기기예요.</p><p class="series-go"><a class="text-link go" href="/guide/홀랜드-관습형">관습형(C) 자세히 읽기</a></p>
         </div>
       </div>
-      <p>여섯 유형에는 좋고 나쁨이 없습니다. 어느 하나가 더 우월하지 않아요. AI 시대에도 이 유형들이 갈 길은 좁아지지 않습니다. 손으로 직접 만지는 일, 사람의 마음을 다루는 일, 자기 색이 분명한 창작은 AI가 흉내 내기 어려운 영역이거든요.</p>
+      <p>여섯 유형에는 좋고 나쁨이 없습니다. 어느 하나가 더 우월하지 않아요. AI 시대에도 이 유형들이 갈 길은 좁아지지 않습니다. 손으로 직접 만지는 일, 사람의 마음을 다루는 일, 자기 색이 분명한 창작은 AI가 흉내 내기 어려운 영역이거든요.</p>
 
       <h2>어릴 때 어떤 신호로 알 수 있나요?</h2>
-      <p>검사지를 받기 전에도 부모님은 이미 매일 아이의 신호를 보고 계십니다. 세 가지만 눈여겨보시면 돼요.</p>
+      <p>검사지를 받기 전에도 부모님은 이미 매일 아이의 신호를 보고 계십니다. 세 가지만 눈여겨보시면 돼요.</p>
       <ul>
-        <li><b>시작 5분의 눈빛.</b> 아이가 어떤 일을 시작하고 5분 안에 표정이 달라지는 순간이 있어요. 가위와 색종이를 꺼낸 직후, 책 한 권을 펼친 직후, 우는 친구에게 다가간 직후예요. 그 5분의 표정에 아이의 흥미가 담겨 있습니다.</li>
-        <li><b>시간이 사라지는 활동.</b> 한 시간이 5분처럼 지나가고 배고픈지도 잊는 활동이 있지요. 심리학자 칙센트미하이(M. Csikszentmihalyi)⁠는 이 상태를 몰입(flow)⁠이라 불렀습니다. 시계가 멈춘 듯한 그 활동에서 아이의 흥미가 작동하고 있어요.</li>
-        <li><b>혼내도 또 하는 행동.</b> 잔소리를 들으면서도 다음 날 또 하는 행동이 있어요. 칭찬도 점수도 없는데 반복한다는 건, 그 행동 자체가 아이에게 보상이 된다는 뜻입니다. 흥미를 한 줄로 줄이면 이 모습이에요.</li>
+        <li><b>시작 5분의 눈빛.</b> 아이가 어떤 일을 시작하고 5분 안에 표정이 달라지는 순간이 있어요. 가위와 색종이를 꺼낸 직후, 책 한 권을 펼친 직후, 우는 친구에게 다가간 직후예요. 그 5분의 표정에 아이의 흥미가 담겨 있습니다.</li>
+        <li><b>시간이 사라지는 활동.</b> 한 시간이 5분처럼 지나가고 배고픈지도 잊는 활동이 있지요. 심리학자 칙센트미하이(M. Csikszentmihalyi)⁠는 이 상태를 몰입(flow)⁠이라 불렀습니다. 시계가 멈춘 듯한 그 활동에서 아이의 흥미가 작동하고 있어요.</li>
+        <li><b>혼내도 또 하는 행동.</b> 잔소리를 들으면서도 다음 날 또 하는 행동이 있어요. 칭찬도 점수도 없는데 반복한다는 건, 그 행동 자체가 아이에게 보상이 된다는 뜻입니다. 흥미를 한 줄로 줄이면 이 모습이에요.</li>
       </ul>
-      <p>다만 모든 반복이 흥미의 신호는 아닙니다. 위험한 행동이나 다른 사람을 다치게 하는 행동은 별개의 문제예요. 그건 그것대로 다뤄야 합니다. ‘하지 말랬는데 또 했다’⁠는 이유 하나로 잘라내기 전에, 그 안에 어떤 동사가 들어 있는지 한 번 보시면 됩니다.</p>
+      <p>다만 모든 반복이 흥미의 신호는 아닙니다. 위험한 행동이나 다른 사람을 다치게 하는 행동은 별개의 문제예요. 그건 그것대로 다뤄야 합니다. ‘하지 말랬는데 또 했다’⁠는 이유 하나로 잘라내기 전에, 그 안에 어떤 동사가 들어 있는지 한 번 보시면 됩니다.</p>
 
       <h2>흥미는 왜 직업 이름보다 ‘동사’⁠로 읽어야 하나요?</h2>
       <p>흥미를 곧장 직업 이름으로 바꾸는 습관이 있습니다. “그림을 좋아하네? 화가가 되려나?” 이렇게요. 이 빠른 변환에 함정이 하나 있어요. 흥미는 직업 이름이 아닙니다. 그 이름 아래에서 아이가 무엇을 하고 싶어 하는지, 그 동사가 흥미거든요.</p>
       <p>그림을 좋아하는 아이의 흥미는 ‘화가’⁠라는 직업이 아닙니다. ‘내 안의 것을 눈에 보이게 꺼내는 일’⁠이에요. 이 동사는 화가 말고도 일러스트레이터, 웹툰 작가, UX 디자이너, 영상 감독, 게임 아트 디렉터로도 풀립니다. 직업 이름 하나가 사라져도 같은 동사를 담은 다른 이름들이 줄지어 있어서, 길이 막히지 않아요.</p>
-      <p>동사로 보면 아이의 변덕도 다르게 보입니다. 한 달 전에는 그림을 그리더니 지금은 만화를, 다음 달엔 영상을 만들겠다고 하지요. 부모님은 “또 바뀌었네” 한숨이 나오시지만, 동사로 정리하면 셋 다 ‘표현하기’⁠로 같습니다. 좋아하는 대상은 자주 바뀌어도 그 안의 동사는 잘 안 바뀌거든요. 변덕처럼 보이던 것이 사실은 일관성이었던 셈이에요. 그래서 결과지의 유형 코드보다, 그 아래에 어떤 동사가 반복되는지를 보시는 편이 좋습니다.</p>
+      <p>동사로 보면 아이의 변덕도 다르게 보입니다. 한 달 전에는 그림을 그리더니 지금은 만화를, 다음 달엔 영상을 만들겠다고 하지요.</p>
+      <p>부모님은 “또 바뀌었네” 한숨이 나오시지만, 동사로 정리하면 셋 다 ‘표현하기’⁠로 같습니다. 좋아하는 대상은 자주 바뀌어도 그 안의 동사는 잘 안 바뀌거든요. 변덕처럼 보이던 것이 사실은 일관성이었던 셈이에요. 그래서 결과지의 유형 코드보다, 그 아래에 어떤 동사가 반복되는지를 보시는 편이 좋습니다.</p>
 
-      <h2>한 유형으로 단정해도 될까요?</h2>
-      <p>여섯 유형을 읽으시면서 “우리 아이는 현실형이야” 하고 한 칸에 넣고 싶어지실 수 있어요. 그 마음은 잠깐 멈추시는 게 좋습니다. 거의 모든 아이는 한 유형에 100% 속하지 않거든요. 두세 유형이 섞여 있는 게 자연스럽습니다.</p>
-      <p>홀랜드도 흥미를 하나의 코드로 보지 않고 두세 코드의 조합으로 봤어요. 보통 첫 번째와 두 번째 유형이 그 아이의 모습을 만듭니다. 현실형과 탐구형이 섞이면 직접 만들면서 그 원리까지 파고드는 아이가 되고, 탐구형과 예술형이 섞이면 깊이 파고든 것을 자기 색으로 표현하고 싶어 하는 아이가 돼요. 사회형과 진취형이 섞이면 사람을 도우면서 동시에 사람을 모아 일을 벌이고 싶어 하지요. “우리 아이는 현실형이야”⁠라고 못 박기보다, “현실형이 강하고 탐구형도 좀 있네”⁠라고 두 개를 함께 보시면 아이의 진짜 모습이 더 잘 보입니다.</p>
-      <p>같은 유형이라도 노는 모습은 아이마다 다릅니다. 같은 탐구형이라도 한 아이는 한 주제를 끝까지 파고들고, 다른 아이는 여러 주제를 빠르게 훑으며 큰 그림을 그려요. 이 차이는 흥미만으로는 설명되지 않습니다. 얼마나 모험을 즐기는지, 얼마나 끈기가 있는지 같은 타고난 성향이 함께 작동하거든요. 이 성향을 재는 검사가 기질검사(TCI)⁠입니다.</p>
-      <p>마지막으로 하나. 흥미는 시기에 따라 강해졌다 약해집니다. 5살에 현실형이 강해 레고를 끼고 살던 아이가 8살에 잠잠해졌다가 12살에 코딩을 만나 다시 그쪽으로 돌아오기도 해요. 약해져 보일 때도 흥미가 사라진 건 아닙니다. 잠시 잠복했다가 더 성숙한 모습으로 돌아오는 경우가 많거든요. “이제 그거 안 좋아하네” 하고 너무 빨리 결론 내리지 마시기 바랍니다.</p>
+      <h2>한 유형으로 단정해도 될까요?</h2>
+      <p>여섯 유형을 읽으시면서 “우리 아이는 현실형이야” 하고 한 칸에 넣고 싶어지실 수 있어요. 그 마음은 잠깐 멈추시는 게 좋습니다. 거의 모든 아이는 한 유형에 100% 속하지 않거든요. 두세 유형이 섞여 있는 게 자연스럽습니다.</p>
+      <p>홀랜드도 흥미를 하나의 코드로 보지 않고 두세 코드의 조합으로 봤어요. 보통 첫 번째와 두 번째 유형이 그 아이의 모습을 만듭니다. 현실형과 탐구형이 섞이면 직접 만들면서 그 원리까지 파고드는 아이가 되고, 탐구형과 예술형이 섞이면 깊이 파고든 것을 자기 색으로 표현하고 싶어 하는 아이가 돼요.</p>
+      <p>사회형과 진취형이 섞이면 사람을 도우면서 동시에 사람을 모아 일을 벌이고 싶어 하지요. “우리 아이는 현실형이야”⁠라고 못 박기보다, “현실형이 강하고 탐구형도 좀 있네”⁠라고 두 개를 함께 보시면 아이의 진짜 모습이 더 잘 보입니다.</p>
+      <p>같은 유형이라도 노는 모습은 아이마다 다릅니다. 같은 탐구형이라도 한 아이는 한 주제를 끝까지 파고들고, 다른 아이는 여러 주제를 빠르게 훑으며 큰 그림을 그려요.</p>
+      <p>이 차이는 흥미만으로는 설명되지 않습니다. 얼마나 모험을 즐기는지, 얼마나 끈기가 있는지 같은 타고난 성향이 함께 작동하거든요. 이 성향을 재는 검사가 기질검사(TCI)⁠입니다.</p>
+      <p>마지막으로 하나. 흥미는 시기에 따라 강해졌다 약해집니다. 5살에 현실형이 강해 레고를 끼고 살던 아이가 8살에 잠잠해졌다가 12살에 코딩을 만나 다시 그쪽으로 돌아오기도 해요.</p>
+      <p>약해져 보일 때도 흥미가 사라진 건 아닙니다. 잠시 잠복했다가 더 성숙한 모습으로 돌아오는 경우가 많거든요. “이제 그거 안 좋아하네” 하고 너무 빨리 결론 내리지 마시기 바랍니다.</p>
 
-      <blockquote class="pull">우리 아이는 분류표의 한 칸이 아닙니다.<br><b>살아 있는 탐험가</b>예요.</blockquote>
+      <blockquote class="pull">우리 아이는 분류표의 한 칸이 아닙니다.<br><b>살아 있는 탐험가</b>예요.</blockquote>
 
     </div>
   </div>
@@ -341,13 +364,13 @@
   <div class="wrap">
 
 <!-- book-continuation:start -->
-<aside class="book-continuation" aria-label="책으로 이어서 읽기"><p>아이의 흥미가 향하는 방향을 알았다면, 그 길을 어떤 방식으로 걸어갈지도 살펴보세요. 『AI 시대, 진로 방향 찾기』⁠에서 여섯 가지 흥미와 아이의 성향, 성격을 함께 읽어 보실 수 있습니다.</p><div class="store-links" aria-label="책 구매 서점"><a href="https://product.kyobobook.co.kr/detail/S000221573838" rel="external noopener"><img src="/assets/stores/kyobo.png?v=1fa1499a7d" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/197648178" rel="external noopener"><img src="/assets/stores/yes24.png?v=be19b67334" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=403850033" rel="external noopener"><img src="/assets/stores/aladin.png?v=ce57d7c2ca" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div></aside>
+<aside class="book-continuation" aria-label="책으로 이어서 읽기"><p>아이의 흥미가 향하는 방향을 알았다면, 그 길을 어떤 방식으로 걸어갈지도 살펴보세요. 『AI 시대, 진로 방향 찾기』⁠에서 여섯 가지 흥미와 아이의 성향, 성격을 함께 읽어 보실 수 있습니다.</p><div class="store-links" aria-label="책 구매 서점"><a href="https://product.kyobobook.co.kr/detail/S000221573838" rel="external noopener"><img src="/assets/stores/kyobo.png?v=1fa1499a7d" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/197648178" rel="external noopener"><img src="/assets/stores/yes24.png?v=be19b67334" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=403850033" rel="external noopener"><img src="/assets/stores/aladin.png?v=ce57d7c2ca" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div></aside>
 <!-- book-continuation:end -->
 <section class="faqsec">
       <h2>자주 묻는 질문</h2>
-      <details><summary>유형이 여러 개로 나오면 어떻게 하나요?</summary><div class="faq-a">그게 오히려 자연스럽습니다. 대부분의 아이는 두세 유형이 섞여 있어요. 홀랜드도 흥미를 하나의 코드로 보지 않고 두세 코드의 조합으로 봤습니다. 첫 번째와 두 번째 유형을 함께 보시면 아이의 모습이 더 잘 보입니다.</div></details>
+      <details><summary>유형이 여러 개로 나오면 어떻게 하나요?</summary><div class="faq-a">그게 오히려 자연스럽습니다. 대부분의 아이는 두세 유형이 섞여 있어요. 홀랜드도 흥미를 하나의 코드로 보지 않고 두세 코드의 조합으로 봤습니다. 첫 번째와 두 번째 유형을 함께 보시면 아이의 모습이 더 잘 보입니다.</div></details>
       <details><summary>진로검사는 몇 학년부터 받을 수 있나요?</summary><div class="faq-a">흥미의 방향은 유아기부터 신호가 보이지만, 검사로 안정되게 읽히는 시기는 대체로 초등 고학년부터예요. 마음기록소는 초등 4학년~고등학생을 기준으로 합니다.</div></details>
-      <details><summary>흥미가 자꾸 바뀌면 어쩌죠?</summary><div class="faq-a">좋아하는 대상은 바뀌어도 그 안의 동사는 잘 안 바뀝니다. 그림에서 만화, 영상으로 옮겨 가도 ‘표현하기’⁠는 그대로예요. 그리고 흥미가 약해져 보일 때도 사라진 건 아닙니다. 잠시 잠복했다가 더 성숙한 모습으로 돌아오는 경우가 많아요.</div></details>
+      <details><summary>흥미가 자꾸 바뀌면 어쩌죠?</summary><div class="faq-a">좋아하는 대상은 바뀌어도 그 안의 동사는 잘 안 바뀝니다. 그림에서 만화, 영상으로 옮겨 가도 ‘표현하기’⁠는 그대로예요. 그리고 흥미가 약해져 보일 때도 사라진 건 아닙니다. 잠시 잠복했다가 더 성숙한 모습으로 돌아오는 경우가 많아요.</div></details>
     </section>
 <div class="sources">
         <div class="lab">참고</div>
@@ -373,12 +396,14 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
-        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%A7%84%EB%A1%9C-%EB%AD%90%EB%B6%80%ED%84%B0"><div class="b">진로와 흥미</div><h3>우리 아이 진로, 뭐부터 봐야 할까</h3><p>흥미, 기질, 성격, 진로를 읽는 세 가지.</p></a>
-        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88%EA%B2%80%EC%82%AC-%EA%BC%AD-%EB%B0%9B%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C"><div class="b">기질과 성격</div><h3>아이 기질검사(TCI), 꼭 받아야 할까?</h3><p>우리 아이한테 맞는 방법을 찾는 첫 단추.</p></a>
-        <a class="rcard" href="/guide/%EC%9E%A5%EB%9E%98%ED%9D%AC%EB%A7%9D-%EC%97%86%EB%8A%94-%EC%95%84%EC%9D%B4"><div class="b">진로와 흥미</div><h3>‘장래희망 없어요’ 하는 아이, 괜찮습니다</h3><p>좋아하는 게 없는 아이는 거의 없어요.</p></a>
+        <a class="rcard next-too" href="/guide/학교-진로검사-결과지"><div class="b">진로와 흥미</div><h3>학교에서 받아온 진로검사 결과지, 어떻게 활용할까요</h3><p>아이가 학교에서 진로검사 결과지를 받아 왔습니다.</p></a>
+        <a class="rcard" href="/guide/%EC%95%84%EC%9D%B4-%EC%A7%84%EB%A1%9C-%EB%AD%90%EB%B6%80%ED%84%B0"><div class="b">진로와 흥미</div><h3>우리 아이 진로, 뭐부터 봐야 할까</h3><p>흥미, 기질, 성격, 진로를 읽는 세 가지.</p></a>
+        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88%EA%B2%80%EC%82%AC-%EA%BC%AD-%EB%B0%9B%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C"><div class="b">기질과 성격</div><h3>아이 기질검사(TCI), 꼭 받아야 할까?</h3><p>우리 아이한테 맞는 방법을 찾는 첫 단추.</p></a>
+        <a class="rcard" href="/guide/%EC%9E%A5%EB%9E%98%ED%9D%AC%EB%A7%9D-%EC%97%86%EB%8A%94-%EC%95%84%EC%9D%B4"><div class="b">진로와 흥미</div><h3>‘장래희망 없어요’ 하는 아이, 괜찮습니다</h3><p>좋아하는 게 없는 아이는 거의 없어요.</p></a>
       </div>
     </section>
     <nav class="article-nav" aria-label="다른 글과 책"><a href="/reading">읽을거리 전체 보기</a><a href="/book">책 소개</a></nav>
@@ -387,6 +412,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

@@ -21,9 +21,11 @@
   <meta name="twitter:image:alt" content="마음기록소, 마음과 삶을 이해하는 책">
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css">
+  <link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css">
   <style data-from="publisher-collection.css">
 .pub-home { padding-block: 0; }
+.home-intro { width: min(var(--page), 100% - 2 * var(--gutter)); margin: clamp(20px, 2.6vw, 40px) auto 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
+.home-intro + .stage { padding-top: clamp(16px, 2vw, 28px); }
 .stage {
   width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
@@ -61,7 +63,7 @@
 .app-rows h3 { margin: 0; align-self: end; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
 .app-rows p { grid-column: 2; align-self: start; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .app-rows .app-state { grid-area: 1 / 3 / span 2; color: var(--muted); font-size: 15px; }
-.book-shelf { --mm: clamp(1.7px, .21vw, 2.7px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.book-shelf { --mm: clamp(1.7px, min(.21vw, (100svh - 470px) / 210), 2.7px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
 .shelf-card { display: flex; flex-direction: column; }
 .shelf-stand { display: grid; place-items: end center; min-height: calc(var(--mm) * 210 + 44px); padding-top: 8px; border-bottom: 1px solid var(--rule); }
 .shelf-card .book-stand { --book-height: calc(var(--mm) * 210); --book-rest: 24deg; padding-bottom: 26px; }
@@ -96,24 +98,45 @@
 .author-book.small h3 { font-size: 22px; }
 .author-book.small:last-child { padding-bottom: 0; }
 .author-book p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+@media (min-width: 721px) and (max-width: 1100px) { .home-intro + .stage { padding-top: 36px; } }
 @media (max-width: 900px) {
   .author-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
 }
 @media (max-width: 720px) {
-  .stage { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 28px; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 28px; }
+  .home-intro + .stage { padding-top: 26px; }
+  .stage-copy { display: flex; flex-direction: column; }
+  .stage h2, .stage.second h2 { font-size: clamp(36px, 10.4vw, 52px); }
+  .stage .stage-sub { margin-top: 10px; font-size: 17px; }
+  .stage .pub-actions { margin-top: 20px; }
+  .stage .pub-actions a { flex: 1 1 auto; }
+  .stage-lead { order: 1; margin-top: 24px; }
+  .stage .meta-line { order: 2; margin-top: 16px; }
   .stage .stage-book, .stage.second .stage-book { order: -1; }
-  .stage .book-stage-link { --book-height: min(104vw, 500px); }
-  .stage.second .book-stage-link { --book-height: min(96vw, 460px); }
+  .stage .book-stage-link, .stage.second .book-stage-link { --book-height: clamp(200px, min(68vw, 35svh), 420px); padding-bottom: 22px; }
   .author-hero { grid-template: "name" "photo" "note" / minmax(0, 1fr); }
   .author-hero .author-photo { max-width: 420px; }
   .excerpt-list a { grid-template-columns: minmax(0, 1fr); }
   .excerpt-list span { grid-area: auto; }
-  .book-shelf { --mm: min(.486vw, 1.75px); grid-template-columns: minmax(0, 1fr); gap: 64px; }
-  .shelf-card .book-stand { padding-inline: 14px; }
+  .book-shelf { --mm: min(.232vw, 1.6px); gap: 0 20px; }
+  .shelf-stand { min-height: calc(var(--mm) * 210 + 26px); }
+  .shelf-card .book-stand { padding: 0 8px 16px; }
+  .shelf-copy { padding-top: 18px; }
+  .shelf-copy h2 { font-size: 21px; line-height: 1.4; }
+  .shelf-copy .shelf-sub { margin-top: 6px; font-size: 15px; line-height: 1.6; }
+  .shelf-copy .meta-line { flex-direction: column; gap: 0; margin-top: 10px; font-size: 14px; }
   .app-rows a { grid-template-columns: 48px minmax(0, 1fr); }
   .app-rows .app-state { grid-area: 3 / 2; font-size: 14px; }
   .author-book { grid-template-columns: 112px minmax(0, 1fr); gap: 22px; }
   .author-book img { width: 112px; }
+}
+@media (max-width: 720px) {
+  .home-intro { margin-top: 10px; font-size: 19px; line-height: 1.45; }
+  .home-intro + .stage { padding-top: 20px; }
+  .stage { gap: 4px; }
+  .stage h2 { font-size: clamp(32px, 9.4vw, 52px); }
+  .stage .stage-sub { margin-top: 6px; }
+  .stage .pub-actions { margin-top: 14px; }
 }
 .page-shell.book-top { padding-bottom: 0; padding-top: clamp(24px, 3vw, 44px); }
 .page-shell.book-rest { padding-top: 0; padding-bottom: clamp(40px, 5vw, 72px); }
@@ -170,6 +193,8 @@
 .peek-move .button:first-child { left: max(12px, calc(var(--peek-side) - 78px)); }
 .peek-move .button:last-child { right: max(12px, calc(var(--peek-side) - 78px)); }
 .peek-count { margin: -4px 0 0; color: var(--muted); font-size: 16px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.peek-read { min-height: 44px; margin: 4px 0 0; text-align: center; }
+.peek-read a[hidden] { display: none; }
 .peek-move .button::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: translateX(-2px) rotate(45deg); }
 .peek-move .button:first-child::before { transform: translateX(2px) rotate(-135deg); }
 .peek-move .button:disabled { visibility: hidden; }
@@ -207,9 +232,47 @@
 .book-rest:has(+ .peek) { padding-bottom: 0; }
 .book-rest .books-next { padding-bottom: clamp(40px, 5vw, 72px); }
 main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.book-rest) > .split:last-child { padding-bottom: 0; }
+@media (min-width: 901px) and (max-height: 860px) {
+  .home-intro { margin-top: 8px; }
+  .home-intro + .stage { padding-top: 12px; }
+  .stage:not(.second) .book-stage-link { --book-height: clamp(340px, min(42vw, 100svh - 230px), 580px); }
+  .stage:not(.second) h2 { font-size: clamp(42px, min(5.9vw, 9svh), 82px); }
+  .stage:not(.second) .stage-sub { margin-top: 12px; }
+  .stage:not(.second) .stage-lead { margin-top: 18px; }
+  .stage:not(.second) :is(.pub-actions, .meta-line) { margin-top: 24px; }
+  .pub-wrap:has(> .book-shelf) { padding-top: 16px; }
+  .pub-wrap:has(> .book-shelf) > h1 { margin-bottom: 8px; }
+  .book-shelf { --mm: clamp(1.4px, min(.21vw, (100svh - 370px) / 210), 2.7px); }
+  .shelf-copy { padding-top: 22px; }
+  :is(.page-shell, .pub-wrap):has(> .trail:first-child ~ .book-detail) { padding-top: 0; }
+  .book-detail { align-items: start; }
+  .book-cover-column { padding-top: 22px; }
+  .trail:has(~ .book-detail) { margin-bottom: 6px; }
+  .book-detail .book-cover-rotator { --book-height: clamp(360px, min(44vw, 100svh - 234px), 600px); }
+  .book-detail h1 { font-size: clamp(38px, min(5vw, 7.6svh), 64px); }
+  .book-detail .subtitle { margin-top: 10px; }
+  .book-detail .meta-line { margin-top: 10px; }
+  .book-detail .description { margin-top: 16px; line-height: 1.8; }
+  .store-search { margin-top: 22px; }
+}
+@media (max-width: 720px) {
+  :is(.page-shell, .pub-wrap):has(> .trail:first-child ~ .book-detail) { padding-top: 2px; }
+  .trail:has(~ .book-detail) { margin-bottom: 4px; }
+  .book-detail { gap: 0; }
+  .book-cover-column { padding-top: 6px; }
+  .book-detail .book-cover-rotator { --book-height: clamp(160px, 100svh - 484px, 34svh); }
+  .book-detail .subtitle { margin-top: 6px; }
+  .book-detail .meta-line { margin-top: 8px; }
+  .book-detail .store-search { margin-top: 14px; }
+  .book-detail .store-search h2 { margin-bottom: 8px; }
+}
+@supports not (height: 1svh) {
+  .stage .book-stage-link, .stage.second .book-stage-link, .stage:not(.second) .book-stage-link, .book-detail .book-cover-rotator { --book-height: clamp(220px, 42vw, 520px); }
+  .book-shelf { --mm: clamp(.8px, .22vw, 2.4px); }
+}
 </style>
   <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
-  <script src="/assets/build/app.71588a5429.js" defer></script>
+  <script src="/assets/build/app.1a281496e7.js" defer></script>
   <script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -230,6 +293,7 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div>
   <main id="main" class="pub-wrap">
   <header class="page-lead">
@@ -245,7 +309,7 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
         <div>
           <h3><a href="/books/becoming-a-dad">아빠가 되고 싶어서</a></h3>
           <p class="press-sub">서툰 남편의 4년 난임 일기</p>
-          <dl class="press-facts">
+          <dl class="press-facts" id="facts-becoming-a-dad">
             <dt>지은이</dt><dd>최준호</dd>
             <dt>펴낸 곳</dt><dd>헤아담(마음기록소)</dd>
             <dt>출간</dt><dd><time datetime="2026-12-21">2026년 12월 21일</time></dd>
@@ -253,7 +317,8 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
             <dt>정가</dt><dd>17,000원</dd>
             <dt>ISBN</dt><dd>979-11-220111-2-8</dd>
           </dl>
-          <a class="button" href="/assets/press/becoming-a-dad-cover.jpg?v=b90d67bbf7" download="아빠가-되고-싶어서-앞표지.jpg">앞표지 내려받기</a>
+          <div class="button-row"><a class="button" href="/assets/press/becoming-a-dad-cover.jpg?v=b90d67bbf7" download="아빠가-되고-싶어서-앞표지.jpg">앞표지 내려받기</a><button class="button" type="button" data-copy-source="facts-becoming-a-dad" data-copy-title="아빠가 되고 싶어서" data-copy-status="facts-becoming-a-dad-status" data-copy-success="서지정보를 복사했습니다." data-copy-failure="복사하지 못했습니다. 위의 내용을 직접 선택해 복사해 주세요.">서지정보 복사</button></div>
+          <p class="copy-status" id="facts-becoming-a-dad-status" role="status" aria-live="polite"></p>
         </div>
       </article>
       <article class="press-book">
@@ -261,7 +326,7 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
         <div>
           <h3><a href="/book">AI 시대, 진로 방향 찾기</a></h3>
           <p class="press-sub">임상심리전문가의 마음설명서: 진로편</p>
-          <dl class="press-facts">
+          <dl class="press-facts" id="facts-career">
             <dt>지은이</dt><dd>안계훈</dd>
             <dt>펴낸 곳</dt><dd>마음기록소</dd>
             <dt>출간</dt><dd><time datetime="2026-09-28">2026년 9월 28일</time></dd>
@@ -269,7 +334,8 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
             <dt>정가</dt><dd>22,000원</dd>
             <dt>ISBN</dt><dd>979-11-220111-0-4</dd>
           </dl>
-          <a class="button" href="/assets/press/career-cover.jpg?v=6588ad49a1" download="AI-시대-진로-방향-찾기-앞표지.jpg">앞표지 내려받기</a>
+          <div class="button-row"><a class="button" href="/assets/press/career-cover.jpg?v=6588ad49a1" download="AI-시대-진로-방향-찾기-앞표지.jpg">앞표지 내려받기</a><button class="button" type="button" data-copy-source="facts-career" data-copy-title="AI 시대, 진로 방향 찾기" data-copy-status="facts-career-status" data-copy-success="서지정보를 복사했습니다." data-copy-failure="복사하지 못했습니다. 위의 내용을 직접 선택해 복사해 주세요.">서지정보 복사</button></div>
+          <p class="copy-status" id="facts-career-status" role="status" aria-live="polite"></p>
         </div>
       </article>
     </div>
@@ -281,7 +347,7 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
       <a class="text-link go" href="/reading">읽을거리 전체 보기</a>
     </div>
     <ul class="excerpt-list">
-      <li><a href="/books/becoming-a-dad/prologue"><h3>아빠가 되고 싶어서, 프롤로그</h3><p>시술을 앞둔 남편들에게 건네는 첫 인사입니다.</p><span>최준호</span></a></li>
+      <li><a href="/books/becoming-a-dad/prologue"><h3>아빠가 되고 싶어서, 프롤로그</h3><p>시술을 앞둔 남편들에게 건네는 첫 인사입니다.</p><span>최준호</span></a></li>
       <li><a href="/article"><h3>좋아하지 않는 일은, AI가 더 싸게 해 버립니다</h3><p>아이에게 오래 남을 나침반이 무엇인지 묻는 프롤로그입니다.</p><span>안계훈</span></a></li>
       <li><a href="/article-score"><h3>점수의 시간은 짧고, 흥미의 시간은 깁니다</h3><p>비교가 불안해질 때, 입시 이후의 시간을 함께 생각합니다.</p><span>안계훈</span></a></li>
     </ul>
@@ -300,12 +366,15 @@ main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.
     <div class="media-contact">
       <p>더 큰 표지나 본문 자료가 필요하시면 이메일로 알려 주세요.</p>
       <a class="submission-email" href="mailto:hello@doencourage.com">hello@doencourage.com</a>
+      <div class="button-row"><button class="button" type="button" data-copy-text="hello@doencourage.com" data-copy-status="media-mail-copy-status" data-copy-success="이메일 주소를 복사했습니다." data-copy-failure="이메일 주소를 복사하지 못했습니다. 주소를 직접 선택해 복사해 주세요.">주소 복사</button></div>
+      <p class="copy-status" id="media-mail-copy-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
   <div data-site-footer="">
 <footer class="site-footer">
-<div class="footer-legal">
+<nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
+        <div class="footer-legal">
 <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
 <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>
 <p><span>이메일 <a href="mailto:hello@doencourage.com">hello@doencourage.com</a></span> <span>호스팅서비스제공자 Cloudflare, Inc.</span></p>

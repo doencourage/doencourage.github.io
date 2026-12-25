@@ -124,7 +124,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -137,6 +137,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -193,14 +194,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -225,7 +236,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -247,37 +263,40 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=intelligence">지능과 학습</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">지능과 학습</span></div>
       <h1 class="title">성실하지만 융통성이 부족한 아이</h1>
       <p class="article-description">배운 대로는 잘하는데 조금만 바뀐 문제가 나오면 얼어붙는 아이. 배운 것을 담아 두는 힘은 좋은데 처음 보는 문제를 푸는 힘이 약한 조합입니다. 도와주는 법을 임상심리전문가가 설명합니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 2분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>숙제를 빠뜨린 적이 없고 문제집도 성실하게 풉니다. 그런데 시험에서 조금만 다른 모양으로 물으면 손이 멈춰요. “분명히 아는 건데 왜 틀렸지” 하고 억울해합니다. <b>배운 것을 담아 두는 힘은 좋은데, 처음 보는 문제 앞에서 스스로 규칙을 찾아내는 힘이 상대적으로 약한 조합</b>일 수 있습니다. 노력이 부족한 것이 아니에요. 그러니 문제 수를 늘리지 마시고 <b>문제의 종류</b>를 늘려 주세요.</p>
+        <p>숙제를 빠뜨린 적이 없고 문제집도 성실하게 풉니다. 그런데 시험에서 조금만 다른 모양으로 물으면 손이 멈춰요. “분명히 아는 건데 왜 틀렸지” 하고 억울해합니다.</p>
+      <p><b>배운 것을 담아 두는 힘은 좋은데, 처음 보는 문제 앞에서 스스로 규칙을 찾아내는 힘이 상대적으로 약한 조합</b>일 수 있습니다. 노력이 부족한 것이 아니에요. 그러니 문제 수를 늘리지 마시고 <b>문제의 종류</b>를 늘려 주세요.</p>
       </div>
     </div>
 
     <div class="col prose">
       <h2>이런 아이예요</h2>
       <p>공부하는 태도만 보면 나무랄 데가 없습니다. 오래 앉아 있고 시키는 것은 다 해요. 배운 유형은 척척 풀어냅니다. 그래서 저학년 때는 성적이 잘 나옵니다.</p>
-      <p>그런데 학년이 올라가면서 벽에 부딪칩니다. 문제가 꼬여 나오고, 두 가지 개념을 섞어 묻기 시작하면 무너져요. 아이는 억울합니다. 남들보다 더 오래 공부했는데 결과가 안 나오니까요. 그러다 “나는 머리가 나쁜가 봐”⁠라고 결론을 내립니다. 이 결론이 가장 위험합니다.</p>
+      <p>그런데 학년이 올라가면서 벽에 부딪칩니다. 문제가 꼬여 나오고, 두 가지 개념을 섞어 묻기 시작하면 무너져요. 아이는 억울합니다. 남들보다 더 오래 공부했는데 결과가 안 나오니까요. 그러다 “나는 머리가 나쁜가 봐”⁠라고 결론을 내립니다. 이 결론이 가장 위험합니다.</p>
 
       <h2>강점</h2>
       <p><b>꾸준함은 결국 이깁니다.</b> 하루 이틀은 재능이 앞서지만, 몇 년 단위로 보면 매일 하는 사람이 앞섭니다. 이 아이는 앉아 있는 힘이 있어요. 이건 배워서 얻기 가장 어려운 자질입니다.</p>
-      <p><b>배운 것은 확실히 자기 것으로 만듭니다.</b> 한 번 익힌 것은 흔들리지 않아요. 기초가 잘 잡혀 있어서, 방향만 잡아 주면 쌓아 올리는 속도가 빠릅니다.</p>
+      <p><b>배운 것은 확실히 자기 것으로 만듭니다.</b> 한 번 익힌 것은 흔들리지 않아요. 기초가 잘 잡혀 있어서, 방향만 잡아 주면 쌓아 올리는 속도가 빠릅니다.</p>
 
       <h2>도와주는 법</h2>
       <p><b>답이 아니라 “왜”⁠를 말하게 하세요.</b> 이 아이는 풀이 절차를 통째로 외우는 방식으로 버텨 왔습니다. 그러니 문제를 맞혔을 때도 물어보세요. “왜 이렇게 푸는 거야?” 설명하지 못하면 아직 외운 상태입니다. 말로 설명할 수 있게 되면 그때 진짜로 아는 거예요.</p>
       <p><b>문제 수 말고 종류를 늘리세요.</b> 같은 유형 100문제보다, 같은 원리를 쓰는 다른 모양의 문제 10개가 이 아이에게 훨씬 필요합니다. 원리는 같은데 껍데기가 다른 문제들을 나란히 보여 주시면, 아이는 무엇이 본질이고 무엇이 포장인지 구분하는 눈을 갖게 됩니다.</p>
-      <p><b>모르는 상태를 견디는 연습을 주세요.</b> 처음 보는 문제 앞에서 이 아이는 금방 “안 배웠어요”⁠라며 손을 놓습니다. 몰라도 5분은 붙들고 있어 보라고 해 주세요. 정답을 못 내도 괜찮습니다. 모르는 것을 마주하고도 도망가지 않는 그 시간이, 새로운 문제를 푸는 힘을 키웁니다.</p>
-      <p><b>“머리가 나쁘다”⁠는 결론을 막아 주세요.</b> 이 아이가 자기를 그렇게 규정하면 노력마저 놓아 버립니다. 정확하게 말해 주세요. “너는 배운 걸 확실히 하는 힘이 있어. 처음 보는 문제를 푸는 건 아직 연습이 필요한 거고.” 강점과 자랄 부분을 나눠 말해 주면 아이는 무너지지 않습니다. 결과지를 지표별로 읽는 법은 <a href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C">WISC-⁠V 다섯 가지 힘</a>과 <a href="/guide/%EC%8B%AC%EB%A6%AC%ED%8F%89%EA%B0%80-%EA%B2%B0%EA%B3%BC%EC%A7%80-%EC%9D%BD%EB%8A%94%EB%B2%95">결과지 읽는 법</a>에서 짚어 드립니다.</p>
+      <p><b>모르는 상태를 견디는 연습을 주세요.</b> 처음 보는 문제 앞에서 이 아이는 금방 “안 배웠어요”⁠라며 손을 놓습니다. 몰라도 5분은 붙들고 있어 보라고 해 주세요. 정답을 못 내도 괜찮습니다. 모르는 것을 마주하고도 도망가지 않는 그 시간이, 새로운 문제를 푸는 힘을 키웁니다.</p>
+      <p><b>“머리가 나쁘다”⁠는 결론을 막아 주세요.</b> 이 아이가 자기를 그렇게 규정하면 노력마저 놓아 버립니다. 정확하게 말해 주세요. “너는 배운 걸 확실히 하는 힘이 있어. 처음 보는 문제를 푸는 건 아직 연습이 필요한 거고.”</p>
+      <p>강점과 자랄 부분을 나눠 말해 주면 아이는 무너지지 않습니다. 결과지를 지표별로 읽는 법은 <a href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C">WISC-⁠V 다섯 가지 힘</a>과 <a href="/guide/%EC%8B%AC%EB%A6%AC%ED%8F%89%EA%B0%80-%EA%B2%B0%EA%B3%BC%EC%A7%80-%EC%9D%BD%EB%8A%94%EB%B2%95">결과지 읽는 법</a>에서 짚어 드립니다.</p>
 
       <blockquote class="pull">문제를 더 많이 풀리지 마세요.<br><b>더 여러 모양으로 만나게 해 주세요.</b></blockquote>
 
@@ -320,12 +339,14 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
+    <nav class="series" aria-labelledby="series-title"><h2 class="lab" id="series-title">지능 특성별 글 9편</h2><ul><li><a href="/guide/지능-똑똑한데-산만한">똑똑한데 산만한 아이</a></li><li><span aria-current="page">성실하지만 융통성이 부족한 아이</span></li><li><a href="/guide/지능-말보다-행동">말보다 행동이 앞서는 아이</a></li><li><a href="/guide/지능-아이디어-표현서툰">아이디어는 좋은데 표현이 서툰 아이</a></li><li><a href="/guide/지능-말은잘하는데-행동주저">말은 잘하는데 몸으로 하는 건 주저하는 아이</a></li><li><a href="/guide/지능-작업기억-약한">작업기억만 약한 아이</a></li><li><a href="/guide/지능-처리속도-낮은">처리속도만 낮은 아이</a></li><li><a href="/guide/지능-손빠른데-깊이부족">손은 빠른데 깊이가 부족한 아이</a></li><li><a href="/guide/지능-고르게발달">고르게 발달해 강점이 안 드러나는 아이</a></li></ul></nav>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
-        <a class="rcard" href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C"><div class="b">지능과 학습</div><h3>WISC-⁠V 지능검사, 다섯 가지 힘 쉽게</h3><p>언어, 시공간, 추론, 기억, 속도로 읽는 머릿속.</p></a>
+        <a class="rcard" href="/guide/wisc-%EB%8B%A4%EC%84%AF-%EC%A7%80%ED%91%9C"><div class="b">지능과 학습</div><h3>WISC-⁠V 지능검사, 다섯 가지 힘 쉽게</h3><p>언어, 시공간, 추론, 기억, 속도로 읽는 머릿속.</p></a>
         <a class="rcard" href="/guide/%EC%A7%80%EB%8A%A5-%EB%98%91%EB%98%91%ED%95%9C%EB%8D%B0-%EC%82%B0%EB%A7%8C%ED%95%9C"><div class="b">지능과 학습</div><h3>똑똑한데 산만한 아이</h3><p>이해는 하는데 붙들어 두질 못합니다.</p></a>
-        <a class="rcard" href="/guide/%EC%8B%AC%EB%A6%AC%ED%8F%89%EA%B0%80-%EA%B2%B0%EA%B3%BC%EC%A7%80-%EC%9D%BD%EB%8A%94%EB%B2%95"><div class="b">지능과 학습</div><h3>심리평가 보고서(결과지) 읽는 법</h3><p>암호 같은 첫 페이지를 읽는 네 가지 도구.</p></a>
+        <a class="rcard" href="/guide/%EC%8B%AC%EB%A6%AC%ED%8F%89%EA%B0%80-%EA%B2%B0%EA%B3%BC%EC%A7%80-%EC%9D%BD%EB%8A%94%EB%B2%95"><div class="b">지능과 학습</div><h3>심리평가 보고서(결과지) 읽는 법</h3><p>암호 같은 첫 페이지를 읽는 네 가지 도구.</p></a>
       </div>
     </section>
     <nav class="article-nav" aria-label="다른 글과 책"><a href="/reading">읽을거리 전체 보기</a><a href="/book">책 소개</a></nav>
@@ -334,6 +355,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

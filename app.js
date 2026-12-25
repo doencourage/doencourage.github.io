@@ -1,4 +1,57 @@
 (function () {
+  // 위로 올리면 머리글이 다시 나온다. 아래로 읽는 동안에는 숨어서 글을 가리지 않는다.
+  const bar = document.querySelector("[data-site-header]");
+  if (bar) {
+    const root = document.documentElement;
+    // 시작할 때 스크롤 위치를 묻지 않는다. 물으면 글꼴이 오기 전에 배치를 1번 더 해서 화면이 늦어진다.
+    let last = null, up = 0, quiet = 0;
+    const set = (state) => {
+      if (root.dataset.head === state) return;
+      if (state) root.dataset.head = state;
+      else delete root.dataset.head;
+    };
+    addEventListener("scroll", () => {
+      const now = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+      const step = last === null ? 0 : now - last;
+      last = now;
+      if (now <= bar.offsetHeight / 4) { up = 0; set(""); return; }
+      if (step < 0) up -= step;
+      else if (step > 0) up = 0;
+      if (Date.now() < quiet) { if (root.dataset.head) set("away"); return; }
+      if (up > 24) set("near");
+      else if (step > 0 && root.dataset.head) set("away");
+    }, { passive: true });
+    // 글 안의 자리로 옮겨 갈 때는 머리글이 그 제목을 덮지 않게 한다
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest?.('a[href*="#"], [data-peek-move]')) return;
+      quiet = Date.now() + 900;
+      if (root.dataset.head) set("away");
+    }, { capture: true });
+    // Tab 키로 옮겨 갈 때, 머리글 안이면 보이고 본문이면 비켜 준다
+    let tabbing = false;
+    addEventListener("keydown", (event) => { tabbing = event.key === "Tab"; }, { capture: true });
+    addEventListener("pointerdown", () => { tabbing = false; }, { capture: true, passive: true });
+    document.addEventListener("focusin", (event) => {
+      if (bar.contains(event.target)) { if (root.dataset.head) set("near"); return; }
+      if (!tabbing) return;
+      quiet = Date.now() + 700;
+      if (root.dataset.head) set("away");
+    });
+  }
+
+  // 같은 화면 안의 가까운 곳으로 갈 때만 부드럽게 옮긴다. 먼 곳과 다른 화면에서 온 길은 바로 도착한다.
+  let gliding = 0;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.('a[href*="#"]');
+    if (!link || link.pathname !== location.pathname || link.hash.length < 2) return;
+    const goal = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    const root = document.documentElement;
+    clearTimeout(gliding);
+    if (!goal || Math.abs(goal.getBoundingClientRect().top) > innerHeight * 1.5) { delete root.dataset.glide; return; }
+    root.dataset.glide = "";
+    gliding = setTimeout(() => { delete root.dataset.glide; }, 900);
+  }, { capture: true });
+
   const pathName = /^\/books\/becoming-a-dad\/prologue(?:\.html)?\/?$/.test(location.pathname) ? "reading"
     : /^\/books(?:\/|\.html$|$)/.test(location.pathname) ? "book"
     : /^\/media(?:\/|\.html$|$)/.test(location.pathname) ? "media"
@@ -176,6 +229,7 @@
     const slide = (left) => view.scrollBy({ left, behavior: calm.matches ? "auto" : "smooth" });
     const pages = [...view.querySelectorAll("li")];
     const counter = peek.querySelector("[data-peek-count]");
+    const reader = peek.querySelector("[data-peek-read]");
     let current = -1;
     let anchor = 0;
     let width = 0;
@@ -191,6 +245,8 @@
       if (page < 0 || atEnd) page = pages.length - (innerWidth > 900 && pages.at(-1).classList.contains("facing") ? 2 : 1);
       const pair = innerWidth > 900 && pages[page + 1]?.classList.contains("facing");
       counter.textContent = (page + 1) + (pair ? "-" + (page + 2) : "") + " / " + pages.length;
+      const text = pages[page].dataset.read || (pair && pages[page + 1].dataset.read) || "";
+      if (reader) { reader.hidden = !text; if (text) reader.setAttribute("href", text); }
       if (now === current) return;
       current = now;
       tabs.forEach((tab, index) => {
@@ -218,7 +274,7 @@
     });
     let waiting = false;
     view.addEventListener("scroll", () => {
-      if (waiting) return;
+      if (waiting || !width) return;
       waiting = true;
       requestAnimationFrame(() => {
         waiting = false;
@@ -228,6 +284,7 @@
     }, { passive: true });
     // 창 크기가 바뀌어 쪽이 커지거나 작아져도 보던 쪽을 그대로 둔다
     window.addEventListener("resize", () => {
+      if (!width) return;
       if (pages[0].offsetWidth !== width) {
         width = pages[0].offsetWidth;
         view.scrollBy({ left: place(pages[anchor]), behavior: "instant" });
@@ -248,7 +305,9 @@
     button.addEventListener("click", async () => {
       const sourceId = button.dataset.copySource;
       const source = sourceId ? document.getElementById(sourceId) : null;
-      const value = button.dataset.copyText || source?.textContent?.trim() || "";
+      // 서지정보 표는 「이름: 값」을 1줄씩 복사한다
+      const facts = source?.matches("dl") ? [...source.querySelectorAll("dt")].map((name) => `${name.textContent.trim()}: ${name.nextElementSibling.textContent.trim()}`).join("\n") : "";
+      const value = button.dataset.copyText || (facts && [button.dataset.copyTitle, facts].filter(Boolean).join("\n")) || source?.textContent?.trim() || "";
       const status = document.getElementById(button.dataset.copyStatus || "");
       try {
         if (!value || !navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
@@ -256,6 +315,52 @@
         if (status) status.textContent = button.dataset.copySuccess || "복사했습니다.";
       } catch (_error) {
         if (status) status.textContent = button.dataset.copyFailure || "복사하지 못했습니다. 직접 선택해 복사해 주세요.";
+      }
+    });
+  });
+
+  // 메일 프로그램이 없는 PC 에서는 메일 링크를 눌러도 아무 일이 없다. 창이 뜨지 않으면 주소를 복사해 주고 알린다
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.('a[href^="mailto:"]');
+    if (!link) return;
+    const address = link.getAttribute("href").slice(7).split("?")[0];
+    let opened = false;
+    const open = () => { opened = true; };
+    addEventListener("blur", open, { once: true });
+    document.addEventListener("visibilitychange", open, { once: true });
+    setTimeout(async () => {
+      removeEventListener("blur", open);
+      document.removeEventListener("visibilitychange", open);
+      if (opened) return;
+      const place = link.closest(".pub-actions, .button-row, p, li, dd") || link;
+      const note = place.nextElementSibling?.matches(".mail-note") ? place.nextElementSibling : document.createElement("p");
+      note.className = "copy-status mail-note";
+      note.setAttribute("role", "status");
+      note.textContent = "";
+      place.after(note);
+      let copied = true;
+      try { await navigator.clipboard.writeText(address); } catch (_) { copied = false; }
+      note.textContent = "메일 창이 열리지 않았나요? " + (copied ? `${address} 주소를 복사해 두었으니 쓰시는 메일에 붙여 보내 주세요.` : `${address} 주소로 보내 주세요.`)
+        + (link.href.includes("body=") && document.getElementById("submission-template") ? " 출간기획서 항목은 「양식 복사」로 가져가실 수 있습니다." : "");
+    }, 1200);
+  });
+
+  // 글 공유: 휴대폰에서는 기기의 공유 창을, 그 밖에는 주소 복사를 쓴다
+  document.querySelectorAll("[data-share]").forEach((button) => {
+    const status = button.parentElement.querySelector(".copy-status");
+    const address = document.querySelector('link[rel="canonical"]')?.href || location.href.split("#")[0];
+    const native = Boolean(navigator.share) && matchMedia("(pointer: coarse)").matches;
+    if (native) button.textContent = "이 글 공유하기";
+    button.addEventListener("click", async () => {
+      if (native) {
+        try { await navigator.share({ title: document.title, url: address }); return; }
+        catch (error) { if (error.name === "AbortError") return; }
+      }
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = button.dataset.copySuccess;
+      } catch (_) {
+        status.textContent = button.dataset.copyFailure;
       }
     });
   });
@@ -281,7 +386,7 @@
   const requestedTopic = params.get("topic") || legacyTopics[location.hash.slice(1)] || "all";
   const state = {posts:staticPosts, topic:labels[requestedTopic] ? requestedTopic : "all",
     category:["excerpt","psychology"].includes(params.get("kind")) ? params.get("kind") : "all",
-    query:params.get("q") || "", limit:12};
+    query:params.get("q") || "", limit:Math.max(12, Number(history.state?.limit) || 12)};
   searchInput.value = state.query;
   const kindLabel = kind => kind === "excerpt" ? "책에서 꺼낸 글" : "부모를 위한 글";
   const groups = [["excerpt", "책에서 꺼낸 글"], ["psychology", "부모를 위한 글"]];
@@ -346,11 +451,15 @@
       meta.append(book);
     }
     const title = document.createElement("h3");
-    fillHeading(title, post.title);
+    fillHeading(title, tie(post.title));
     const description = document.createElement("p");
-    description.textContent = lead(post.description);
+    description.textContent = tie(lead(post.description));
     link.append(meta, title, description);
     return link;
+  }
+  // 「안 맞을 때」의 「안」처럼 짧은 말이 줄 끝에 홀로 남지 않게 한다. 다른 화면은 만들 때 같은 처리를 한다(export_domain.py)
+  function tie(text) {
+    return text.replace(/(^|[^가-힣])([몇안못한두세네첫열]|다섯|여섯|일곱|여덟|아홉|스무) (?=[가-힣])/g, "$1$2\u00a0").replace(/([는은]) (?=[게건걸][ ,?])/g, "$1\u00a0");
   }
   function saveFilters() {
     const url = new URL(location.href);
@@ -359,31 +468,86 @@
       else url.searchParams.set(key,value);
     }
     if (legacyTopics[url.hash.slice(1)]) url.hash = "";
-    history.replaceState(null,"",url);
+    // 펼친 글 수도 적어 둔다. 글을 읽고 뒤로 왔을 때 보던 곳이 그대로 있다.
+    history.replaceState({limit: state.limit},"",url);
+  }
+  // 찾은 글을 읽고 뒤로 오면, 본문 낱말까지 찾아 목록이 다 채워진 뒤에 보던 위치로 돌아간다
+  let seen = Number(history.state?.y) || 0;
+  addEventListener("pagehide", () => history.replaceState({ limit: state.limit, y: Math.round(scrollY) }, ""));
+  for (const name of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(name, () => { seen = 0; }, { once: true, passive: true });
+  function goBackTo() {
+    if (seen) scrollTo({ top: seen, behavior: "instant" });
+    seen = 0;
+  }
+  // 본문 낱말은 찾기 칸을 처음 쓸 때 받는다. 받지 못해도 제목과 소개로는 찾는다.
+  let bodies = null, asked = false;
+  function takeWords() {
+    if (asked || !searchInput.dataset.words) return;
+    asked = true;
+    fetch(searchInput.dataset.words).then(answer => answer.ok ? answer.json() : Promise.reject())
+      .then(words => { bodies = words; if (state.query.trim()) { render(); goBackTo(); } }).catch(() => { asked = false; });
   }
   // 띄어쓰기가 달라도 찾는다. 에세이 글에는 소개에 없는 핵심 낱말을 더해 둔다
   const squeeze = (text) => text.normalize("NFC").toLocaleLowerCase("ko-KR").replace(/\s+/g, "");
+  // 「다정한 부모」를 「한부모」로 잡지 않게, 띄어쓰기를 넘는 것은 낱말 첫 글자부터 맞을 때만 센다
+  const finder = (word) => {
+    const loose = new RegExp("(?:^|[^0-9a-z가-힣])" + [...word].map(letter => letter.replace(/[^0-9a-z가-힣]/, "\\$&")).join("\\s*"));
+    return (text) => text.includes(word) || loose.test(text);
+  };
   const extraWords = (post) => post.url.startsWith("/books/becoming-a-dad/") ? "난임 시험관 시술 임신 남편 난임 일기" : "";
+  // 찾은 글이 0편일 때만, 글에 쓴 말로 바꾸어 1번 더 찾는다. 글이 실제로 있는 말만 넣는다(시험 test_search_words.py)
+  const ALIKE = { "폰": "스마트폰", "스마트폰중독": "스마트폰", "인공지능": "AI", "아이큐": "IQ", "할머니": "조부모", "할아버지": "조부모", "자매": "형제", "남매": "형제", "이혼": "한부모", "꿈": "장래희망", "중2병": "사춘기", "말대꾸": "반항", "자존감": "자신감", "과잉보호": "간섭", "과보호": "간섭", "내성적": "소심", "수줍음": "낯가림", "의욕": "무기력", "떼쓰기": "고집", "육아스트레스": "번아웃", "인공수정": "시험관", "게임중독": "게임", "공부안함": "공부", "엠비티아이": "MBTI" };
   function resetFilters() {
     searchInput.value = "";
     Object.assign(state, { query: "", topic: "all", category: "all", limit: 12 });
     render();
     searchInput.focus();
   }
-  function render(first) {
-    const needle = squeeze(state.query);
+  // 한글은 치는 중간에 「사ㅊ」, 「사추」를 거친다. 치는 동안에는 앞 결과를 그대로 두고, 손을 멈추면 0편이라고 알린다
+  let waiting = 0;
+  function render(first, typing) {
+    clearTimeout(waiting);
+    const said = state.query.replace(/[ㄱ-ㅎㅏ-ㅣ]+$/, "").trim() || state.query;
+    const needle = squeeze(said);
     const inKind = state.posts.filter(post => state.category === "all" || post.category === state.category);
     const has = topic => topic === "all" || inKind.some(post => (post.topics || []).includes(topic));
     if (!has(state.topic)) state.topic = "all";
     filterButtons.forEach(button => { button.hidden = !has(button.dataset.topic); });
-    const filtered = state.posts.filter(post => {
+    const near = new Set();
+    const pick = (needle, words) => {
+      const whole = finder(needle), terms = words.map(word => ({ word, found: finder(word) }));
+      return state.posts.filter(post => {
       const subjectMatches = state.topic === "all" || (post.topics || []).includes(state.topic);
       const kindMatches = state.category === "all" || post.category === state.category;
-      const text = squeeze([post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" "));
-      return subjectMatches && kindMatches && (!needle || text.includes(needle));
-    });
+      const text = [post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" ").normalize("NFC").toLocaleLowerCase("ko-KR");
+      if (!subjectMatches || !kindMatches) return false;
+      if (!needle || whole(text) || terms.every(term => term.found(text))) { near.add(post); return true; }
+      const body = bodies?.[post.id] || "";
+      return terms.every(({ word, found }) => word.length > 1 && (body.includes(word) || found(text)));
+      });
+    };
+    const typed = said.trim().split(/\s+/).filter(Boolean);
+    let filtered = pick(needle, typed.map(squeeze)), instead = "";
+    if (needle && !filtered.length) {
+      const words = ALIKE[needle] ? [ALIKE[needle]] : typed.map(word => ALIKE[squeeze(word)] || word);
+      if (words.join(" ") !== typed.join(" ")) filtered = pick(squeeze(words.join(" ")), words.map(squeeze));
+      // 붙여 쓴 말은 두 낱말로 나눠 본다. 나눌 곳이 여럿이면 글이 가장 많이 나오는 쪽을 쓴다.
+      if (!filtered.length && typed.length === 1) for (let i = 2; i <= typed[0].length - 2; i++) {
+        const cut = [typed[0].slice(0, i), typed[0].slice(i)], found = pick(squeeze(cut.join(" ")), cut.map(squeeze));
+        if (found.length > filtered.length) { filtered = found; words.splice(0, words.length, ...cut); }
+      }
+      if (filtered.length) instead = words.join(" ");
+    }
+    if (needle && !filtered.length && (typing || (asked && !bodies))) {
+      clearButton.hidden = false;
+      if (!typing) count.textContent = "찾고 있습니다";
+      waiting = setTimeout(render, 500);
+      return;
+    }
+    // 제목이나 소개에 있는 글을 앞에, 본문에만 있는 글을 뒤에 둔다
+    if (needle) filtered.sort((a, b) => near.has(b) - near.has(a));
     // 처음에 조건이 없으면 화면에 이미 있는 목록을 그대로 쓴다. 지웠다 다시 그리면 그 사이에 누른 글이 사라진다.
-    const keep = first === true && !needle && state.topic === "all" && state.category === "all";
+    const keep = first === true && state.limit === 12 && !needle && state.topic === "all" && state.category === "all";
     if (keep) results.querySelectorAll("[data-post][hidden]").forEach(item => item.remove());
     else results.replaceChildren();
     // 책에서 꺼낸 글을 먼저 모두 보여 주고, 부모를 위한 글은 12편씩 보여 준다.
@@ -413,25 +577,45 @@
       const empty=document.createElement("div");
       empty.className="empty-state";
       const words=document.createElement("p");
-      words.textContent="조건에 맞는 글이 없습니다. 다른 낱말로 찾아보시거나 조건을 지워 주세요.";
+      words.textContent="조건에 맞는 글이 없습니다. 아래 낱말로 찾아보시거나 조건을 지워 주세요.";
+      const tries=document.createElement("div");
+      tries.className="empty-tries";
+      ["사춘기","스마트폰","숙제","난임"].forEach(word=>{
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="button";
+        button.textContent=word;
+        button.addEventListener("click",()=>{Object.assign(state,{query:word,topic:"all",category:"all",limit:12});searchInput.value=word;searchInput.focus({preventScroll:true});takeWords();render();});
+        tries.append(button);
+      });
       const reset=document.createElement("button");
       reset.type="button";
       reset.className="button";
       reset.textContent="조건 지우기";
       reset.addEventListener("click",resetFilters);
-      empty.append(words,reset);
+      empty.append(words,tries,reset);
       results.append(empty);
     }
     clearButton.hidden = !state.query;
+    searchInput.closest(".reading-tools").toggleAttribute("data-asking", Boolean(needle) && state.topic === "all");
     const hasFilters = Boolean(needle || state.topic !== "all" || state.category !== "all");
-    count.textContent = (hasFilters ? "고른 글 " : "전체 ") + listed + "편";
+    const sound = (instead.charCodeAt(instead.length - 1) - 0xAC00) % 28;
+    count.textContent = (instead ? `「${said.trim()}」 대신 「${instead}」${sound > 0 && sound !== 8 ? "으로" : "로"} 찾은 글 ` : hasFilters ? "고른 글 " : "전체 ") + listed + "편";
     more.hidden = shown >= listed;
     more.textContent = "글 더 보기, " + listed + "편 중 " + shown + "편";
     kindButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.kind===state.category)));
     filterButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.topic===state.topic)));
     saveFilters();
   }
-  searchInput.addEventListener("input",()=>{state.query=searchInput.value;state.limit=12;render();});
+  // 휴대폰은 자판이 화면 절반을 가린다. 글자를 치면 찾기 칸을 맨 위로 올려 찾은 글이 자판 위에 보이게 한다
+  const tools = searchInput.closest(".reading-tools");
+  const touch = matchMedia("(pointer: coarse)").matches;
+  searchInput.addEventListener("input",()=>{
+    takeWords();state.query=searchInput.value;state.limit=12;render(false, true);
+    if (touch && state.query && tools.getBoundingClientRect().top > 24) scrollTo({ top: tools.getBoundingClientRect().top + scrollY - 8, behavior: "instant" });
+  });
+  // 자판의 「검색」을 누르면 자판을 내린다
+  searchInput.addEventListener("keydown", (event) => { if (touch && event.key === "Enter") searchInput.blur(); });
   clearButton.addEventListener("click",()=>{searchInput.value="";state.query="";state.limit=12;searchInput.focus();render();});
   kindButtons.forEach(button=>button.addEventListener("click",()=>{state.category=button.dataset.kind;state.limit=12;render();}));
   filterButtons.forEach(button=>button.addEventListener("click",()=>{state.topic=button.dataset.topic;state.limit=12;render();}));
@@ -441,5 +625,10 @@
     render();
     results.querySelectorAll(".reading-item")[before]?.focus({ preventScroll: true });
   });
+  searchInput.addEventListener("focus", takeWords);
+  if (state.query) takeWords();
+  const goSearch = () => searchInput.focus();
+  document.querySelector(".site-find")?.addEventListener("click", (event) => { event.preventDefault(); goSearch(); });
+  if (location.hash === "#reading-search") goSearch();
   render(true);
 })();

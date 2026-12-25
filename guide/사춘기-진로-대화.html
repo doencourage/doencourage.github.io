@@ -124,7 +124,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -137,6 +137,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -193,14 +194,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -225,7 +236,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -247,29 +263,31 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=career">진로와 흥미</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">진로와 흥미</span></div>
       <h1 class="title">사춘기 아이와 진로 이야기 시작하기</h1>
       <p class="article-description">진로 얘기만 꺼내면 방문을 닫는 사춘기 아이. 마주 앉아 “얘기 좀 하자”⁠가 왜 최악인지, 어떤 질문이 아이 입을 열게 하는지 임상심리전문가가 구체적으로 알려 드립니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 3분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>진로 얘기만 꺼내면 “아, 됐어” 하고 방문이 닫힙니다. 아이가 무례해서가 아니에요. 아이에게 진로 이야기는 이미 <b>성적 잔소리</b>로 학습돼 있고, 사춘기는 남이 내 삶을 정하는 걸 가장 못 견디는 시기거든요. 그러니 방법을 바꾸셔야 합니다. <b>마주 앉지 말고 나란히</b>, <b>정답을 묻지 말고 재미를 묻고</b>, <b>길게 한 번보다 짧게 자주.</b> 그리고 어떤 대답이 나와도 평가하지 마세요.</p>
+        <p>진로 얘기만 꺼내면 “아, 됐어” 하고 방문이 닫힙니다. 아이가 무례해서가 아니에요. 아이에게 진로 이야기는 이미 <b>성적 잔소리</b>로 학습돼 있고, 사춘기는 남이 내 삶을 정하는 걸 가장 못 견디는 시기거든요. 그러니 방법을 바꾸셔야 합니다.</p>
+      <p><b>마주 앉지 말고 나란히</b>, <b>정답을 묻지 말고 재미를 묻고</b>, <b>길게 한 번보다 짧게 자주.</b> 그리고 어떤 대답이 나와도 평가하지 마세요.</p>
       </div>
     </div>
 
     <div class="col prose">
-      <p>초등학생 때는 “너 커서 뭐 될래?” 하면 신나게 떠들던 아이가, 중학생이 되니 입을 닫습니다. 부모님은 답답하시지요. 이제 슬슬 준비해야 하는데 대화 자체가 안 되니까요. 아이가 왜 닫는지부터 알면 문 여는 법이 보입니다.</p>
+      <p>초등학생 때는 “너 커서 뭐 될래?” 하면 신나게 떠들던 아이가, 중학생이 되니 입을 닫습니다. 부모님은 답답하시지요. 이제 슬슬 준비해야 하는데 대화 자체가 안 되니까요. 아이가 왜 닫는지부터 알면 문 여는 법이 보입니다.</p>
 
-      <h2>아이가 문을 닫는 세 가지 이유</h2>
-      <p>첫째, 진로 이야기가 이미 잔소리로 학습됐습니다. “진로” 다음에 “그러니까 공부를”⁠이 따라온 경험이 몇 번만 쌓여도, 아이는 첫 단어만 듣고 결말을 예측합니다. 그래서 시작도 전에 방어부터 하는 거예요.</p>
-      <p>둘째, 사춘기는 스스로 정하고 싶은 마음이 가장 강한 시기입니다. 이 시기 아이에게 “네 진로를 이야기하자”⁠는 말은 “내가 네 인생을 정하겠다”⁠로 들리기 쉬워요. 실제로는 도우려는 것인데도요. 그래서 내용과 상관없이 반사적으로 밀어냅니다.</p>
+      <h2>아이가 문을 닫는 세 가지 이유</h2>
+      <p>첫째, 진로 이야기가 이미 잔소리로 학습됐습니다. “진로” 다음에 “그러니까 공부를”⁠이 따라온 경험이 몇 번만 쌓여도, 아이는 첫 단어만 듣고 결말을 예측합니다. 그래서 시작도 전에 방어부터 하는 거예요.</p>
+      <p>둘째, 사춘기는 스스로 정하고 싶은 마음이 가장 강한 시기입니다. 이 시기 아이에게 “네 진로를 이야기하자”⁠는 말은 “내가 네 인생을 정하겠다”⁠로 들리기 쉬워요. 실제로는 도우려는 것인데도요. 그래서 내용과 상관없이 반사적으로 밀어냅니다.</p>
       <p>셋째, 아직 모르는 것이 부끄럽습니다. 친구들은 다 정한 것 같은데 자기만 없는 것 같거든요. 모른다고 말하면 실망시킬 것 같아, 아예 대화를 피하는 아이가 많습니다.</p>
 
       <h2>마주 앉지 말고, 나란히 앉으세요</h2>
@@ -280,16 +298,17 @@
       <p>“뭐 될 거야?”⁠는 아이를 막다른 곳으로 몹니다. 정답을 요구하는 질문이라, 답이 없는 아이는 침묵밖에 할 게 없어요. 질문을 바꾸시면 대화가 시작됩니다.</p>
       <ul>
         <li><b>“요즘 뭐가 제일 재밌어?”</b> 답이 틀릴 수 없는 질문입니다. 게임이라고 해도 괜찮아요. 거기서 시작하면 됩니다.</li>
-        <li><b>“그거 어떤 부분이 제일 좋아?”</b> 이 질문이 진짜입니다. 같은 게임이라도 이기는 순간이 좋은 아이, 전략을 짜는 게 좋은 아이, 친구들과 같이 하는 게 좋은 아이가 다 달라요. 그 ‘어떤 부분’⁠에 아이의 흥미가 들어 있습니다.</li>
+        <li><b>“그거 어떤 부분이 제일 좋아?”</b> 이 질문이 진짜입니다. 같은 게임이라도 이기는 순간이 좋은 아이, 전략을 짜는 게 좋은 아이, 친구들과 같이 하는 게 좋은 아이가 다 달라요. 그 ‘어떤 부분’⁠에 아이의 흥미가 들어 있습니다.</li>
         <li><b>“그런 걸 하면서 먹고사는 사람도 있대. 궁금해?”</b> 정보를 주되 강요하지 않는 방식이에요. 아이가 관심을 보이면 같이 찾아보고, 시큰둥하면 거기서 멈춥니다.</li>
       </ul>
       <p>게임이나 유튜브 같은 답이 나올 때 어떻게 받아야 하는지는 <a href="/guide/%EA%B2%8C%EC%9E%84-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%A7%84%EB%A1%9C">게임과 유튜브만 좋아하는데</a>에서 따로 다뤘습니다.</p>
 
       <h2>평가하지 말고, 짧게 자주</h2>
-      <p>가장 중요한 규칙입니다. 아이가 어렵게 꺼낸 말에 “그걸로 어떻게 먹고살아”⁠라고 한마디 하시면, 그 대화는 마지막 대화가 됩니다. 아이는 평가받는 대화에 두 번 나오지 않아요. 마음에 안 드는 답이 나와도 일단 “그렇구나, 더 얘기해 봐”⁠로 받으세요. 현실적인 이야기는 관계가 열린 다음에 해도 늦지 않습니다.</p>
-      <p>그리고 한 번에 다 해결하려 하지 마세요. 30분 정색하는 대화 한 번보다, 3분짜리 가벼운 대화 열 번이 훨씬 멀리 갑니다. 지금 아이가 대답하지 않아도 듣고는 있어요. 부모가 자기를 다그치지 않고 궁금해한다는 사실이 쌓이면, 어느 날 아이가 먼저 말을 꺼냅니다. 그날을 위해 문을 열어 두시는 겁니다.</p>
+      <p>가장 중요한 규칙입니다. 아이가 어렵게 꺼낸 말에 “그걸로 어떻게 먹고살아”⁠라고 한마디 하시면, 그 대화는 마지막 대화가 됩니다. 아이는 평가받는 대화에 두 번 나오지 않아요.</p>
+      <p>마음에 안 드는 답이 나와도 일단 “그렇구나, 더 얘기해 봐”⁠로 받으세요. 현실적인 이야기는 관계가 열린 다음에 해도 늦지 않습니다.</p>
+      <p>그리고 한 번에 다 해결하려 하지 마세요. 30분 정색하는 대화 한 번보다, 3분짜리 가벼운 대화 열 번이 훨씬 멀리 갑니다. 지금 아이가 대답하지 않아도 듣고는 있어요. 부모가 자기를 다그치지 않고 궁금해한다는 사실이 쌓이면, 어느 날 아이가 먼저 말을 꺼냅니다. 그날을 위해 문을 열어 두시는 겁니다.</p>
 
-      <blockquote class="pull">사춘기 아이는 <b>취조받는 대화엔 두 번 나오지 않습니다.</b><br>마주 앉지 말고 옆에 앉으세요.</blockquote>
+      <blockquote class="pull">사춘기 아이는 <b>취조받는 대화엔 두 번 나오지 않습니다.</b><br>마주 앉지 말고 옆에 앉으세요.</blockquote>
 
     </div>
   </div>
@@ -303,7 +322,7 @@
       <h2>자주 묻는 질문</h2>
       <details><summary>진로 얘기만 꺼내면 아이가 방으로 들어가 버려요.</summary><div class="faq-a">아이에게 진로 이야기가 이미 성적 잔소리로 학습됐을 가능성이 큽니다. 게다가 사춘기는 스스로 정하고 싶은 마음이 가장 강한 시기라, 부모가 정하려 든다고 느끼면 문을 닫아요. 마주 앉아 “얘기 좀 하자”⁠로 시작하지 마시고, 차 안이나 설거지처럼 나란히 있는 상황에서 짧게 꺼내 보세요.</div></details>
       <details><summary>어떤 질문으로 시작해야 하나요?</summary><div class="faq-a">“뭐 될 거야?”⁠는 정답을 요구하는 질문이라 아이를 막다른 곳으로 몹니다. 대신 “요즘 뭐가 제일 재밌어?”, “그거 어떤 부분이 좋아?”⁠처럼 답이 틀릴 수 없는 질문으로 시작하세요. 좋아하는 것 안의 ‘어떤 부분’⁠을 물으면 아이의 흥미가 드러납니다.</div></details>
-      <details><summary>아이가 아무 대답도 안 하면 어떡하죠?</summary><div class="faq-a">지금 대답이 없어도 아이는 듣고 있습니다. 한 번에 결론을 내려 하지 마시고 짧게, 대신 자주 꺼내세요. 그리고 어떤 대답이 나오든 평가하지 마세요. 한 번 평가받으면 아이는 다음부터 말하지 않습니다.</div></details>
+      <details><summary>아이가 아무 대답도 안 하면 어떡하죠?</summary><div class="faq-a">지금 대답이 없어도 아이는 듣고 있습니다. 한 번에 결론을 내려 하지 마시고 짧게, 대신 자주 꺼내세요. 그리고 어떤 대답이 나오든 평가하지 마세요. 한 번 평가받으면 아이는 다음부터 말하지 않습니다.</div></details>
     </section>
 <div class="sources">
         <div class="lab">참고</div>
@@ -329,12 +348,13 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
-        <a class="rcard" href="/guide/%EC%9E%A5%EB%9E%98%ED%9D%AC%EB%A7%9D-%EC%97%86%EB%8A%94-%EC%95%84%EC%9D%B4"><div class="b">진로와 흥미</div><h3>“장래희망 없어요” 하는 아이, 어떻게</h3><p>좋아하는 게 없는 아이는 없습니다.</p></a>
+        <a class="rcard" href="/guide/%EC%9E%A5%EB%9E%98%ED%9D%AC%EB%A7%9D-%EC%97%86%EB%8A%94-%EC%95%84%EC%9D%B4"><div class="b">진로와 흥미</div><h3>“장래희망 없어요” 하는 아이, 어떻게</h3><p>좋아하는 게 없는 아이는 없습니다.</p></a>
         <a class="rcard" href="/guide/%EA%B2%8C%EC%9E%84-%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EC%A7%84%EB%A1%9C"><div class="b">진로와 흥미</div><h3>게임과 유튜브만 좋아하는데, 진로로 봐도 되나</h3><p>막을 일도, 다 진로로 볼 일도 아닙니다.</p></a>
-        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88-%EC%82%AC%EC%B6%98%EA%B8%B0-%EB%B3%80%ED%99%94"><div class="b">기질과 성격</div><h3>기질은 정말 안 변하나요? 사춘기엔?</h3><p>바뀐 것처럼 보이는 그 변화의 정체.</p></a>
+        <a class="rcard" href="/guide/%EA%B8%B0%EC%A7%88-%EC%82%AC%EC%B6%98%EA%B8%B0-%EB%B3%80%ED%99%94"><div class="b">기질과 성격</div><h3>기질은 정말 안 변하나요? 사춘기엔?</h3><p>바뀐 것처럼 보이는 그 변화의 정체.</p></a>
       </div>
     </section>
     <nav class="article-nav" aria-label="다른 글과 책"><a href="/reading">읽을거리 전체 보기</a><a href="/book">책 소개</a></nav>
@@ -343,6 +363,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

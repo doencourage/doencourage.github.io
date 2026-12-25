@@ -124,7 +124,7 @@
 }</script>
   <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css"><style data-from="guide/article.css">
+<link rel="stylesheet" href="/assets/build/site-v6.6bb268e2b2.css"><style data-from="guide/article.css">
 .guide-page .article { padding: clamp(24px, 3vw, 44px) 0 var(--space-section); }
 .guide-page .article .wrap { width: min(var(--column), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .guide-page .wrap > .col:first-of-type { display: flex; flex-direction: column; }
@@ -137,6 +137,7 @@
 .guide-page .lab { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); }
 .guide-page .tldr p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--body); }
 .guide-page .article em, .guide-page .article i { font-style: normal; }
+.guide-page .tldr p + p { margin-top: .9em; }
 .guide-page .tldr em { color: var(--ink); font-weight: 650; }
 .guide-page .hero-fig { margin: 0 0 48px; }
 .guide-page .article img { max-width: 100%; }
@@ -193,14 +194,24 @@
 .guide-page .ph { flex: 0 0 76px; width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--field); }
 .guide-page .ph img { display: block; width: 100%; height: 100%; object-fit: cover;  }
 .guide-page .authorcard .nm { font-size: 18px; font-weight: 700; line-height: 1.5; }
+.guide-page .authorcard a.nm { display: inline-flex; align-items: center; min-width: 64px; min-height: 44px; margin-block: -8px; }
 .guide-page .authorcard .role, .guide-page .authorcard .creds { color: var(--muted); font-size: 15px; line-height: 1.7; }
 .guide-page .authorcard .creds span { display: block; }
 .guide-page .softcta { margin: 48px 0; padding: 32px; background: var(--field); }
 .guide-page .softcta h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.5; }
 .guide-page .softcta p { margin: 0 0 14px; }
+.guide-page .series { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
+.guide-page .series .lab { margin: 0 0 18px; font-size: 24px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: var(--ink); }
+.guide-page .series ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.guide-page .series li { margin: 0; }
+.guide-page .series :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule); color: var(--body); font-size: 15px; font-weight: 550; line-height: 1.4; text-decoration: none; }
+.guide-page .series span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-page .prose .series-go { margin: -10px 0 0; }
+.guide-page .prose .series-go a { color: var(--ink); text-decoration: none; }
 .guide-page .related { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .guide-page .related .grid { display: block; }
-.guide-page .rcard { display: block; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.guide-page .rcard { position: relative; display: block; padding: 24px 36px 26px 0; border-top: 1px solid var(--rule); }
+.guide-page .rcard::after { content: ""; position: absolute; top: 50%; right: 4px; width: 7px; height: 7px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: translateY(-50%) rotate(45deg); }
 .guide-page .rcard:first-child { border-top: 0; padding-top: 12px; }
 .guide-page .rcard .b { color: var(--label); font-size: 14px; font-weight: 650; line-height: 1.6; }
 .guide-page .rcard h3 { margin: 4px 0 0; font-size: 20px; font-weight: 650; line-height: 1.5; letter-spacing: -.03em; }
@@ -225,7 +236,12 @@
   .guide-page .authorcard { gap: 16px; align-items: flex-start; }
   .guide-page .authorcard .role, .guide-page .authorcard .creds { font-size: 14px; letter-spacing: -.02em; }
 }
-</style><script src="/assets/build/app.71588a5429.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
+@media (min-width: 901px) and (max-height: 860px) {
+  .guide-page .article { padding-top: 8px; }
+  .guide-page .byline { margin-top: 18px; }
+  .guide-page .tldr { margin-top: 26px; padding-block: 24px 26px; }
+}
+</style><script src="/assets/build/app.1a281496e7.js" defer></script><script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
 <script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
@@ -247,36 +263,39 @@
           <a href="/apps">앱</a>
           <a href="/about">출판사 소개</a>
         </nav>
+        <a class="site-find" href="/reading#reading-search"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>글 찾기</span></a>
       </header></div><main id="main"><article class="article">
   <div class="wrap">
-    <nav class="crumb" aria-label="글 이동"><a href="/reading">읽을거리</a></nav>
+    <nav class="trail" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/reading">읽을거리</a></li><li><a href="/reading?topic=career">진로와 흥미</a></li></ol></nav>
 
     <div class="col">
       <div class="kicker article-classification"><span class="kind-label">부모를 위한 글</span><span class="topic-label">진로와 흥미</span></div>
       <h1 class="title">진취형(E) 아이의 진로와 양육</h1>
-      <p class="article-description">앞장서서 길을 열고, 사람을 모으고, 지는 걸 못 견디는 아이. 홀랜드 진취형(E) 아이의 강점과 자라는 힘, 승부욕을 어떻게 다뤄 줄지 임상심리전문가가 설명합니다.</p>
+      <p class="article-description">앞장서서 길을 열고, 사람을 모으고, 지는 걸 못 견디는 아이. 홀랜드 진취형(E) 아이의 강점과 자라는 힘, 승부욕을 어떻게 다뤄 줄지 임상심리전문가가 설명합니다.</p>
 
-      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span></div>
+      <div class="byline author-signature"><span class="author-name">안계훈</span><span class="author-role">임상심리전문가</span><span class="read-time">읽는 시간 2분</span></div>
 
       <div class="tldr">
         <div class="lab">핵심만 먼저</div>
-        <p>앞장서서 길을 여는 아이입니다. 무언가를 자기 손으로 시작하고, 사람을 모으고, 지는 걸 못 견뎌 다음 판에 더 잘하려 들어요. 이 아이의 동사는 <b>이끌기, 설득하기, 시작하기</b>입니다. 부모님이 걱정하시는 건 대개 승부욕이지요. 그 마음을 꺾을 필요는 없습니다. 대신 <b>안전한 곳에서 지는 연습</b>을 시켜 주세요. 지고 나서도 세상이 안 무너진다는 걸 겪어 봐야 합니다.</p>
+        <p>앞장서서 길을 여는 아이입니다. 무언가를 자기 손으로 시작하고, 사람을 모으고, 지는 걸 못 견뎌 다음 판에 더 잘하려 들어요. 이 아이의 동사는 <b>이끌기, 설득하기, 시작하기</b>입니다.</p>
+      <p>부모님이 걱정하시는 건 대개 승부욕이지요. 그 마음을 꺾을 필요는 없습니다. 대신 <b>안전한 곳에서 지는 연습</b>을 시켜 주세요. 지고 나서도 세상이 안 무너진다는 걸 겪어 봐야 합니다.</p>
       </div>
     </div>
 
     <div class="col prose">
       <h2>이런 아이예요</h2>
-      <p>놀이를 하면 규칙을 정하는 게 이 아이입니다. 반장 선거에 나가고, 모둠 활동에서 자연스럽게 이끕니다. 친구들을 모아 뭔가를 벌이는 걸 좋아해요. 말도 잘합니다. 원하는 게 있으면 부모를 설득하려 들지요.</p>
-      <p>그런데 지면 무너집니다. 게임에서 져도 눈물이 나고, 자기가 정한 대로 안 되면 화를 냅니다. 그리고 남의 속도를 못 기다립니다. 친구들이 굼뜨면 답답해서 자기가 다 해 버려요.</p>
+      <p>놀이를 하면 규칙을 정하는 게 이 아이입니다. 반장 선거에 나가고, 모둠 활동에서 자연스럽게 이끕니다. 친구들을 모아 뭔가를 벌이는 걸 좋아해요. 말도 잘합니다. 원하는 게 있으면 부모를 설득하려 들지요.</p>
+      <p>그런데 지면 무너집니다. 게임에서 져도 눈물이 나고, 자기가 정한 대로 안 되면 화를 냅니다. 그리고 남의 속도를 못 기다립니다. 친구들이 굼뜨면 답답해서 자기가 다 해 버려요.</p>
 
       <h2>강점</h2>
       <p><b>시작합니다.</b> 아이디어가 있어도 시작하지 못하는 사람이 대부분입니다. 이 아이는 일단 벌입니다. 이 힘은 배워서 얻기 어려워요. 무언가를 만들어 내는 사람들의 공통점이 바로 이것입니다.</p>
       <p><b>사람을 모읍니다.</b> 혼자 잘하는 것과 사람을 움직이는 것은 다른 능력입니다. 이 아이는 남을 설득하고 함께 하게 만드는 힘이 있어요.</p>
-      <p><b>지고 나서 더 잘합니다.</b> 지는 걸 못 견디니 다음 판을 준비합니다. 이 승부욕이 잘 자라면 끈질기게 성장하는 사람이 됩니다.</p>
+      <p><b>지고 나서 더 잘합니다.</b> 지는 걸 못 견디니 다음 판을 준비합니다. 이 승부욕이 잘 자라면 끈질기게 성장하는 사람이 됩니다.</p>
 
       <h2>자라는 힘, 그리고 부모가 할 일</h2>
-      <p><b>지는 연습을 시켜 주세요.</b> 늘 이기게 해 주면 아이는 지는 법을 못 배웁니다. 그러다 밖에서 처음 크게 지면 크게 무너져요. 집에서 부모와 하는 게임에서 일부러 져 주지 마세요. 지고 울어도 괜찮습니다. “져도 넌 여전히 좋은 사람이야”⁠라고 말해 주시면서, 지는 것을 견디는 힘을 안전한 곳에서 키워 주세요.</p>
-      <p><b>이끄는 것과 몰아붙이는 것의 차이를 알려 주세요.</b> 앞장서는 힘이 큰 만큼 남의 속도를 못 기다립니다. “네가 정하기 전에 친구들한테 물어봤어?” 이 질문을 자주 해 주세요. 좋은 리더는 앞서 가는 사람이 아니라 함께 가는 사람이라는 걸, 어릴 때 배워야 합니다.</p>
+      <p><b>지는 연습을 시켜 주세요.</b> 늘 이기게 해 주면 아이는 지는 법을 못 배웁니다. 그러다 밖에서 처음 크게 지면 크게 무너져요. 집에서 부모와 하는 게임에서 일부러 져 주지 마세요.</p>
+      <p>지고 울어도 괜찮습니다. “져도 넌 여전히 좋은 사람이야”⁠라고 말해 주시면서, 지는 것을 견디는 힘을 안전한 곳에서 키워 주세요.</p>
+      <p><b>이끄는 것과 몰아붙이는 것의 차이를 알려 주세요.</b> 앞장서는 힘이 큰 만큼 남의 속도를 못 기다립니다. “네가 정하기 전에 친구들한테 물어봤어?” 이 질문을 자주 해 주세요. 좋은 리더는 앞서 가는 사람이 아니라 함께 가는 사람이라는 걸, 어릴 때 배워야 합니다.</p>
       <p><b>설득의 기준을 잡아 주세요.</b> 말발이 좋은 아이입니다. 그 힘이 사람을 이용하는 쪽으로 가지 않게 기준을 세워 주세요. 설득은 상대에게도 좋은 일일 때만 힘이 된다는 것. 이 원칙 하나를 어릴 때 심어 주면, 아이는 사람들이 따르는 어른이 됩니다.</p>
       <p><b>동사로 길을 넓혀 주세요.</b> 이끌고 설득하고 시작하는 동사는 사업, 기획, 영업, 정치, 조직 운영처럼 여러 이름으로 풀립니다. 이름 하나에 묶지 마세요. 그 방법은 <a href="/guide/%EC%A7%81%EC%97%85-%EB%8F%99%EC%82%AC">직업은 동사로 읽습니다</a>에 적었습니다.</p>
 
@@ -292,8 +311,8 @@
 <!-- book-continuation:end -->
 <section class="faqsec">
       <h2>자주 묻는 질문</h2>
-      <details><summary>지는 걸 못 견뎌서 걱정이에요.</summary><div class="faq-a">이기고 싶은 마음이 이 아이의 동력입니다. 그 마음을 꺾을 필요는 없어요. 대신 지는 연습을 안전한 곳에서 시켜 주세요. 집에서 부모와 하는 게임에서 져 보고, 지고 나서도 세상이 안 무너진다는 걸 겪어 봐야 합니다.</div></details>
-      <details><summary>너무 나서서 주변과 부딪쳐요.</summary><div class="faq-a">앞장서는 힘이 큰 만큼 남의 속도를 못 기다리는 편입니다. 이끄는 것과 몰아붙이는 것의 차이를 알려 주세요. “네가 정하기 전에 친구들한테 먼저 물어봤어?” 같은 질문이 이 아이에게는 좋은 훈련이 됩니다.</div></details>
+      <details><summary>지는 걸 못 견뎌서 걱정이에요.</summary><div class="faq-a">이기고 싶은 마음이 이 아이의 동력입니다. 그 마음을 꺾을 필요는 없어요. 대신 지는 연습을 안전한 곳에서 시켜 주세요. 집에서 부모와 하는 게임에서 져 보고, 지고 나서도 세상이 안 무너진다는 걸 겪어 봐야 합니다.</div></details>
+      <details><summary>너무 나서서 주변과 부딪쳐요.</summary><div class="faq-a">앞장서는 힘이 큰 만큼 남의 속도를 못 기다리는 편입니다. 이끄는 것과 몰아붙이는 것의 차이를 알려 주세요. “네가 정하기 전에 친구들한테 먼저 물어봤어?” 같은 질문이 이 아이에게는 좋은 훈련이 됩니다.</div></details>
       <details><summary>말발로 상황을 유리하게 만들려 해요.</summary><div class="faq-a">설득하는 힘이 일찍 자란 아이입니다. 그 힘이 사람을 이용하는 데 쓰이지 않도록 기준을 잡아 주세요. 설득은 상대에게도 좋은 일일 때만 힘이 된다는 것을, 어릴 때 배워야 합니다.</div></details>
     </section>
 <div class="sources">
@@ -320,10 +339,12 @@
       </div>
     </section>
 
+    <div class="article-share"><button class="button" type="button" data-share data-copy-success="이 글의 주소를 복사했습니다." data-copy-failure="복사하지 못했습니다. 주소창의 주소를 복사해 주세요.">이 글 주소 복사</button><p class="copy-status" role="status" aria-live="polite"></p></div>
+    <nav class="series" aria-labelledby="series-title"><h2 class="lab" id="series-title">홀랜드 유형 6편</h2><ul><li><a href="/guide/홀랜드-진로검사-6유형">한눈에 보기</a></li><li><a href="/guide/홀랜드-현실형">현실형(R)</a></li><li><a href="/guide/홀랜드-탐구형">탐구형(I)</a></li><li><a href="/guide/홀랜드-예술형">예술형(A)</a></li><li><a href="/guide/홀랜드-사회형">사회형(S)</a></li><li><span aria-current="page">진취형(E)</span></li><li><a href="/guide/홀랜드-관습형">관습형(C)</a></li></ul></nav>
     <section class="related">
-      <div class="lab">이어서 읽기</div>
+      <h2 class="lab">이어서 읽기</h2>
       <div class="grid">
-        <a class="rcard" href="/guide/%ED%99%80%EB%9E%9C%EB%93%9C-%EC%A7%84%EB%A1%9C%EA%B2%80%EC%82%AC-6%EC%9C%A0%ED%98%95"><div class="b">진로와 흥미</div><h3>홀랜드 진로검사(RIASEC) 6유형 쉽게</h3><p>여섯 유형을 한눈에.</p></a>
+        <a class="rcard" href="/guide/%ED%99%80%EB%9E%9C%EB%93%9C-%EC%A7%84%EB%A1%9C%EA%B2%80%EC%82%AC-6%EC%9C%A0%ED%98%95"><div class="b">진로와 흥미</div><h3>홀랜드 진로검사(RIASEC) 6유형 쉽게</h3><p>여섯 유형을 한눈에.</p></a>
         <a class="rcard" href="/guide/%ED%99%80%EB%9E%9C%EB%93%9C-%EC%82%AC%ED%9A%8C%ED%98%95"><div class="b">진로와 흥미</div><h3>사회형(S) 아이의 진로와 양육</h3><p>사람이 곧 세계인 아이.</p></a>
         <a class="rcard" href="/guide/%EC%A7%81%EC%97%85-%EB%8F%99%EC%82%AC"><div class="b">진로와 흥미</div><h3>직업은 ‘명사’⁠가 아니라 ‘동사’⁠로 읽습니다</h3><p>이름은 사라져도 동사는 남습니다.</p></a>
       </div>
@@ -334,6 +355,7 @@
 
 <div data-site-footer>
       <footer class="site-footer">
+        <nav class="footer-menu" aria-label="전체 메뉴"><a href="/books">책</a><a href="/reading">읽을거리</a><a href="/media">미디어</a><a href="/apps">앱</a><a href="/about">출판사 소개</a><a href="/submission">원고 투고</a><a href="/about#contact">문의</a></nav>
         <div class="footer-legal">
           <p><span>상호 마음기록소</span> <span>대표자 안계훈</span> <span>사업자등록번호 557-13-02917</span></p>
           <p>사업장 주소 경기도 이천시 대월면 사동로176, 2층 202호</p>

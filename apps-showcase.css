@@ -77,7 +77,9 @@
 }
 @media (max-width: 720px) {
   .app-panel, .app-hero { grid-template-columns: minmax(0, 1fr); }
+  .app-panel-screen { order: 2; }
   .app-panel-screen .phone { width: min(72%, 270px); }
+  .app-panel h2 { margin-top: 18px; }
   .feature-list { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .shots { grid-template-columns: minmax(0, 1fr); gap: 64px; }
   .shot { max-width: 420px; }
@@ -89,4 +91,11 @@
   .plain-table tbody th { margin-bottom: 8px; color: var(--ink); font-weight: 700; }
   .plain-table td { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 12px; padding: 5px 0; }
   .plain-table td::before { content: attr(data-label); color: var(--muted); }
+}
+/* 화면이 낮은 노트북: 긴 휴대폰 그림 옆의 글을 위로 맞춘다 */
+@media (min-width: 901px) and (max-height: 860px) {
+  .app-hero, .app-panel { align-items: start; }
+  .app-panel { padding-top: 40px; }
+  .app-hero h1 { margin-top: 18px; }
+  .app-hero .desc { margin-top: 18px; }
 }
