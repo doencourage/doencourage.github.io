@@ -356,9 +356,9 @@
     if (legacyTopics[url.hash.slice(1)]) url.hash = "";
     history.replaceState(null,"",url);
   }
-  // 띄어쓰기가 달라도 찾는다. 에세이 프롤로그는 소개에 없는 핵심 낱말을 더해 둔다
+  // 띄어쓰기가 달라도 찾는다. 에세이 글에는 소개에 없는 핵심 낱말을 더해 둔다
   const squeeze = (text) => text.normalize("NFC").toLocaleLowerCase("ko-KR").replace(/\s+/g, "");
-  const extraWords = { "essay-prologue": "난임 시험관 시술 임신 남편 난임 일기" };
+  const extraWords = (post) => post.url.startsWith("/books/becoming-a-dad/") ? "난임 시험관 시술 임신 남편 난임 일기" : "";
   function resetFilters() {
     searchInput.value = "";
     Object.assign(state, { query: "", topic: "all", category: "all", limit: 12 });
@@ -374,7 +374,7 @@
     const filtered = state.posts.filter(post => {
       const subjectMatches = state.topic === "all" || (post.topics || []).includes(state.topic);
       const kindMatches = state.category === "all" || post.category === state.category;
-      const text = squeeze([post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords[post.id] || "",...(post.topics || []).map(t=>labels[t] || "")].join(" "));
+      const text = squeeze([post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" "));
       return subjectMatches && kindMatches && (!needle || text.includes(needle));
     });
     results.replaceChildren();

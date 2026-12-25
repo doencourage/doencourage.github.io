@@ -4,8 +4,8 @@
 @import url("/interaction.css?v=20261225-shelf");
 
 /* 홈페이지에 쓰인 글자만 담은 가벼운 글꼴을 먼저 쓰고, 없는 글자만 원래 글꼴에서 받는다(build_web_fonts.py) */
-@font-face { font-family: "Maum Sans"; src: url("/assets/fonts/maum-sans-20261225.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Maum Serif"; src: url("/assets/fonts/maum-serif-20261225.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Maum Sans"; src: url("/assets/fonts/maum-sans-20261225b.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Maum Serif"; src: url("/assets/fonts/maum-serif-20261225b.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face {
   font-family: "SUIT";
   src: url("/assets/SUIT-Variable.woff2") format("woff2");
@@ -267,7 +267,7 @@ time { white-space: nowrap; }
 /* 구역마다 검은 선 1줄로 시작하고, 제목과 내용의 첫 줄을 그 아래에 맞춘다 */
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 5vw, 72px); padding-block: 30px clamp(72px, 8vw, 116px); border-top: 1px solid var(--ink); }
 .split > .section-title, .split > .split-head { align-self: start; }
-.essay-endrow > span, .essay-part li, .toc-static > span { text-wrap: balance; }
+.toc-group li > span, .toc-static > span { text-wrap: balance; }
 .split > .section-title { text-wrap: balance; }
 @media (min-width: 901px) { .split > .section-title, .split > .split-head { position: sticky; top: 30px; } }
 
@@ -280,29 +280,23 @@ time { white-space: nowrap; }
 .brand-lockup img { display: block; width: auto; height: 34px; }
 
 /* 차례. 앞말(프롤로그, 1부, 1)과 제목이 모든 줄에서 같은 세로선에 선다 */
-.toc-list { --toc-label: 92px; counter-reset: chapter; }
+.toc-list { --toc-label: 92px; }
 .toc-list > * { border-top: 1px solid var(--rule); }
 .toc-list > :first-child { border-top: 0; }
-.toc-list summary, .toc-list .toc-static, .toc-list .essay-endrow {
+.toc-list .toc-static {
   display: grid; grid-template-columns: var(--toc-label) minmax(0, 1fr) auto; align-items: center; min-height: 68px; padding: 14px 0;
   font-size: 19px; font-weight: 650; line-height: 1.5; letter-spacing: -.02em;
 }
-.toc-list > .toc-static:first-child, .toc-list > .essay-endrow:first-child { min-height: 48px; padding-top: 0; }
-.toc-list summary { cursor: pointer; list-style: none; }
-.toc-list summary::-webkit-details-marker { display: none; }
-.toc-list summary::after { content: ""; grid-column: 3; width: 9px; height: 9px; margin: 0 4px 0 0; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: translateY(-3px) rotate(45deg); transition: transform 140ms ease-out; }
-.toc-list details[open] > summary { min-height: 58px; padding-bottom: 6px; }
-.toc-list details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.toc-list > .toc-static:first-child { min-height: 48px; padding-top: 0; }
 .toc-part { color: var(--muted); font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
-.toc-static a, .essay-endrow a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 600; }
+.toc-list a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 600; }
 .toc-list ol, .toc-list ul { margin: 0; padding: 0 0 26px; list-style: none; font-size: 17px; line-height: 1.6; color: var(--body); }
-.toc-list li { display: grid; grid-template-columns: var(--toc-label) minmax(0, 1fr); padding: 7px 0; }
-.toc-list details li::before { color: var(--muted); font-size: 16px; }
-.toc-list details ol li::before { counter-increment: chapter; content: counter(chapter); }
-.toc-list details ul li::before { content: ""; }
-.toc-list .essay-part { padding-top: 6px; }
-.essay-part h3 { display: grid; grid-template-columns: var(--toc-label) minmax(0, 1fr); align-items: baseline; margin: 0; padding: 14px 0 8px; font-size: 19px; font-weight: 650; line-height: 1.5; letter-spacing: -.02em; }
-.essay-part li span { color: var(--muted); font-size: 16px; }
+.toc-list li { display: grid; grid-template-columns: var(--toc-label) minmax(0, 1fr) auto; column-gap: 0; align-items: baseline; padding: 7px 0; }
+.toc-group li a { margin-block: -9px; color: var(--ink); }
+.toc-list .toc-group { padding-top: 6px; }
+.toc-group > ol:first-child { padding-top: 10px; }
+.toc-group h3 { display: grid; grid-template-columns: var(--toc-label) minmax(0, 1fr); align-items: baseline; margin: 0; padding: 14px 0 8px; font-size: 19px; font-weight: 650; line-height: 1.5; letter-spacing: -.02em; }
+.toc-group li > span:first-child { color: var(--muted); font-size: 16px; }
 
 .upcoming-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; border-top: 1px solid var(--rule); font-size: 19px; letter-spacing: -.02em; }
 .split > div > .upcoming-row:first-child { min-height: 52px; border-top: 0; }
@@ -364,7 +358,16 @@ time { white-space: nowrap; }
 .article-header .article-classification { order: 4; margin-top: 6px; }
 .article-header .byline { margin: 28px 0 0; }
 .article-body { font-family: var(--serif); font-size: 19px; line-height: 1.95; color: #222; letter-spacing: -.02em; }
-.article-body > p { margin: 0 0 1.5em; }
+.article-body > p, .article-body > .article-lines, .article-body > ul, .article-body > ol { margin: 0 0 1.5em; }
+/* 책의 대화, 짧은 목록, 기도 문장 */
+.article-lines > p { margin: 0 0 .35em; }
+.article-lines b, .article-body > .article-list-label { font-family: var(--sans); font-size: .9em; font-weight: 650; color: var(--ink); }
+.article-lines b { margin-right: .4em; }
+.article-body > .article-list-label { margin-bottom: .4em; }
+.article-body > ul, .article-body > ol { padding-left: 1.4em; }
+.article-body > ul { list-style: disc; }
+.article-body > ol { list-style: decimal; }
+.article-body li + li { margin-top: .3em; }
 .article-body .article-source { font-family: var(--sans); letter-spacing: -.01em; }
 .article-recommend { margin-top: clamp(56px, 7vw, 88px); padding-top: 26px; border-top: 1px solid var(--ink); }
 .article-recommend h2 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -.03em; }
@@ -489,10 +492,10 @@ time { white-space: nowrap; }
   .maintenance-actions:has(a:nth-child(3)) { gap: 8px; }
   .maintenance-actions:has(a:nth-child(3)) a { padding-inline: 14px; }
   .toc-list { --toc-label: 68px; }
-  .toc-static a, .essay-endrow a { grid-column: 2; }
-  .essay-endrow > span:empty { display: none; }
+  .toc-list a { grid-column: 2; }
+  .toc-static > span:empty { display: none; }
   .book-facts { grid-template-columns: 104px minmax(0, 1fr); }
-  .toc-list summary, .toc-list .toc-static, .toc-list .essay-endrow, .essay-part h3 { font-size: 18px; }
+  .toc-list .toc-static, .toc-group h3 { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -503,7 +506,7 @@ time { white-space: nowrap; }
   @page { margin: 18mm 17mm; }
   body::before { content: "마음기록소  doencourage.com"; display: block; margin-bottom: 9mm; padding-bottom: 3mm; border-bottom: 1px solid var(--ink); font-size: 11px; white-space: pre; }
   [data-site-header], [data-site-footer], .crumb, .pub-back, .article-nav, .article-recommend, .store-links, .store-search, .ebook-stores, .peek, .related,
-  .button, .pub-button, .go, .open-page, .book-continuation, .faqsec summary::after, .toc-list summary::after { display: none !important; }
+  .button, .pub-button, .go, .open-page, .book-continuation, .faqsec summary::after { display: none !important; }
   .page-shell, .pub-wrap, .quote-band-in, .guide-page .article .wrap, .article-page .article { width: 100% !important; max-width: none !important; margin-inline: 0 !important; }
   .book-stage-link, .book-stand, .book-cover-rotator { --book-height: 78mm !important; padding: 0 !important; margin: 0 !important; perspective: none !important; }
   .book-object, .book-front { transform: none !important; }

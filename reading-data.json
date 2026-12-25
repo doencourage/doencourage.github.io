@@ -21,6 +21,70 @@
   ],
   "posts": [
     {
+      "id": "essay-first-injection",
+      "title": "내 손으로 아내를 아프게 하는 게 너무나 두려웠다",
+      "description": "아내의 배에 처음 주사를 놓던 아침을 돌아봅니다.",
+      "category": "excerpt",
+      "topics": [],
+      "url": "/books/becoming-a-dad/first-injection",
+      "source": "최준호, 『아빠가 되고 싶어서』, 2장 「남편이 배주사를 놓아주다」 55-59쪽",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "book": {
+        "title": "아빠가 되고 싶어서",
+        "imprint": "헤아담",
+        "url": "/books/becoming-a-dad",
+        "imprintUrl": "/about#imprint-haeadam"
+      }
+    },
+    {
+      "id": "essay-not-your-fault",
+      "title": "그냥 우리 부부에게 아이가 조금 늦게 찾아올 뿐이다",
+      "description": "거듭된 실패에 자신을 탓하던 남편이 의사의 한마디에 마음을 놓습니다.",
+      "category": "excerpt",
+      "topics": [],
+      "url": "/books/becoming-a-dad/not-your-fault",
+      "source": "최준호, 『아빠가 되고 싶어서』, 5장 「자책, 한탄, 위로」 124-127쪽",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "book": {
+        "title": "아빠가 되고 싶어서",
+        "imprint": "헤아담",
+        "url": "/books/becoming-a-dad",
+        "imprintUrl": "/about#imprint-haeadam"
+      }
+    },
+    {
+      "id": "essay-two-is-complete",
+      "title": "부부는 서로만으로 이미 완벽하게 완성되어 있다",
+      "description": "아기 없는 삶을 상상해 본 부부가 나눈 이야기입니다.",
+      "category": "excerpt",
+      "topics": [],
+      "url": "/books/becoming-a-dad/two-is-complete",
+      "source": "최준호, 『아빠가 되고 싶어서』, 5장 「아기 없는 삶을 준비하다」 142-145쪽",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "book": {
+        "title": "아빠가 되고 싶어서",
+        "imprint": "헤아담",
+        "url": "/books/becoming-a-dad",
+        "imprintUrl": "/about#imprint-haeadam"
+      }
+    },
+    {
+      "id": "essay-memories",
+      "title": "우리에겐 추억이 남았다",
+      "description": "병원에 가는 날을 부부의 추억으로 만드는 방법을 들려줍니다.",
+      "category": "excerpt",
+      "topics": [],
+      "url": "/books/becoming-a-dad/memories",
+      "source": "최준호, 『아빠가 되고 싶어서』, 7장 「즐길 거리와 추억을 만들자」 198-200쪽",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "book": {
+        "title": "아빠가 되고 싶어서",
+        "imprint": "헤아담",
+        "url": "/books/becoming-a-dad",
+        "imprintUrl": "/about#imprint-haeadam"
+      }
+    },
+    {
       "id": "essay-prologue",
       "title": "아빠가 되고 싶어서, 프롤로그",
       "description": "최준호 작가가 시술을 앞둔 남편들에게 건네는 첫 인사입니다.",

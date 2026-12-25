@@ -7,7 +7,8 @@
     ['product.kyobobook.co.kr', 'kyobo'], ['ebook-product.kyobobook.co.kr', 'kyobo'], ['search.kyobobook.co.kr', 'kyobo'], ['kyobobook.co.kr', 'kyobo'],
     ['yes24.com', 'yes24'], ['aladin.co.kr', 'aladin'], ['smartstore.naver.com', 'naver']
   ]);
-  const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs', '/books/becoming-a-dad/prologue']);
+  const excerpts = new Set(['/article', '/article-score', '/article-interest', '/article-verbs', '/books/becoming-a-dad/prologue',
+    '/books/becoming-a-dad/first-injection', '/books/becoming-a-dad/not-your-fault', '/books/becoming-a-dad/two-is-complete', '/books/becoming-a-dad/memories']);
 
   function newReceipt() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)),

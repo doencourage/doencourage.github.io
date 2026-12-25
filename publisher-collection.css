@@ -112,10 +112,6 @@
 .book-rest > .split:first-child { padding-top: clamp(64px, 7vw, 104px); border-top: 0; }
 .ebook-stores { margin-top: 26px; }
 .store-links[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.book-author { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 28px; align-items: center; }
-.book-author img { display: block; width: 112px; height: 112px; border-radius: 50%; background: var(--field); }
-.book-author h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
-.book-author p { margin: 6px 0 4px; color: var(--body); font-size: 17px; line-height: 1.8; }
 /* 서점 안내도 다른 구역과 같은 2칸에 놓는다 */
 .book-rest .book-continuation { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px clamp(32px, 5vw, 72px); align-content: center; margin: 0; padding: 40px 0 clamp(64px, 7vw, 104px); border-top: 1px solid var(--ink); border-bottom: 0; }
 .book-rest .book-continuation::before { position: static; grid-row: 1 / span 2; transform: none; margin: 0; }
@@ -125,7 +121,6 @@
 @media (max-width: 720px) { .book-rest .book-continuation { grid-template-columns: 104px minmax(0, 1fr); gap: 24px 20px; padding: 32px 0 64px; } .book-rest .book-continuation::before { grid-row: auto; } .book-rest .book-continuation > p { align-self: center; margin: 0; font-size: 16px; } }
 .books-next { padding-bottom: 0; }
 .pub-wrap > .books-next { margin-top: clamp(72px, 9vw, 128px); }
-@media (max-width: 480px) { .book-author { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; } .book-author img { width: 84px; height: 84px; } }
 
 /* 이 책이 답하는 질문 */
 .question-list { margin: 0; padding: 0; list-style: none; }
@@ -133,7 +128,6 @@
 .question:first-child { padding-top: 4px; border-top: 0; }
 .question:last-child { padding-bottom: 0; }
 .question h3 { margin: 0; font-size: clamp(21px, 2vw, 27px); font-weight: 650; line-height: 1.45; letter-spacing: -.03em; }
-.question p { margin: 8px 0 0; color: var(--body); font-size: 17px; line-height: 1.7; }
 
 /* 지은이가 앞날개에 적은 글 */
 .book-author-words h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
@@ -201,6 +195,7 @@
 .peek-strip img { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) {
   .peek { --peek-page: min(84vw, 420px); }
+  .peek.career { --peek-page: min(88vw, 420px); --peek-zoom: 120%; --peek-tall: 1.61; }
   .peek-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .peek-head > .section-title, .peek-guide { grid-area: auto; }
   .peek-guide { display: block; justify-self: start; }
@@ -209,23 +204,11 @@
   .peek-tabs a { flex: 0 0 auto; white-space: nowrap; }
   .peek-move { display: none; }
   .peek-window { margin-top: 18px; }
-  .peek-strip li { margin-left: 10px; overflow: hidden; aspect-ratio: 1 / 1.74; }
-  .peek-strip img { width: 128%; max-width: none; margin: -7% 0 0 var(--x, -14%); }
+  .peek-strip li { margin-left: 10px; overflow: hidden; aspect-ratio: 1 / var(--peek-tall, 1.74); }
+  .peek-strip img { width: var(--peek-zoom, 128%); max-width: none; margin: -7% 0 0 var(--x, -14%); }
   .peek-strip li.first { margin-left: 28px; }
 }
 
-/* 책에서 꺼낸 글. 글 첫머리를 책 쪽 비율의 종이에 놓는다 */
-.sheet-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: min(var(--page), 100% - 2 * var(--gutter)); margin: 34px auto 0; padding: 0 0 20px; list-style: none; }
-.sheet-list a { position: relative; display: flex; flex-direction: column; height: 100%; aspect-ratio: 148 / 210; padding: 30px 26px 52px; background: #fff; box-shadow: 0 1px 2px rgba(20, 24, 30, .1), 0 18px 32px -20px rgba(20, 24, 30, .3); }
-.sheet-list h3 { min-height: 3em; margin: 0 0 16px; font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -.035em; }
-.sheet-text { flex: 1 1 0; min-height: 0; overflow: hidden; color: var(--body); font-family: var(--serif); font-size: 15px; line-height: 1.95; letter-spacing: -.02em; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-.sheet-text p { margin: 0; text-indent: 1em; text-wrap: wrap; }
-.sheet-page { position: absolute; right: 26px; bottom: 20px; color: var(--muted); font-size: 14px; font-weight: 600; }
-@media (max-width: 1100px) {
-  .sheet-list { display: flex; width: auto; margin-top: 18px; padding: 4px var(--gutter) 34px; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-  .sheet-list::-webkit-scrollbar { display: none; }
-  .sheet-list li { flex: 0 0 min(76vw, 300px); scroll-snap-align: start; }
-}
 .book-rest:has(+ .peek) { padding-bottom: 0; }
 .book-rest .books-next { padding-bottom: clamp(40px, 5vw, 72px); }
 /* 마지막 구역 아래 여백은 화면 전체의 아래 여백 하나로만 둔다 */
