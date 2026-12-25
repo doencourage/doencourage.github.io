@@ -178,7 +178,7 @@
     const counter = peek.querySelector("[data-peek-count]");
     let current = -1;
     let anchor = 0;
-    let width = pages[0].offsetWidth;
+    let width = 0;
 
     const update = () => {
       const atEnd = view.scrollLeft >= view.scrollWidth - view.clientWidth - 4;
@@ -235,7 +235,13 @@
       update();
     });
     move.hidden = false;
-    update();
+    // 크기를 재면 화면 전체 배치를 앞당겨 계산하게 된다. 가까이 내려왔을 때 처음 잰다.
+    new IntersectionObserver((entries, watcher) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watcher.disconnect();
+      width = pages[0].offsetWidth;
+      update();
+    }, { rootMargin: "800px 0px" }).observe(peek);
   });
 
   document.querySelectorAll("[data-copy-text], [data-copy-source]").forEach((button) => {
@@ -261,7 +267,6 @@
   const filterButtons = [...document.querySelectorAll("button[data-topic]")];
   const kindButtons = [...document.querySelectorAll("button[data-kind]")];
   const count = document.querySelector("[data-reading-count]");
-  const error = document.querySelector("[data-reading-error]");
   const more = document.querySelector("[data-reading-more]");
   const params = new URLSearchParams(location.search);
   const legacyTopics = {start:"assessment",jinro:"career",gijil:"temperament",yangyuk:"parenting",jineung:"intelligence"};
@@ -365,7 +370,7 @@
     render();
     searchInput.focus();
   }
-  function render() {
+  function render(first) {
     const needle = squeeze(state.query);
     const inKind = state.posts.filter(post => state.category === "all" || post.category === state.category);
     const has = topic => topic === "all" || inKind.some(post => (post.topics || []).includes(topic));
@@ -377,12 +382,20 @@
       const text = squeeze([post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" "));
       return subjectMatches && kindMatches && (!needle || text.includes(needle));
     });
-    results.replaceChildren();
+    // 처음에 조건이 없으면 화면에 이미 있는 목록을 그대로 쓴다. 지웠다 다시 그리면 그 사이에 누른 글이 사라진다.
+    const keep = first === true && !needle && state.topic === "all" && state.category === "all";
+    if (keep) results.querySelectorAll("[data-post][hidden]").forEach(item => item.remove());
+    else results.replaceChildren();
     // 책에서 꺼낸 글을 먼저 모두 보여 주고, 부모를 위한 글은 12편씩 보여 준다.
     let shown = 0, listed = 0;
     for (const [category, label] of groups) {
       const posts = filtered.filter(post => post.category === category);
       if (!posts.length) continue;
+      if (keep) {
+        shown += category === "excerpt" ? posts.length : Math.min(posts.length, state.limit);
+        listed += posts.length;
+        continue;
+      }
       const heading = document.createElement("h2");
       heading.className = "reading-group";
       heading.dataset.group = category;
@@ -428,18 +441,5 @@
     render();
     results.querySelectorAll(".reading-item")[before]?.focus({ preventScroll: true });
   });
-  function validPost(post) {
-    return post && ["id","title","description","url","source","publishedAt"].every(key=>typeof post[key]==="string")
-      && ["excerpt","psychology"].includes(post.category) && Array.isArray(post.topics)
-      && post.topics.every(topic=>typeof topic==="string") && safeUrl(post.url)
-      && (!post.book || (post.category === "excerpt" && typeof post.book.title === "string" && typeof post.book.imprint === "string"));
-  }
-  render();
-  fetch("/reading-data.json",{headers:{Accept:"application/json"},cache:"no-store"})
-    .then(response=>{if(!response.ok)throw Error("catalog unavailable");return response.json();})
-    .then(payload=>{
-      if(!payload || payload.version!==1 || !Array.isArray(payload.posts) || !payload.posts.every(validPost))throw Error("catalog invalid");
-      state.posts=payload.posts;error.hidden=true;render();
-    })
-    .catch(()=>{error.hidden=false;error.textContent="최신 목록을 불러오지 못해 저장된 글 목록을 보여드립니다.";state.posts=staticPosts;render();});
+  render(true);
 })();

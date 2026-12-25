@@ -3,3 +3,12 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cache-Control: public, max-age=300
+
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/assets/build/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

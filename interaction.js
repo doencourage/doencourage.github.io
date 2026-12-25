@@ -1,3 +1,19 @@
+/* 파이어폭스에서만 누를 것 같은 화면을 미리 받아 둔다. 크롬, 엣지, 삼성 인터넷은 화면에 적힌 규칙으로 스스로 한다.
+   사파리는 이렇게 받은 것을 화면 열기에 쓰지 않고, 이미 저장해 둔 화면까지 다시 받게 되어 뺀다(12-25 실측). */
+(() => {
+  if (!CSS.supports('-moz-appearance', 'none')) return;
+  const done = new Set([location.pathname]);
+  const take = link => {
+    if (!link || link.origin !== location.origin || link.hasAttribute('download') || link.target === '_blank') return;
+    if (/^\/(?:assets|form|galpi\/gift)|\.\w+$/.test(link.pathname) || done.has(link.pathname)) return;
+    done.add(link.pathname);
+    fetch(link.pathname, {credentials: 'same-origin', priority: 'low'}).catch(() => done.delete(link.pathname));
+  };
+  const near = event => take(event.target.closest?.('a[href]'));
+  document.addEventListener('pointerover', near, {passive: true});
+  document.addEventListener('touchstart', near, {passive: true});
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('.site-menu a, a.wordmark').forEach(take), 300));
+})();
 /* Immediate pointer feedback; motion follows the user's input and preferences. */
 (() => {
   const root = document.documentElement;

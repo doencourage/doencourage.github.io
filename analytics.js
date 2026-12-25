@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const ownScript = document.currentScript;
+  function run() {
   const id = ownScript && ownScript.dataset.measurementId;
   if (!/^G-[A-Z0-9]+$/.test(id || '') || window.__doencourageAnalytics) return;
   if (!['doencourage.com', 'www.doencourage.com'].includes(location.hostname)) return;
@@ -114,4 +115,8 @@
     if (started) location.reload();
   });
   void initializeGoogle();
+  }
+  // 브라우저가 미리 그려 둔 화면은 독자가 실제로 열었을 때 센다
+  if (document.prerendering) document.addEventListener('prerenderingchange', run, {once: true});
+  else run();
 })();

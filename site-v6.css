@@ -519,16 +519,3 @@ time { white-space: nowrap; }
   p, li { orphans: 3; widows: 3; }
   details::details-content { display: block !important; height: auto !important; content-visibility: visible !important; opacity: 1 !important; }
 }
-
-/* 화면이 바뀔 때 누른 책이 다음 화면의 같은 책으로 이어진다. 움직임을 줄인 기기에서는 쓰지 않는다. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
-.book-stage-link, .book-stand, .book-cover-rotator { view-transition-name: book-career; }
-.essay .book-stage-link, .essay .book-stand, .essay .book-cover-rotator, .book-stand.essay { view-transition-name: book-essay; }
-[data-site-header] { view-transition-name: site-header; }
-::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
-/* 다음 화면에 없는 책은 바로 비켜 준다 */
-::view-transition-old(*):only-child { animation-duration: 140ms; }
-::view-transition-new(*):only-child { animation-duration: 260ms; }

@@ -2,18 +2,108 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-<link rel="icon" type="image/png" sizes="180x180" href="/maum-publisher.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/maum-publisher.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/maum-publisher.png?v=9d552120dc">
+<link rel="apple-touch-icon" sizes="180x180" href="/maum-publisher.png?v=9d552120dc">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="마음에 관심을 둔 사람들의 글을 책으로 펴내는 출판사 마음기록소와 출판 브랜드 마음기록소, 헤아담, 심리서가를 소개합니다.">
   <title>출판사 소개 | 마음기록소</title>
-  <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/site-v6.css?v=20261225-pair">
-  <link rel="stylesheet" href="/about-brands.css?v=20261225-pair">
-  <link rel="stylesheet" href="/home-visits.css?v=20261225-pair">
-  <script src="/app.js?v=20261225-pair" defer></script>
-  <script src="/interaction.js?v=20261225-pair" defer></script>
+  <link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css">
+  <style data-from="about-brands.css">
+.imprint-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); margin: 0; padding: 6px 0 0; list-style: none; }
+.imprint-grid li { display: flex; flex-direction: column; }
+.imprint-grid .imprint-link { display: block; }
+.imprint-grid .imprint-link img { display: block; width: auto; height: 44px; max-width: 100%; object-fit: contain; object-position: left center; }
+.imprint-grid .imprint-link span { display: block; margin-top: 18px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.imprint-grid .imprint-title { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 16px; font-weight: 600; }
+.about-page main > .page-shell:first-child { padding-bottom: 0; }
+.about-page .page-lead h1 { font-size: clamp(42px, 5.9vw, 82px); line-height: 1.16; letter-spacing: -.04em; }
+.about-page .about-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: end; gap: 24px clamp(24px, 3vw, 48px); max-width: none; margin-bottom: clamp(36px, 4vw, 60px); }
+.about-books { --mm: clamp(1.2px, .125vw, 1.75px); display: flex; align-items: flex-end; justify-content: flex-end; }
+.about-books .book-stand { --book-height: calc(var(--mm) * 210); --book-rest: 24deg; padding: 0 14px 10px; }
+.about-books .book-stand.essay { --book-height: calc(var(--mm) * 200); }
+.manifesto { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(32px, 5vw, 72px); padding-block: 34px clamp(72px, 9vw, 136px); border-top: 1px solid var(--ink); }
+.manifesto h2 { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; }
+.manifesto-copy p { max-width: 36em; margin: 0 0 1.2em; }
+.manifesto-copy p:last-child { margin-bottom: 0; }
+.principles { background: var(--field); }
+.principles .page-shell { padding-block: clamp(72px, 9vw, 136px); }
+.principles-motto { margin: 14px 0 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; letter-spacing: -.02em; color: var(--body); }
+.principle-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: clamp(40px, 5vw, 68px); }
+.principle { padding-top: 22px; border-top: 1px solid var(--ink); }
+.principle h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; }
+.principle p { margin: 12px 0 0; color: var(--body); font-size: 17px; line-height: 1.85; }
+.about-imprints { padding-bottom: 0; }
+.imprints-intro { max-width: 34em; margin: 16px 0 clamp(36px, 4vw, 56px); color: var(--body); font-size: 18px; line-height: 1.85; }
+.imprint-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 72px); padding-block: clamp(40px, 5vw, 68px); border-top: 1px solid var(--rule); }
+.imprints-intro + .imprint-detail { border-top-color: var(--ink); }
+.imprint-heading h3 { margin: 0; line-height: 0; }
+.imprint-heading p { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
+.imprint-logo { display: block; width: auto; height: 60px; max-width: 100%; object-fit: contain; object-position: left center; }
+.imprint-statement { margin: 0 0 18px; font-size: clamp(22px, 2.1vw, 28px); font-weight: 650; line-height: 1.5; letter-spacing: -.03em; color: var(--ink); }
+.imprint-copy > p:not([class]) { max-width: 38em; margin: 0; color: var(--body); font-size: 17px; line-height: 1.9; }
+.imprint-book { display: inline-flex; align-items: center; gap: 20px; margin: 28px 0 0; font-size: 17px; font-weight: 600; }
+.imprint-book img { display: block; width: 64px; height: auto; box-shadow: 0 1px 2px rgba(20, 24, 30, .22), 0 10px 18px -8px rgba(20, 24, 30, .36); }
+.about-page .split-block { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 72px); padding-block: 30px clamp(64px, 7vw, 104px); border-top: 1px solid var(--ink); }
+.about-page .split-block p { max-width: 38em; margin: 0 0 16px; color: var(--body); font-size: 17px; line-height: 1.9; }
+.about-page .split-block h2 { margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; }
+.about-apps-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.about-page .submission-email { margin-bottom: 10px; }
+.about-page .split-block:last-child { padding-bottom: 0; }
+@media (max-width: 900px) {
+  .manifesto, .imprint-detail, .about-page .split-block, .about-page .about-lead { grid-template-columns: minmax(0, 1fr); }
+  .about-books { --mm: min(.205vw, 1.6px); justify-content: center; }
+  .about-books .book-stand { padding-inline: 9px; }
+  .principle-list { grid-template-columns: minmax(0, 1fr); }
+  .imprint-grid { grid-template-columns: minmax(0, 1fr); }
+  .imprint-grid li { padding-top: 24px; border-top: 1px solid var(--rule); }
+  .imprint-grid li:first-child { padding-top: 0; border-top: 0; }
+  .imprint-logo { height: 52px; }
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  .about-page .about-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+  .about-books { --mm: .128vw; justify-content: flex-end; }
+  .about-books .book-stand { padding-inline: 8px; }
+  .principle-list, .imprint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .principle-list { gap: 28px; }
+  .principle h3 { font-size: 20px; }
+  .imprint-grid li, .imprint-grid li:first-child { padding-top: 0; border-top: 0; }
+}
+</style>
+  <style data-from="home-visits.css">
+.about-page .footer-legal .copyright {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.about-page [data-visit-totals] {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.6;
+  word-break: keep-all;
+  color: #bdbbb7;
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.about-page [data-visit-totals][hidden] { display: none; }
+.about-page [data-visit-totals]:focus-visible,
+.about-page [data-visit-totals][aria-expanded="true"] { color: #6e6c67; }
+.about-page #visit-info { max-width: 56ch; margin-left: auto; color: #6e6c67; font-size: 12px; }
+.about-page #visit-info[hidden] { display: none; }
+@media (max-width: 620px) {
+  .about-page .footer-legal .copyright { flex-direction: column; }
+}
+</style>
+  <script src="/assets/build/app.71588a5429.js" defer></script>
+  <script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <link rel="canonical" href="https://doencourage.com/about">
   <meta property="og:url" content="https://doencourage.com/about">
   <meta property="og:title" content="출판사 소개 | 마음기록소">
@@ -26,11 +116,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://doencourage.com/assets/social/maum-home-20261225.png">
   <meta name="twitter:image:alt" content="마음기록소, 마음과 삶을 이해하는 책">
-<link rel="stylesheet" href="/editorial.css?v=20261225-pair">
+<link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
 <!-- doencourage analytics -->
-<script src="/home-visits.js?v=20261204-books" defer></script>
-<script src="/analytics.js?v=20261204-books" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
+<script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
+<script src="/assets/build/analytics.9d671477a6.js" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
 <!-- /doencourage analytics -->
+<link rel="prefetch" href="/assets/fonts/maum-serif-20261225b.woff2?v=a6b7f473f9" as="font" type="font/woff2" crossorigin>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".site-menu a, .wordmark"},"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/assets/*","/form/*","/galpi/gift*","/*.pdf","/*.txt","/*.json"]}},{"not":{"selector_matches":"[download], [target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="site-page about-page">
   <div data-site-header>
@@ -52,7 +144,7 @@
         <h1>마음과 삶을<br>이해하는 책</h1>
         <p>마음기록소는 심리학과 에세이를 펴내는 출판사입니다. 나와 곁에 있는 사람을 조금 더 이해하고 싶은 독자에게 책을 건넵니다.</p>
       </div>
-      <a class="about-books" href="/books" aria-label="마음기록소의 책 보기"><span class="book-stand essay"><span class="book-object"><span class="book-spine" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spine.webp" alt="" fetchpriority="high"></span><span class="book-front"><img src="/assets/books/becoming-a-dad/front.webp" alt="" width="811" height="1220" fetchpriority="high"></span><span class="book-fore-edge" aria-hidden="true"></span></span></span><span class="book-stand"><span class="book-object"><span class="book-spine" aria-hidden="true"><img src="/assets/books/career-spine.webp" alt=""></span><span class="book-front"><img src="/assets/books/career-front.webp" alt="" width="1411" height="2001"></span><span class="book-fore-edge" aria-hidden="true"></span></span></span></a>
+      <a class="about-books" href="/books" aria-label="마음기록소의 책 보기"><span class="book-stand essay"><span class="book-object"><span class="book-spine" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spine.webp?v=a35dffcf6c" alt="" fetchpriority="high"></span><span class="book-front"><img src="/assets/books/becoming-a-dad/front.webp?v=22cabd66c4" alt="" width="811" height="1220" fetchpriority="high"></span><span class="book-fore-edge" aria-hidden="true"></span></span></span><span class="book-stand"><span class="book-object"><span class="book-spine" aria-hidden="true"><img src="/assets/books/career-spine.webp?v=5ca8c30bbd" alt=""></span><span class="book-front"><img src="/assets/books/career-front.webp?v=100ad32411" alt="" width="1411" height="2001"></span><span class="book-fore-edge" aria-hidden="true"></span></span></span></a>
     </header>
     <section class="manifesto">
       <h2>책의 시작은<br>생활 속 질문입니다</h2>
@@ -80,29 +172,29 @@
     <p class="imprints-intro">출판사 마음기록소는 3개 브랜드로 책을 펴냅니다. 출판사와 이름이 같은 마음기록소, 그리고 헤아담과 심리서가입니다.</p>
     <article class="imprint-detail" id="imprint-maum" aria-labelledby="imprint-maum-title">
       <div class="imprint-heading">
-        <h3 id="imprint-maum-title"><img class="imprint-logo imprint-logo-maum" src="/assets/brands/maum-horizontal-web.webp?v=20261112-identity" alt="마음기록소" width="2400" height="784" decoding="async"></h3>
+        <h3 id="imprint-maum-title"><img class="imprint-logo imprint-logo-maum" src="/assets/brands/maum-horizontal-web.webp?v=5b03262ab7" alt="마음기록소" width="2400" height="784" decoding="async"></h3>
         <p>자기이해와 심리학</p>
       </div>
       <div class="imprint-copy">
         <p class="imprint-statement">마음을 기록하며, 나와 당신을 이해합니다.</p>
         <p>마음기록소는 ‘마음을 기록하는 곳’⁠이라는 뜻을 담고 있습니다. 우리가 무엇을 느끼고, 어떤 생각을 하며, 왜 그런 선택을 하는지 글로 옮기고 심리학을 통해 살펴봅니다. 흥미와 기질, 지능부터 진로와 관계, 양육과 자기이해까지 다룹니다. 나와 곁의 사람을 이해할 단서를 전하는 책들입니다.</p>
-        <a class="imprint-book" href="/book"><img src="/assets/books/career-cover.webp" width="677" height="960" alt="" loading="lazy"><span class="go">AI 시대, 진로 방향 찾기</span></a>
+        <a class="imprint-book" href="/book"><img src="/assets/books/career-cover.webp?v=10fd1f6854" width="677" height="960" alt="" loading="lazy"><span class="go">AI 시대, 진로 방향 찾기</span></a>
       </div>
     </article>
     <article class="imprint-detail" id="imprint-haeadam" aria-labelledby="imprint-haeadam-title">
       <div class="imprint-heading">
-        <h3 id="imprint-haeadam-title"><img class="imprint-logo imprint-logo-haeadam" src="/assets/brands/headam-horizontal-black.svg" alt="헤아담" width="1270" height="470" decoding="async"></h3>
+        <h3 id="imprint-haeadam-title"><img class="imprint-logo imprint-logo-haeadam" src="/assets/brands/headam-horizontal-black.svg?v=4dc0c70f65" alt="헤아담" width="1270" height="470" decoding="async"></h3>
         <p>삶과 가장 가까운 심리학</p>
       </div>
       <div class="imprint-copy">
         <p class="imprint-statement">삶을 헤아리고, 이야기를 담습니다.</p>
         <p>헤아담은 ‘헤아려 담다’⁠에서 온 이름입니다. 우리가 매일 느끼는 감정과 맺는 관계, 살아가며 마주하는 고민을 헤아려 책에 담습니다. 삶의 이야기를 담은 책부터 일상에 가까운 심리학 책까지 펴냅니다.</p>
-        <a class="imprint-book" href="/books/becoming-a-dad"><img src="/assets/books/becoming-a-dad/cover.webp" width="600" height="902" alt="" loading="lazy"><span class="go">아빠가 되고 싶어서</span></a>
+        <a class="imprint-book" href="/books/becoming-a-dad"><img src="/assets/books/becoming-a-dad/cover.webp?v=6b2977927f" width="600" height="902" alt="" loading="lazy"><span class="go">아빠가 되고 싶어서</span></a>
       </div>
     </article>
     <article class="imprint-detail" id="imprint-simriseoga" aria-labelledby="imprint-simriseoga-title">
       <div class="imprint-heading">
-        <h3 id="imprint-simriseoga-title"><img class="imprint-logo imprint-logo-simriseoga" src="/assets/brands/simriseoga-horizontal-black.svg" alt="심리서가" decoding="async"></h3>
+        <h3 id="imprint-simriseoga-title"><img class="imprint-logo imprint-logo-simriseoga" src="/assets/brands/simriseoga-horizontal-black.svg?v=9ad31962d4" alt="심리서가" decoding="async"></h3>
         <p>심리학 전문서와 교양서</p>
       </div>
       <div class="imprint-copy">

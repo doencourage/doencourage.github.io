@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-<link rel="icon" type="image/png" sizes="180x180" href="/maum-publisher.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/maum-publisher.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/maum-publisher.png?v=9d552120dc">
+<link rel="apple-touch-icon" sizes="180x180" href="/maum-publisher.png?v=9d552120dc">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>아빠가 되고 싶어서 | 마음기록소</title>
   <meta name="description" content="최준호 지음. 서툰 남편의 4년 난임 일기. 헤아담에서 2026년 12월 21일 출간했습니다.">
@@ -59,17 +59,204 @@
   ]
 }
 </script>
-  <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/maum-sans-20261225b.woff2?v=e0216f8888" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" href="/site-v6.css?v=20261225-pair">
-  <link rel="stylesheet" href="/publisher-collection.css?v=20261225-pair">
-  <link rel="stylesheet" href="/editorial.css?v=20261225-pair">
-  <script src="/app.js?v=20261225-pair" defer></script>
-  <script src="/interaction.js?v=20261225-pair" defer></script>
+  <link rel="stylesheet" href="/assets/build/site-v6.54727375ca.css">
+  <style data-from="publisher-collection.css">
+.pub-home { padding-block: 0; }
+.stage {
+  width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(24px, 4vw, 64px); padding-block: clamp(36px, 4vw, 64px) clamp(72px, 9vw, 128px);
+}
+.stage-book { display: grid; place-items: center; }
+.stage .book-stage-link { --book-height: clamp(380px, 42vw, 580px); --book-rest: 26deg; }
+.stage.second { padding-block: clamp(80px, 10vw, 152px); }
+.stage.second .book-stage-link { --book-height: clamp(360px, 36vw, 500px); --book-rest: 26deg; }
+.stage h2 { margin: 0; font-size: clamp(42px, 5.9vw, 82px); font-weight: 700; line-height: 1.16; letter-spacing: -.04em; }
+.stage.second h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.2; }
+.stage h2 a { display: inline-block; }
+.stage-sub { margin: 18px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.6; color: var(--body); letter-spacing: -.02em; }
+.stage-lead { max-width: 30em; margin: clamp(22px, 2.4vw, 34px) 0 0; font-size: 17px; line-height: 1.9; color: var(--body); }
+.stage .pub-actions { margin-top: clamp(28px, 3vw, 42px); }
+.stage .meta-line { margin-top: clamp(26px, 3vw, 40px); }
+.home-section { width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.quote-band + .home-section { padding-top: clamp(64px, 7vw, 104px); border-top: 0; }
+.split-head .text-link { margin-top: 14px; }
+.split-head > p { max-width: 20em; margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.excerpt-list { margin: 0; padding: 0; list-style: none; }
+.excerpt-list li { border-top: 1px solid var(--rule); }
+.excerpt-list li:first-child { border-top: 0; }
+.excerpt-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: baseline; padding: 24px 0 26px; }
+.excerpt-list li:first-child a { padding-top: 5px; }
+.excerpt-list span { grid-area: 1 / 2; color: var(--muted); font-size: 15px; }
+.excerpt-list h3 { margin: 0; font-size: clamp(21px, 2vw, 26px); font-weight: 650; line-height: 1.45; letter-spacing: -.03em; }
+.excerpt-list p { grid-column: 1; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.app-rows { margin: 0; padding: 0; list-style: none; }
+.app-rows li { border-top: 1px solid var(--rule); }
+.app-rows li:first-child { border-top: 0; }
+.app-rows li:first-child a { min-height: 76px; padding-top: 0; }
+.app-rows a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; min-height: 92px; padding: 16px 0; }
+.app-rows .app-icon { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 11px; }
+.app-rows h3 { margin: 0; align-self: end; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.app-rows p { grid-column: 2; align-self: start; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app-rows .app-state { grid-area: 1 / 3 / span 2; color: var(--muted); font-size: 15px; }
+.book-shelf { --mm: clamp(1.7px, .21vw, 2.7px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.shelf-card { display: flex; flex-direction: column; }
+.shelf-stand { display: grid; place-items: end center; min-height: calc(var(--mm) * 210 + 44px); padding-top: 8px; border-bottom: 1px solid var(--rule); }
+.shelf-card .book-stand { --book-height: calc(var(--mm) * 210); --book-rest: 24deg; padding-bottom: 26px; }
+.shelf-card.essay .book-stand { --book-height: calc(var(--mm) * 200); }
+.shelf-copy { padding-top: 30px; }
+.shelf-copy h2 { margin: 0; font-size: clamp(25px, 2.7vw, 38px); font-weight: 700; line-height: 1.3; letter-spacing: -.035em; }
+.shelf-copy .shelf-sub { margin: 8px 0 0; color: var(--body); font-size: 17px; line-height: 1.7; }
+.shelf-copy .meta-line { margin-top: 14px; }
+.media-empty { max-width: 34em; margin: 0; color: var(--body); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.85; }
+.media-empty + .pub-actions { margin-top: 36px; }
+.media-list p { display: flex; align-items: center; min-height: 68px; margin: 0; border-bottom: 1px solid var(--rule); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.media-list p span, .media-list a span { margin-left: auto; color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
+.author-hero { display: grid; grid-template: "name photo" auto "note photo" 1fr / minmax(0, 1fr) minmax(0, 380px); gap: 32px clamp(32px, 5vw, 72px); align-items: start; padding-bottom: clamp(64px, 7vw, 104px); }
+.author-name { grid-area: name; }
+.author-hero .author-photo { grid-area: photo; }
+.author-hero .author-note { grid-area: note; padding-top: 12px; }
+.author-hero h1 { margin: 0; font-size: clamp(42px, 5vw, 64px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
+.author-name p { margin: 20px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.7; color: var(--body); }
+.author-hero .author-photo { overflow: hidden; background: var(--field); }
+.author-hero img { display: block; width: 100%; height: auto;  }
+.author-note { font-size: 18px; line-height: 1.95; color: var(--body); }
+.author-note p { max-width: 34em; margin: 0 0 1.2em; }
+.author-note p:last-child { margin-bottom: 0; }
+.plain-list { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.7; }
+.plain-list li { padding: 18px 0; border-top: 1px solid var(--rule); }
+.split .plain-list li:first-child { padding-top: 8px; border-top: 0; }
+.author-book { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 32px; align-items: center; padding-bottom: 36px; }
+.author-book img { display: block; width: 148px; height: auto; box-shadow: 0 1px 2px rgba(20, 24, 30, .2), 0 18px 30px -12px rgba(20, 24, 30, .34); }
+.author-book h3 { margin: 0; font-size: clamp(22px, 2.1vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
+.author-book.small { grid-template-columns: 112px minmax(0, 1fr); gap: 28px; padding-bottom: 32px; }
+.author-book.small img { width: 112px; }
+.author-book.small h3 { font-size: 22px; }
+.author-book.small:last-child { padding-bottom: 0; }
+.author-book p { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+@media (max-width: 900px) {
+  .author-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
+}
+@media (max-width: 720px) {
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 28px; }
+  .stage .stage-book, .stage.second .stage-book { order: -1; }
+  .stage .book-stage-link { --book-height: min(104vw, 500px); }
+  .stage.second .book-stage-link { --book-height: min(96vw, 460px); }
+  .author-hero { grid-template: "name" "photo" "note" / minmax(0, 1fr); }
+  .author-hero .author-photo { max-width: 420px; }
+  .excerpt-list a { grid-template-columns: minmax(0, 1fr); }
+  .excerpt-list span { grid-area: auto; }
+  .book-shelf { --mm: min(.486vw, 1.75px); grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .shelf-card .book-stand { padding-inline: 14px; }
+  .app-rows a { grid-template-columns: 48px minmax(0, 1fr); }
+  .app-rows .app-state { grid-area: 3 / 2; font-size: 14px; }
+  .author-book { grid-template-columns: 112px minmax(0, 1fr); gap: 22px; }
+  .author-book img { width: 112px; }
+}
+.page-shell.book-top { padding-bottom: 0; padding-top: clamp(24px, 3vw, 44px); }
+.page-shell.book-rest { padding-top: 0; padding-bottom: clamp(40px, 5vw, 72px); }
+.book-rest > .split:first-child { padding-top: clamp(64px, 7vw, 104px); border-top: 0; }
+.ebook-stores { margin-top: 26px; }
+.store-links[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.book-rest .book-continuation { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px clamp(32px, 5vw, 72px); align-content: center; margin: 0; padding: 40px 0 clamp(64px, 7vw, 104px); border-top: 1px solid var(--ink); border-bottom: 0; }
+.book-rest .book-continuation::before { position: static; grid-row: 1 / span 2; transform: none; margin: 0; }
+.book-rest .book-continuation > p { align-self: end; margin-bottom: 14px; font-size: 18px; }
+.book-rest .book-continuation .store-links { align-self: start; }
+.book-rest .book-continuation .store-links a { min-height: 60px; font-size: 16px; }
+@media (max-width: 720px) { .book-rest .book-continuation { grid-template-columns: 104px minmax(0, 1fr); gap: 24px 20px; padding: 32px 0 64px; } .book-rest .book-continuation::before { grid-row: auto; } .book-rest .book-continuation > p { align-self: center; margin: 0; font-size: 16px; } }
+.books-next { padding-bottom: 0; }
+.pub-wrap > .books-next { margin-top: clamp(72px, 9vw, 128px); }
+.question-list { margin: 0; padding: 0; list-style: none; }
+.question { padding: 26px 0 28px; border-top: 1px solid var(--rule); }
+.question:first-child { padding-top: 4px; border-top: 0; }
+.question:last-child { padding-bottom: 0; }
+.question h3 { margin: 0; font-size: clamp(21px, 2vw, 27px); font-weight: 650; line-height: 1.45; letter-spacing: -.03em; }
+.book-author-words h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
+.book-author-words .author-role, .book-author-words .author-school { margin: 4px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.book-author-words blockquote { max-width: 27em; margin: 24px 0; font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.8; letter-spacing: -.025em; }
+.author-top { padding-bottom: 0; }
+.author-rest { padding-top: 0; }
+.author-rest > .split:first-child { padding-top: clamp(64px, 7vw, 104px); border-top: 0; }
+.press-book { display: grid; grid-template-columns: clamp(150px, 17vw, 220px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding: 48px 0; border-top: 1px solid var(--rule); }
+.press-book:first-child { padding-top: 6px; border-top: 0; }
+.press-book:last-child { padding-bottom: 0; }
+.press-book > img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(20, 24, 30, .2), 0 22px 36px -14px rgba(20, 24, 30, .36); }
+.press-book h3 { margin: 0; font-size: clamp(22px, 2.1vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
+.press-book h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.press-sub { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.press-facts { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 7px 0; margin: 22px 0 26px; font-size: 16px; line-height: 1.65; }
+.press-facts dt { color: var(--muted); }
+.press-facts dd { margin: 0; }
+.split .row-list > :first-child { min-height: 56px; padding-top: 4px; border-top: 0; }
+.split .row-list > :last-child { border-bottom: 0; }
+.media-contact p { margin: 8px 0 4px; color: var(--body); font-size: 17px; }
+@media (max-width: 560px) { .press-book { grid-template-columns: minmax(0, 1fr); } .press-book > img { width: 150px; } .press-facts { grid-template-columns: 92px minmax(0, 1fr); } }
+.author-writing { margin-top: clamp(56px, 7vw, 96px); }
+.peek { --peek-page: clamp(292px, min(38vw, 62svh), 556px); --peek-side: max(var(--gutter), (100cqw - var(--page)) / 2); container-type: inline-size; overflow: hidden; padding: clamp(56px, 6vw, 88px) 0 clamp(60px, 6.4vw, 96px); background: var(--field); }
+.peek-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px 40px; padding-block: 0; }
+.peek-head > .section-title, .peek-guide { grid-area: 1 / 1 / 2 / 3; }
+.peek-guide { display: flex; align-items: baseline; gap: 24px; justify-self: end; }
+.peek-guide p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.peek-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.7vw, 26px); margin-top: 10px; }
+.peek-tabs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+.peek-tabs a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+@media (min-width: 721px) and (max-width: 1160px) { .peek-head { column-gap: 20px; } .peek-tabs a { font-size: 15px; letter-spacing: -.03em; } }
+.peek-stage { position: relative; }
+.peek-move { display: contents; }
+.peek-move[hidden] { display: none; }
+.peek-move .button { position: absolute; top: calc(50% - 41px); z-index: 2; width: 52px; min-width: 0; min-height: 52px; padding: 0; border-color: transparent; background: #fff; box-shadow: 0 1px 2px rgba(20, 24, 30, .16), 0 8px 20px -8px rgba(20, 24, 30, .4); }
+.peek-move .button:first-child { left: max(12px, calc(var(--peek-side) - 78px)); }
+.peek-move .button:last-child { right: max(12px, calc(var(--peek-side) - 78px)); }
+.peek-count { margin: -4px 0 0; color: var(--muted); font-size: 16px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.peek-move .button::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 1.8px 1.8px 0 0; transform: translateX(-2px) rotate(45deg); }
+.peek-move .button:first-child::before { transform: translateX(2px) rotate(-135deg); }
+.peek-move .button:disabled { visibility: hidden; }
+.peek-window { margin-top: 30px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--peek-side); scrollbar-width: none; }
+.peek-window::-webkit-scrollbar { display: none; }
+.peek-window:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.peek-strip { display: flex; width: max-content; margin: 0; padding: 4px var(--peek-side) 34px; list-style: none; }
+.peek-strip li { flex: 0 0 auto; width: var(--peek-page); margin-left: 14px; scroll-snap-align: start; background: #fff; box-shadow: 0 1px 2px rgba(20, 24, 30, .1), 0 18px 32px -20px rgba(20, 24, 30, .3); }
+.peek-strip li.first { margin-left: 44px; }
+.peek-strip li:first-child { margin-left: 0; }
+@media (min-width: 901px) {
+  .peek-window { scroll-snap-type: none; }
+  .peek-strip li.facing { margin-left: 0; }
+  .peek-strip li { position: relative; }
+  .peek-strip li.facing::before, .peek-strip li:has(+ .facing)::after { content: ""; position: absolute; inset-block: 0; width: 7%; pointer-events: none; }
+  .peek-strip li.facing::before { left: 0; background: linear-gradient(90deg, rgba(20, 24, 30, .15), rgba(20, 24, 30, .03) 55%, transparent); }
+  .peek-strip li:has(+ .facing)::after { right: 0; background: linear-gradient(270deg, rgba(20, 24, 30, .11), rgba(20, 24, 30, .02) 55%, transparent); }
+}
+.peek-strip img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .peek { --peek-page: min(84vw, 420px); }
+  .peek.career { --peek-page: min(88vw, 420px); --peek-zoom: 120%; --peek-tall: 1.61; }
+  .peek-head { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .peek-head > .section-title, .peek-guide { grid-area: auto; }
+  .peek-guide { display: block; justify-self: start; }
+  .peek-tabs { flex-wrap: nowrap; gap: 0 22px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .peek-tabs::-webkit-scrollbar { display: none; }
+  .peek-tabs a { flex: 0 0 auto; white-space: nowrap; }
+  .peek-move { display: none; }
+  .peek-window { margin-top: 18px; }
+  .peek-strip li { margin-left: 10px; overflow: hidden; aspect-ratio: 1 / var(--peek-tall, 1.74); }
+  .peek-strip img { width: var(--peek-zoom, 128%); max-width: none; margin: -7% 0 0 var(--x, -14%); }
+  .peek-strip li.first { margin-left: 28px; }
+}
+.book-rest:has(+ .peek) { padding-bottom: 0; }
+.book-rest .books-next { padding-bottom: clamp(40px, 5vw, 72px); }
+main:not(.pub-home) > .split:last-child, main:not(.pub-home) > :last-child:not(.book-rest) > .split:last-child { padding-bottom: 0; }
+</style>
+  <link rel="stylesheet" href="/assets/build/editorial.35620fa6e2.css">
+  <script src="/assets/build/app.71588a5429.js" defer></script>
+  <script src="/assets/build/interaction.95b5210f6c.js" defer></script>
 <!-- doencourage analytics -->
-<script src="/home-visits.js?v=20261204-books" defer></script>
-<script src="/analytics.js?v=20261204-books" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
+<script src="/assets/build/home-visits.705eaa5adf.js" defer></script>
+<script src="/assets/build/analytics.9d671477a6.js" data-measurement-id="G-C7H33693R0" data-cloudflare-token="6b417572d6734130bf0ebb01821f61aa" defer></script>
 <!-- /doencourage analytics -->
+<link rel="prefetch" href="/assets/fonts/maum-serif-20261225b.woff2?v=a6b7f473f9" as="font" type="font/woff2" crossorigin>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":".site-menu a, .wordmark"},"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/assets/*","/form/*","/galpi/gift*","/*.pdf","/*.txt","/*.json"]}},{"not":{"selector_matches":"[download], [target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="site-page book-page">
   <div data-site-header>
@@ -91,9 +278,9 @@
       <div class="book-cover-column">
         <button class="book-cover-rotator" type="button" aria-label="아빠가 되고 싶어서 책 돌려보기" aria-describedby="book-rotation-status" data-book-rotator>
           <span class="book-object">
-            <span class="book-spine" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spine.webp" alt="" width="74" height="1220" draggable="false"></span>
-            <span class="book-front" aria-hidden="true"><img src="/assets/books/becoming-a-dad/front.webp" alt="" width="811" height="1220" draggable="false" fetchpriority="high"></span>
-            <span class="book-back" aria-hidden="true"><img src="/assets/books/becoming-a-dad/back.webp" alt="" width="812" height="1220" draggable="false"></span>
+            <span class="book-spine" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spine.webp?v=a35dffcf6c" alt="" width="74" height="1220" draggable="false"></span>
+            <span class="book-front" aria-hidden="true"><img src="/assets/books/becoming-a-dad/front.webp?v=22cabd66c4" alt="" width="811" height="1220" draggable="false" fetchpriority="high"></span>
+            <span class="book-back" aria-hidden="true"><img src="/assets/books/becoming-a-dad/back.webp?v=710beb4770" alt="" width="812" height="1220" draggable="false"></span>
             <span class="book-fore-edge" aria-hidden="true"></span>
           </span>
         </button>
@@ -106,10 +293,10 @@
         <p class="description">아내와 4곳의 병원을 오가며 시험관 시술을 겪은 4년을 남편 최준호의 눈으로 돌아봅니다. 처음 배주사를 놓던 아침부터 마지막 이식 결과를 기다리던 날까지, 시술을 앞둔 남편에게 자신이 미리 알았으면 했던 일들을 들려줍니다.</p>
         <section class="store-search" aria-labelledby="store-search-title">
           <h2 id="store-search-title">종이책</h2>
-          <div class="store-links" aria-label="종이책을 만날 수 있는 곳"><a href="https://product.kyobobook.co.kr/detail/S000222251049" rel="external noopener"><img src="/assets/stores/kyobo.png" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/205966993" rel="external noopener"><img src="/assets/stores/yes24.png" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409973091" rel="external noopener"><img src="/assets/stores/aladin.png" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
+          <div class="store-links" aria-label="종이책을 만날 수 있는 곳"><a href="https://product.kyobobook.co.kr/detail/S000222251049" rel="external noopener"><img src="/assets/stores/kyobo.png?v=1fa1499a7d" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/205966993" rel="external noopener"><img src="/assets/stores/yes24.png?v=be19b67334" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409973091" rel="external noopener"><img src="/assets/stores/aladin.png?v=ce57d7c2ca" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
           <div id="ebook" class="ebook-stores">
             <h2>전자책</h2>
-            <div class="store-links" aria-label="전자책을 만날 수 있는 곳"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013985778" rel="external noopener"><img src="/assets/stores/kyobo.png" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/207131834" rel="external noopener"><img src="/assets/stores/yes24.png" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410751332" rel="external noopener"><img src="/assets/stores/aladin.png" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
+            <div class="store-links" aria-label="전자책을 만날 수 있는 곳"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013985778" rel="external noopener"><img src="/assets/stores/kyobo.png?v=1fa1499a7d" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/207131834" rel="external noopener"><img src="/assets/stores/yes24.png?v=be19b67334" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410751332" rel="external noopener"><img src="/assets/stores/aladin.png?v=ce57d7c2ca" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
           </div>
         </section>
         <div class="book-excerpt-link"><a class="button dark" href="#preview">본문 미리보기</a></div>
@@ -124,7 +311,7 @@
         <p class="quote-source">「남편이 배주사를 놓아주다」 56쪽</p>
         <a class="quote-more go" href="#preview">본문 미리보기</a>
       </div>
-      <a class="open-page from-left upper" href="#preview" tabindex="-1" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spread-56-57.webp" width="1800" height="1180" alt="" loading="lazy"><i style="left:18.22%;top:20.98%;width:21.27%;height:2.6%"></i><i style="left:6.77%;top:25.22%;width:8.9%;height:2.6%"></i></a>
+      <a class="open-page from-left upper" href="#preview" tabindex="-1" aria-hidden="true"><img src="/assets/books/becoming-a-dad/spread-56-57.webp?v=41bf622550" width="1800" height="1180" alt="" loading="lazy"><i style="left:18.22%;top:20.98%;width:21.27%;height:2.6%"></i><i style="left:6.77%;top:25.22%;width:8.9%;height:2.6%"></i></a>
     </div>
   </section>
 
@@ -157,33 +344,33 @@
       <h2 class="section-title" id="peek-title">본문 미리보기</h2>
       <div class="peek-guide">
         <p>책에서 고른 20쪽을 옆으로 넘기며 읽으실 수 있습니다.</p>
-        <a class="text-link go" href="/assets/books/becoming-a-dad/preview.pdf">PDF로 크게 보기</a>
+        <a class="text-link go" href="/assets/books/becoming-a-dad/preview.pdf?v=a0f11dcce2">PDF로 크게 보기</a>
       </div>
       <nav class="peek-tabs" aria-label="미리보기 글 고르기"><a href="#p9">프롤로그</a><a href="#p55">남편이 배주사를 놓아주다</a><a href="#p136">돌잔치에 혼자 가다</a><a href="#p159">만약에 안 되면 여행 어디로 갈까?</a><a href="#p187">태명을 짓다</a><a href="#p196">자책하지 말자</a></nav>
     </div>
     <div class="peek-stage">
     <div class="peek-window" role="region" aria-label="본문 20쪽" tabindex="0">
       <ol class="peek-strip">
-        <li id="p9" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p009.webp" width="1120" height="1685" alt="프롤로그 9쪽" loading="lazy"></li>
-        <li id="p10" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p010.webp" width="1120" height="1685" alt="프롤로그 10쪽" loading="lazy"></li>
-        <li id="p11" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p011.webp" width="1120" height="1685" alt="프롤로그 11쪽" loading="lazy"></li>
-        <li id="p12" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p012.webp" width="1120" height="1685" alt="프롤로그 12쪽" loading="lazy"></li>
-        <li id="p13" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p013.webp" width="1120" height="1685" alt="프롤로그 13쪽" loading="lazy"></li>
-        <li id="p55" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p055.webp" width="1120" height="1685" alt="남편이 배주사를 놓아주다 55쪽" loading="lazy"></li>
-        <li id="p56" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p056.webp" width="1120" height="1685" alt="남편이 배주사를 놓아주다 56쪽" loading="lazy"></li>
-        <li id="p57" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p057.webp" width="1120" height="1685" alt="남편이 배주사를 놓아주다 57쪽" loading="lazy"></li>
-        <li id="p58" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p058.webp" width="1120" height="1685" alt="남편이 배주사를 놓아주다 58쪽" loading="lazy"></li>
-        <li id="p59" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p059.webp" width="1120" height="1685" alt="남편이 배주사를 놓아주다 59쪽" loading="lazy"></li>
-        <li id="p136" class="first" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p136.webp" width="1120" height="1685" alt="돌잔치에 혼자 가다 136쪽" loading="lazy"></li>
-        <li id="p137" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p137.webp" width="1120" height="1685" alt="돌잔치에 혼자 가다 137쪽" loading="lazy"></li>
-        <li id="p159" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p159.webp" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 159쪽" loading="lazy"></li>
-        <li id="p160" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p160.webp" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 160쪽" loading="lazy"></li>
-        <li id="p161" class="facing" style="--x:-14.0%"><img src="/assets/books/becoming-a-dad/preview/p161.webp" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 161쪽" loading="lazy"></li>
-        <li id="p162" style="--x:-12.1%"><img src="/assets/books/becoming-a-dad/preview/p162.webp" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 162쪽" loading="lazy"></li>
-        <li id="p187" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p187.webp" width="1120" height="1685" alt="태명을 짓다 187쪽" loading="lazy"></li>
-        <li id="p188" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p188.webp" width="1120" height="1685" alt="태명을 짓다 188쪽" loading="lazy"></li>
-        <li id="p196" class="first" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p196.webp" width="1120" height="1685" alt="자책하지 말자 196쪽" loading="lazy"></li>
-        <li id="p197" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p197.webp" width="1120" height="1685" alt="자책하지 말자 197쪽" loading="lazy"></li>
+        <li id="p9" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p009.webp?v=70ac6948ae" width="1120" height="1685" alt="프롤로그 9쪽" loading="lazy"></li>
+        <li id="p10" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p010.webp?v=5554e3a5fd" width="1120" height="1685" alt="프롤로그 10쪽" loading="lazy"></li>
+        <li id="p11" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p011.webp?v=8bd6ef835a" width="1120" height="1685" alt="프롤로그 11쪽" loading="lazy"></li>
+        <li id="p12" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p012.webp?v=5af7d77fc4" width="1120" height="1685" alt="프롤로그 12쪽" loading="lazy"></li>
+        <li id="p13" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p013.webp?v=9324126c2d" width="1120" height="1685" alt="프롤로그 13쪽" loading="lazy"></li>
+        <li id="p55" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p055.webp?v=bd7f0d3779" width="1120" height="1685" alt="남편이 배주사를 놓아주다 55쪽" loading="lazy"></li>
+        <li id="p56" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p056.webp?v=70adf90de6" width="1120" height="1685" alt="남편이 배주사를 놓아주다 56쪽" loading="lazy"></li>
+        <li id="p57" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p057.webp?v=0cceac3341" width="1120" height="1685" alt="남편이 배주사를 놓아주다 57쪽" loading="lazy"></li>
+        <li id="p58" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p058.webp?v=c241478763" width="1120" height="1685" alt="남편이 배주사를 놓아주다 58쪽" loading="lazy"></li>
+        <li id="p59" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p059.webp?v=5f0ec96e7c" width="1120" height="1685" alt="남편이 배주사를 놓아주다 59쪽" loading="lazy"></li>
+        <li id="p136" class="first" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p136.webp?v=0891592395" width="1120" height="1685" alt="돌잔치에 혼자 가다 136쪽" loading="lazy"></li>
+        <li id="p137" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p137.webp?v=21f3f670ad" width="1120" height="1685" alt="돌잔치에 혼자 가다 137쪽" loading="lazy"></li>
+        <li id="p159" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p159.webp?v=17ec4f8fe7" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 159쪽" loading="lazy"></li>
+        <li id="p160" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p160.webp?v=67b0b546b4" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 160쪽" loading="lazy"></li>
+        <li id="p161" class="facing" style="--x:-14.0%"><img src="/assets/books/becoming-a-dad/preview/p161.webp?v=b5425f3a6b" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 161쪽" loading="lazy"></li>
+        <li id="p162" style="--x:-12.1%"><img src="/assets/books/becoming-a-dad/preview/p162.webp?v=6a04a4337e" width="1120" height="1685" alt="만약에 안 되면 여행 어디로 갈까? 162쪽" loading="lazy"></li>
+        <li id="p187" class="first" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p187.webp?v=eb4b52e771" width="1120" height="1685" alt="태명을 짓다 187쪽" loading="lazy"></li>
+        <li id="p188" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p188.webp?v=7a0673ff4b" width="1120" height="1685" alt="태명을 짓다 188쪽" loading="lazy"></li>
+        <li id="p196" class="first" style="--x:-9.2%"><img src="/assets/books/becoming-a-dad/preview/p196.webp?v=14d40d0d4f" width="1120" height="1685" alt="자책하지 말자 196쪽" loading="lazy"></li>
+        <li id="p197" class="facing" style="--x:-18.8%"><img src="/assets/books/becoming-a-dad/preview/p197.webp?v=7b150ecd66" width="1120" height="1685" alt="자책하지 말자 197쪽" loading="lazy"></li>
       </ol>
     </div>
       <div class="peek-move" hidden>
@@ -208,7 +395,7 @@
     <section class="split" aria-labelledby="book-facts-title">
       <h2 class="section-title" id="book-facts-title">책 정보</h2>
       <dl class="book-facts">
-        <dt>브랜드</dt><dd><a class="brand-lockup" href="/about#imprint-haeadam"><img src="/assets/books/becoming-a-dad/brand.svg" alt="헤아담" width="800" height="261" loading="lazy"></a></dd>
+        <dt>브랜드</dt><dd><a class="brand-lockup" href="/about#imprint-haeadam"><img src="/assets/books/becoming-a-dad/brand.svg?v=020330b539" alt="헤아담" width="800" height="261" loading="lazy"></a></dd>
         <dt>분야</dt><dd>에세이</dd>
         <dt>출간</dt><dd><time datetime="2026-12-21">2026년 12월 21일</time></dd>
         <dt>쪽수와 크기</dt><dd>234쪽, 가로 133mm, 세로 200mm</dd>
@@ -220,14 +407,14 @@
 
     <aside class="book-continuation essay" aria-label="책 구매 서점">
       <p>『아빠가 되고 싶어서』⁠를 아래 서점에서 만나실 수 있습니다.</p>
-      <div class="store-links" aria-label="종이책을 만날 수 있는 곳"><a href="https://product.kyobobook.co.kr/detail/S000222251049" rel="external noopener"><img src="/assets/stores/kyobo.png" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/205966993" rel="external noopener"><img src="/assets/stores/yes24.png" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409973091" rel="external noopener"><img src="/assets/stores/aladin.png" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
+      <div class="store-links" aria-label="종이책을 만날 수 있는 곳"><a href="https://product.kyobobook.co.kr/detail/S000222251049" rel="external noopener"><img src="/assets/stores/kyobo.png?v=1fa1499a7d" width="24" height="24" alt="" loading="lazy"><span>교보문고</span></a><a href="https://www.yes24.com/product/goods/205966993" rel="external noopener"><img src="/assets/stores/yes24.png?v=be19b67334" width="24" height="24" alt="" loading="lazy"><span>YES24</span></a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409973091" rel="external noopener"><img src="/assets/stores/aladin.png?v=ce57d7c2ca" width="24" height="24" alt="" loading="lazy"><span>알라딘</span></a></div>
     </aside>
 
     <section class="split books-next" aria-labelledby="next-books">
       <h2 class="section-title" id="next-books">다른 책</h2>
       <div>
         <a class="author-book small" href="/book">
-          <img src="/assets/books/career-cover.webp" width="677" height="960" alt="AI 시대, 진로 방향 찾기 앞표지" loading="lazy">
+          <img src="/assets/books/career-cover.webp?v=10fd1f6854" width="677" height="960" alt="AI 시대, 진로 방향 찾기 앞표지" loading="lazy">
           <div><h3>AI 시대, 진로 방향 찾기</h3><p>임상심리전문가의 마음설명서: 진로편</p><p>2026년 9월 28일 출간</p></div>
         </a>
       </div>
