@@ -73,3 +73,22 @@
 @media (forced-colors: active) and (prefers-color-scheme: dark) {
   :root body .site-header .wordmark::before { filter: invert(1); }
 }
+
+/* 손가락으로 밀 때 밑줄이 따라온다(app.js 맨 아래). 옆으로 넘기는 줄 안에서는 그 줄이 그대로 움직인다 */
+:root body .site-header .site-menu a[aria-current="page"]::after {
+  transform: translate(var(--tab-x, 0px), var(--tab-y, 0px)); margin-right: calc(-1 * var(--tab-grow, 0px));
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), margin-right .22s cubic-bezier(.22, 1, .36, 1);
+}
+:root body .site-header .site-menu[data-drag] a[aria-current="page"]::after { transition: none; }
+:root body .site-header .site-menu a[data-next]::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: #161616;
+}
+:root[data-swipe] body main { touch-action: pan-y pinch-zoom; }
+@media (max-width: 760px) {
+  :root body .site-header .site-menu { touch-action: pan-y pinch-zoom; }
+  :root body .site-header .site-menu a[data-next]::after { left: 9px; right: 9px; }
+}
+@media (max-width: 380px) { :root body .site-header .site-menu a[data-next]::after { left: 7px; right: 7px; } }
+@media (prefers-reduced-motion: reduce) {
+  :root body .site-header .site-menu a[aria-current="page"]::after { transition: none; }
+}

@@ -632,3 +632,111 @@
   if (location.hash === "#reading-search") goSearch();
   render(true);
 })();
+
+// 맨 위 메뉴를 손가락으로 밀어 넘긴다. 감정갈피 앱(useTabSwipe)과 같은 방식이다.
+// 메뉴 화면 5개와 첫 화면: 본문을 왼쪽으로 밀면 다음 메뉴, 오른쪽으로 밀면 앞 메뉴. 메뉴 줄 위에서는 손가락이 가는 쪽으로 간다.
+// 글과 책 화면처럼 메뉴 안쪽 화면에서는 읽다가 넘어가지 않게 메뉴 줄 위에서만 된다.
+(() => {
+  const nav = document.querySelector(".site-header .site-menu");
+  const home = document.querySelector(".site-header .wordmark");
+  if (!nav || !home) return;
+  const root = document.documentElement, head = document.querySelector("[data-site-header]");
+  const tabs = [home, ...nav.querySelectorAll("a")];
+  const plain = (path) => decodeURIComponent(path).replace(/(?:index)?\.html$/, "").replace(/(.)\/$/, "$1");
+  const here = plain(location.pathname);
+  const exact = tabs.findIndex((tab) => plain(tab.pathname) === here);
+  const index = exact >= 0 ? exact : tabs.findIndex((tab) => tab.getAttribute("aria-current") === "page");
+  if (index < 0) return;
+  if (exact >= 0) root.dataset.swipe = "";
+  const line = index > 0 ? tabs[index] : null;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const EDGE = 24, FAR = 64, BAR_FAR = 28;
+  // 본문까지 듣는 것은 메뉴 화면뿐이다. 글 화면에서는 메뉴 줄만 듣는다.
+  const ground = exact >= 0 ? document : nav;
+  let from = null, leaving = 0;
+
+  const slide = (x, y = 0, grow = 0) => {
+    if (!line) return;
+    line.style.setProperty("--tab-x", x + "px");
+    line.style.setProperty("--tab-y", y + "px");
+    line.style.setProperty("--tab-grow", grow + "px");
+  };
+  const settle = () => { delete nav.dataset.drag; slide(0); };
+  const reset = () => {
+    clearTimeout(leaving);
+    leaving = 0; from = null;
+    settle();
+    for (const tab of tabs) delete tab.dataset.next;
+  };
+  // 옆으로 넘기는 줄(책 미리보기, 표) 안에서는 그 줄이 움직인다
+  const scrollsSideways = (node) => {
+    for (let el = node; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    }
+    return false;
+  };
+  const refused = (node, x, bar) => {
+    if (!(node instanceof Element) || leaving || (window.visualViewport?.scale || 1) > 1.01) return true;
+    if (document.querySelector('dialog[open], [aria-modal="true"]')) return true;
+    if (bar) return nav.scrollWidth > nav.clientWidth + 1;
+    if (exact < 0 || head?.contains(node) || x < EDGE || x > innerWidth - EDGE) return true;
+    if (node.closest('input, textarea, select, [contenteditable="true"], [data-book-rotator], [data-no-swipe]')) return true;
+    return !!String(getSelection() || "") || scrollsSideways(node);
+  };
+  const go = (step) => {
+    const target = tabs[index + step];
+    if (!target) return;
+    if (line && target !== home) {
+      slide(target.offsetLeft - line.offsetLeft, target.offsetTop - line.offsetTop, target.offsetWidth - line.offsetWidth);
+    } else if (target !== home) {
+      target.dataset.next = "";
+    }
+    leaving = setTimeout(reset, 4000);
+    target.click();
+  };
+
+  ground.addEventListener("touchstart", (event) => {
+    if (from) settle();
+    from = null;
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0], bar = nav.contains(event.target);
+    if (refused(event.target, touch.clientX, bar)) return;
+    from = { x: touch.clientX, y: touch.clientY, bar, sideways: null };
+  }, { passive: true });
+
+  ground.addEventListener("touchmove", (event) => {
+    if (!from) return;
+    if (event.touches.length !== 1) { from = null; settle(); return; }
+    const dx = event.touches[0].clientX - from.x, dy = event.touches[0].clientY - from.y;
+    // 위아래로 먼저 움직였으면 스크롤이다. 그 뒤 옆으로 틀어도 넘기지 않는다.
+    if (from.sideways === null && Math.max(Math.abs(dx), Math.abs(dy)) > 8) {
+      from.sideways = Math.abs(dx) > Math.abs(dy) * 1.15;
+      if (!from.sideways) { from = null; return; }
+      // 읽느라 머리글이 숨어 있으면 불러서 밑줄이 움직이는 것을 보여 준다
+      if (head && (root.dataset.head === "away" || head.getBoundingClientRect().bottom < 1)) root.dataset.head = "near";
+    }
+    // 옆으로 미는 힘이 크롬에 남으면 다음 화면의 첫 누르기가 「멈춤」으로 쓰여 사라진다(12-25 실측 6번 중 6번)
+    if (event.cancelable) event.preventDefault();
+    if (still.matches) return;
+    const pull = from.bar ? dx : -dx;
+    const room = tabs[index + (pull > 0 ? 1 : -1)] ? 22 : 7;
+    nav.dataset.drag = "";
+    slide(Math.round(room * Math.tanh(pull / 85) * 10) / 10);
+  }, { passive: false });
+
+  ground.addEventListener("touchend", (event) => {
+    const start = from, touch = event.changedTouches[0];
+    from = null;
+    if (!start?.sideways || !touch) return;
+    settle();
+    const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+    const enough = start.bar ? Math.abs(dx) >= BAR_FAR && Math.abs(dx) >= Math.abs(dy) * 1.4
+      : Math.abs(dx) >= FAR && Math.abs(dx) >= Math.abs(dy) * 1.5;
+    if (!enough || String(getSelection() || "")) return;
+    go((dx > 0) === start.bar ? 1 : -1);
+  }, { passive: true });
+  ground.addEventListener("touchcancel", () => { if (from) settle(); from = null; }, { passive: true });
+  // 뒤로 가서 다시 볼 때 밑줄이 옮겨 간 채로 남지 않게 한다
+  addEventListener("pagehide", reset);
+  addEventListener("pageshow", (event) => { if (event.persisted) reset(); });
+})();
