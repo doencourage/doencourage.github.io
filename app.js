@@ -259,12 +259,25 @@
 
     tabs.forEach((tab, index) => tab.addEventListener("click", (event) => {
       event.preventDefault();
+      goal = null;
       slide(place(starts[index]));
     }));
+    // 넘어가는 동안 또 누르면 지금 보이는 쪽이 아니라 가고 있는 쪽에서 1번 더 넘긴다
+    let goal = null;
+    let still = 0;
+    const settle = (wait) => { clearTimeout(still); still = setTimeout(() => { goal = null; }, wait); };
+    view.addEventListener("scroll", () => { if (goal) settle(150); }, { passive: true });
+    view.addEventListener("pointerdown", () => { goal = null; }, { passive: true });
+    view.addEventListener("wheel", () => { goal = null; }, { passive: true });
     const turn = (way) => {
-      const sheets = pages.filter((item) => innerWidth <= 900 || !item.classList.contains("facing")).map(place);
-      const next = way > 0 ? sheets.find((left) => left > 8) : sheets.filter((left) => left < -8).pop();
-      if (next !== undefined) slide(next);
+      const sheets = pages.filter((item) => innerWidth <= 900 || !item.classList.contains("facing"));
+      const going = sheets.indexOf(goal);
+      const next = going >= 0 ? sheets[going + way]
+        : way > 0 ? sheets.find((item) => place(item) > 8) : sheets.filter((item) => place(item) < -8).pop();
+      if (!next) return;
+      goal = next;
+      settle(400);
+      slide(place(next));
     };
     buttons.forEach((button) => button.addEventListener("click", () => turn(Number(button.dataset.peekMove))));
     view.addEventListener("keydown", (event) => {
@@ -373,6 +386,7 @@
   const kindButtons = [...document.querySelectorAll("button[data-kind]")];
   const count = document.querySelector("[data-reading-count]");
   const more = document.querySelector("[data-reading-more]");
+  const magazine = document.querySelector("[data-reading-magazine]");
   const params = new URLSearchParams(location.search);
   const legacyTopics = {start:"assessment",jinro:"career",gijil:"temperament",yangyuk:"parenting",jineung:"intelligence"};
   const labels = Object.fromEntries(filterButtons.map(b => [b.dataset.topic, b.textContent.trim()]));
@@ -461,6 +475,24 @@
   function tie(text) {
     return text.replace(/(^|[^가-힣])([몇안못한두세네첫열]|다섯|여섯|일곱|여덟|아홉|스무) (?=[가-힣])/g, "$1$2\u00a0").replace(/([는은]) (?=[게건걸][ ,?])/g, "$1\u00a0");
   }
+  // 잡지식 배치의 「N편 더 보기」. 펼친 주제를 적어 두어 글을 읽고 뒤로 와도 펼쳐져 있다.
+  const opened = new Set(history.state?.open || []);
+  const moreRows = [...document.querySelectorAll("[data-mz-more]")];
+  function showRows(button) {
+    const open = opened.has(button.dataset.mzMore);
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "접기" : button.dataset.closed;
+    button.parentElement.querySelectorAll(".mz-extra").forEach(row => { row.hidden = !open; });
+  }
+  moreRows.forEach(button => {
+    showRows(button);
+    button.addEventListener("click", () => {
+      const key = button.dataset.mzMore;
+      if (!opened.delete(key)) opened.add(key);
+      showRows(button);
+      saveFilters();
+    });
+  });
   function saveFilters() {
     const url = new URL(location.href);
     for (const [key,value] of [["q",state.query.trim()],["topic",state.topic],["kind",state.category]]) {
@@ -469,11 +501,11 @@
     }
     if (legacyTopics[url.hash.slice(1)]) url.hash = "";
     // 펼친 글 수도 적어 둔다. 글을 읽고 뒤로 왔을 때 보던 곳이 그대로 있다.
-    history.replaceState({limit: state.limit},"",url);
+    history.replaceState({limit: state.limit, open: [...opened]},"",url);
   }
   // 찾은 글을 읽고 뒤로 오면, 본문 낱말까지 찾아 목록이 다 채워진 뒤에 보던 위치로 돌아간다
   let seen = Number(history.state?.y) || 0;
-  addEventListener("pagehide", () => history.replaceState({ limit: state.limit, y: Math.round(scrollY) }, ""));
+  addEventListener("pagehide", () => history.replaceState({ limit: state.limit, open: [...opened], y: Math.round(scrollY) }, ""));
   for (const name of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(name, () => { seen = 0; }, { once: true, passive: true });
   function goBackTo() {
     if (seen) scrollTo({ top: seen, behavior: "instant" });
@@ -513,15 +545,17 @@
     const has = topic => topic === "all" || inKind.some(post => (post.topics || []).includes(topic));
     if (!has(state.topic)) state.topic = "all";
     filterButtons.forEach(button => { button.hidden = !has(button.dataset.topic); });
-    const near = new Set();
+    const near = new Map();
     const pick = (needle, words) => {
       const whole = finder(needle), terms = words.map(word => ({ word, found: finder(word) }));
       return state.posts.filter(post => {
       const subjectMatches = state.topic === "all" || (post.topics || []).includes(state.topic);
       const kindMatches = state.category === "all" || post.category === state.category;
-      const text = [post.title,post.description,post.source,post.book?.title,post.book?.imprint,kindLabel(post.category),extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" ").normalize("NFC").toLocaleLowerCase("ko-KR");
+      const text = [post.title,post.description,post.source,post.book?.title,post.book?.imprint,extraWords(post),...(post.topics || []).map(t=>labels[t] || "")].join(" ").normalize("NFC").toLocaleLowerCase("ko-KR");
       if (!subjectMatches || !kindMatches) return false;
-      if (!needle || whole(text) || terms.every(term => term.found(text))) { near.add(post); return true; }
+      // 「부모를 위한 글」은 모든 글에 붙는 이름이라, 낱말이 아니라 찾은 말 전체가 맞을 때만 센다
+      if (!needle || whole(text) || whole(kindLabel(post.category))) { near.set(post, 2); return true; }
+      if (terms.every(term => term.found(text))) { near.set(post, 1); return true; }
       const body = bodies?.[post.id] || "";
       return terms.every(({ word, found }) => word.length > 1 && (body.includes(word) || found(text)));
       });
@@ -544,17 +578,21 @@
       waiting = setTimeout(render, 500);
       return;
     }
-    // 제목이나 소개에 있는 글을 앞에, 본문에만 있는 글을 뒤에 둔다
-    if (needle) filtered.sort((a, b) => near.has(b) - near.has(a));
+    // 찾은 말이 그대로 있는 글, 제목이나 소개에 낱말이 있는 글, 본문에만 있는 글의 차례로 둔다
+    if (needle) filtered.sort((a, b) => (near.get(b) || 0) - (near.get(a) || 0));
     // 처음에 조건이 없으면 화면에 이미 있는 목록을 그대로 쓴다. 지웠다 다시 그리면 그 사이에 누른 글이 사라진다.
     const keep = first === true && state.limit === 12 && !needle && state.topic === "all" && state.category === "all";
     if (keep) results.querySelectorAll("[data-post][hidden]").forEach(item => item.remove());
     else results.replaceChildren();
-    // 책에서 꺼낸 글을 먼저 모두 보여 주고, 부모를 위한 글은 12편씩 보여 준다.
+    // 찾거나 주제를 고르지 않았으면 부모를 위한 글은 잡지식 배치로 보여 준다.
+    const browse = Boolean(magazine) && !needle && state.topic === "all" && state.category !== "excerpt";
+    if (magazine) magazine.hidden = !browse;
+    // 책에서 꺼낸 글을 먼저 모두 보여 주고, 찾거나 고른 부모를 위한 글은 12편씩 보여 준다.
     let shown = 0, listed = 0;
     for (const [category, label] of groups) {
       const posts = filtered.filter(post => post.category === category);
       if (!posts.length) continue;
+      if (browse && category === "psychology") { shown += posts.length; listed += posts.length; continue; }
       if (keep) {
         shown += category === "excerpt" ? posts.length : Math.min(posts.length, state.limit);
         listed += posts.length;
