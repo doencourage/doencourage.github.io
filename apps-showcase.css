@@ -7,8 +7,8 @@
 .app-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 6vw, 88px); border-top: 1px solid var(--ink); }
 .app-panel-screen { display: grid; place-items: center; }
 .app-panel-screen .phone { width: min(100%, 300px); }
-.app-panel h2 { margin: 24px 0 0; font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
-.app-panel .app-kind { margin: 8px 0 0; color: var(--body); font-size: 18px; line-height: 1.7; }
+.app-panel h2 { margin: 4px 0 0; font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
+.app-panel .app-kind { margin: 24px 0 0; color: var(--body); font-size: 18px; line-height: 1.7; }
 .app-panel .app-state { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
 .app-points { margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .app-points li { padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--body); font-size: 17px; line-height: 1.75; }
@@ -79,7 +79,7 @@
   .app-panel, .app-hero { grid-template-columns: minmax(0, 1fr); }
   .app-panel-screen { order: 2; }
   .app-panel-screen .phone { width: min(72%, 270px); }
-  .app-panel h2 { margin-top: 18px; }
+  .app-panel .app-kind { margin-top: 18px; }
   .feature-list { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .shots { grid-template-columns: minmax(0, 1fr); gap: 64px; }
   .shot { max-width: 420px; }

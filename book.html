@@ -85,8 +85,9 @@
 .app-rows li:first-child a { min-height: 76px; padding-top: 0; }
 .app-rows a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; min-height: 92px; padding: 16px 0; }
 .app-rows .app-icon { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 11px; }
-.app-rows h3 { margin: 0; align-self: end; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
-.app-rows p { grid-column: 2; align-self: start; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app-rows h3 { grid-column: 2; margin: 0; align-self: start; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.app-rows p { grid-column: 2; align-self: end; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app-rows p br { display: none; }
 .app-rows .app-state { grid-area: 1 / 3 / span 2; color: var(--muted); font-size: 15px; }
 .book-shelf { --mm: clamp(1.7px, min(.21vw, (100svh - 470px) / 210), 2.7px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
 .shelf-card { display: flex; flex-direction: column; }
@@ -151,6 +152,7 @@
   .shelf-copy .shelf-sub { margin-top: 6px; font-size: 15px; line-height: 1.6; }
   .shelf-copy .meta-line { flex-direction: column; gap: 0; margin-top: 10px; font-size: 14px; }
   .app-rows a { grid-template-columns: 48px minmax(0, 1fr); }
+  .app-rows p br { display: inline; }
   .app-rows .app-state { grid-area: 3 / 2; font-size: 14px; }
   .author-book { grid-template-columns: 112px minmax(0, 1fr); gap: 22px; }
   .author-book img { width: 112px; }

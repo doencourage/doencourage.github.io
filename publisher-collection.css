@@ -38,15 +38,16 @@
 .excerpt-list h3 { margin: 0; font-size: clamp(21px, 2vw, 26px); font-weight: 650; line-height: 1.45; letter-spacing: -.03em; }
 .excerpt-list p { grid-column: 1; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 
-/* 첫 화면의 앱은 책 뒤에 작게 둔다: 아이콘, 이름, 1줄 소개 */
+/* 첫 화면의 앱은 책 뒤에 작게 둔다: 아이콘, 1줄 소개, 이름. 소개 글이 앱 이름으로 끝나게 읽힌다 */
 .app-rows { margin: 0; padding: 0; list-style: none; }
 .app-rows li { border-top: 1px solid var(--rule); }
 .app-rows li:first-child { border-top: 0; }
 .app-rows li:first-child a { min-height: 76px; padding-top: 0; }
 .app-rows a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px 18px; align-items: center; min-height: 92px; padding: 16px 0; }
 .app-rows .app-icon { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 11px; }
-.app-rows h3 { margin: 0; align-self: end; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
-.app-rows p { grid-column: 2; align-self: start; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app-rows h3 { grid-column: 2; margin: 0; align-self: start; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.app-rows p { grid-column: 2; align-self: end; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.app-rows p br { display: none; }
 .app-rows .app-state { grid-area: 1 / 3 / span 2; color: var(--muted); font-size: 15px; }
 
 /* 책 목록: 2권을 실제 크기 비율로 나란히 세운다 */
@@ -119,6 +120,7 @@
   .shelf-copy .shelf-sub { margin-top: 6px; font-size: 15px; line-height: 1.6; }
   .shelf-copy .meta-line { flex-direction: column; gap: 0; margin-top: 10px; font-size: 14px; }
   .app-rows a { grid-template-columns: 48px minmax(0, 1fr); }
+  .app-rows p br { display: inline; }
   .app-rows .app-state { grid-area: 3 / 2; font-size: 14px; }
   .author-book { grid-template-columns: 112px minmax(0, 1fr); gap: 22px; }
   .author-book img { width: 112px; }
